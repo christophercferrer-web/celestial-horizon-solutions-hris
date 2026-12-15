@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="zxx">
+    <head>
+        <script src="assets/js/auth.js"></script>
+        <script src="assets/js/alert.js"></script>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+        <link rel="stylesheet" href="assets/css/sidebar-menu.css">
+        <link rel="stylesheet" href="assets/css/simplebar.css">
+        <link rel="stylesheet" href="assets/css/prism.css">
+        <link rel="stylesheet" href="assets/css/quill.snow.css">
+        <link rel="stylesheet" href="assets/css/remixicon.css">
+        <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+        <link rel="stylesheet" href="assets/css/jsvectormap.min.css">
+        <link rel="stylesheet" href="assets/css/style.css">
+
+        <style>
+            /* ===== Activity list page styling ===== */
+            .activity-page-heading {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 24px;
+                flex-wrap: wrap;
+                padding: 20px 24px;
+                background: #fff;
+                border: 1px solid #fff;
+                border-radius: 10px;
+                box-shadow: 0 8px 24px rgba(30, 58, 95, .06);
+                margin-top: 4px;
+            }
+            .activity-page-heading-content {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                min-width: 0;
+            }
+            .activity-page-heading-icon {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 54px;
+                height: 54px;
+                flex-shrink: 0;
+                border-radius: 10px;
+                background: #e7f8f3;
+                color: #0f9d8a;
+                font-size: 26px;
+            }
+            .payroll-page-breadcrumb {
+                flex-shrink: 0;
+                padding: 10px 16px;
+                border-radius: 999px;
+                background: #f4f7fb;
+            }
+
+            #studentNameFilter,
+            #levelFilter,
+            #sectionFilter,
+            #activityTypeFilter,
+            #schoolYearFilter {
+                height: 56px;
+                min-height: 56px;
+            }
+
+            /* Summary cards styled to match Book Inventory */
+            .stat-card {
+                background: #fff;
+                border: 1px solid #eef1f6;
+                box-shadow: 0 4px 12px rgba(15, 23, 42, .04);
+                transition: transform .2s ease, box-shadow .2s ease;
+            }
+            .stat-card:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 24px rgba(15, 23, 42, .08);
+            }
+            .stat-icon { width: 46px; height: 46px; color: #fff; flex-shrink: 0; }
+            .stat-icon .material-symbols-outlined { font-size: 22px; }
+            .stat-icon-blue   { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+            .stat-icon-green  { background: linear-gradient(135deg, #22c55e, #16a34a); }
+            .stat-icon-orange { background: linear-gradient(135deg, #f97316, #ea580c); }
+            .stat-icon-purple { background: linear-gradient(135deg, #a855f7, #9333ea); }
+            .stat-label { font-size: 13px; color: #64748b; display: block; }
+            .stat-value { font-size: 20px; font-weight: 700; color: #1e293b; }
+
+            /* Activity type badges */
+            .type-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                font-size: 12px;
+                font-weight: 600;
+                padding: 4px 11px;
+                border-radius: 999px;
+                white-space: nowrap;
+            }
+            .type-clinic    { background: rgba(239, 68, 68, .12);  color: #dc2626; }
+            .type-library   { background: rgba(47, 143, 232, .12); color: #2f8fe8; }
+            .type-guidance  { background: rgba(139, 92, 246, .12); color: #7c3aed; }
+            .type-principal { background: rgba(245, 158, 11, .12); color: #b45309; }
+            .type-others    { background: rgba(100, 116, 139, .12); color: #64748b; }
+
+            /* Status badges */
+            .status-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                font-size: 11px;
+                line-height: 1;
+                font-weight: 600;
+                letter-spacing: .04em;
+                text-transform: uppercase;
+                padding: 6px 11px;
+                border-radius: 999px;
+                white-space: nowrap;
+            }
+            .status-badge::before {
+                content: "";
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: currentColor;
+            }
+            .status-completed { background: rgba(22, 163, 74, .12);  color: #15803d; }
+            .status-pending   { background: rgba(245, 158, 11, .14); color: #b45309; }
+            .status-follow-up { background: rgba(47, 143, 232, .12); color: #2f8fe8; }
+            .status-default   { background: rgba(100, 116, 139, .12); color: #64748b; }
+
+            /* Student avatar */
+            .avatar-circle {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 38px;
+                height: 38px;
+                flex-shrink: 0;
+                border-radius: 50%;
+                font-weight: 700;
+                font-size: 13px;
+                color: #fff;
+            }
+
+            /* Table refinements */
+            .default-table-area .table-responsive {
+                max-height: max(460px, calc(100vh - 360px));
+                overflow-y: auto;
+                overflow-x: auto;
+            }
+            .activity-table thead th {
+                position: sticky;
+                top: 0;
+                z-index: 3;
+                background: #f1f5f9;
+                border-bottom: 1px solid #e2e8f0;
+                white-space: nowrap;
+                font-size: 12px;
+                text-transform: uppercase;
+                letter-spacing: .04em;
+            }
+            .activity-table tbody tr {
+                transition: background-color .15s ease;
+            }
+            .activity-table tbody tr:hover {
+                background-color: #f8fafc;
+            }
+            [data-theme="dark"] .activity-table thead th { background: #131920; }
+            [data-theme="dark"] .activity-table tbody td,
+            [data-theme="dark"] .activity-table tbody td:first-child,
+            [data-theme="dark"] .activity-table tbody .text-secondary {
+                color: #e2e8f0 !important;
+            }
+            [data-theme="dark"] .activity-table tbody tr { background: #1b232d; }
+            [data-theme="dark"] .activity-table tbody tr:nth-child(even) { background: #202a35; }
+            [data-theme="dark"] .activity-table tbody tr:hover { background: #293746; }
+            [data-theme="dark"] .activity-table tbody .fw-semibold { color: #f8fafc !important; }
+            [data-theme="dark"] .activity-table tbody a { color: #60a5fa; }
+            [data-theme="dark"] .stat-card { background: #131920; border-color: #1f2937; }
+            [data-theme="dark"] .stat-value { color: #f1f5f9; }
+            .desc-cell {
+                max-width: 230px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                display: inline-block;
+                vertical-align: middle;
+            }
+            .time-cell { white-space: nowrap; }
+            .view-link {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                border-radius: 8px;
+                padding: 6px 12px;
+            }
+            body[data-theme="dark"] .payroll-page-breadcrumb, body[sidebar-dark-light-data-theme="sidebar-dark"] .payroll-page-breadcrumb { background:#263241 !important; }
+        </style>
+
+        <link rel="icon" type="image/png" href="assets/images/logo-icon3.png">
+        <title>Student Activity List</title>
+    </head>
+    <body class="bg-body-bg">
+        <div class="preloader" id="preloader">
+            <div class="preloader">
+                <div class="waviy position-relative">
+                    <span class="d-inline-block">S</span>
+                    <span class="d-inline-block">M</span>
+                    <span class="d-inline-block">S</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar-area" id="sidebar-area">
+            <div class="logo position-relative d-flex align-items-center justify-content-between">
+                <a href="student-list.html" class="d-block text-decoration-none position-relative">
+                    <img src="assets/images/logo-icon.png" alt="logo-icon">
+                    <span class="logo-text text-secondary fw-semibold">SMS</span>
+                </a>
+                <button class="sidebar-burger-menu-close bg-transparent py-3 border-0 opacity-0 z-n1 position-absolute top-50 end-0 translate-middle-y" id="sidebar-burger-menu-close">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(45deg);"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(-45deg);"></span>
+                </button>
+                <button class="sidebar-burger-menu bg-transparent p-0 border-0" id="sidebar-burger-menu">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                </button>
+            </div>
+
+            <aside id="layout-menu" class="layout-menu menu-vertical menu active" data-simplebar>
+                <div class="menu-inner"></div>
+            </aside>
+        </div>
+
+        <div class="container-fluid">
+            <div class="main-content d-flex flex-column">
+                <header class="header-area bg-white mb-4 rounded-10 border border-white" id="header-area">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="left-header-content">
+                                <ul class="d-flex align-items-center ps-0 mb-0 list-unstyled justify-content-center justify-content-md-start">
+                                    <li class="d-xl-none">
+                                        <button class="header-burger-menu bg-transparent p-0 border-0 position-relative top-3" id="header-burger-menu">
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <form class="src-form position-relative">
+                                            <div class="brand-lockup" aria-label="ST. CYR ACADEMY School Management System"><span class="brand-mark">SCA</span><span class="brand-copy"><strong>ST. CYR ACADEMY</strong><small>School Management System</small></span></div>
+                                            <div class="src-btn position-absolute top-50 start-0 translate-middle-y bg-transparent p-0 border-0"></div>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6" id="navMenu"></div>
+                    </div>
+                </header>
+
+                <div class="main-content-container overflow-hidden">
+                    <!-- Page title header -->
+                    <div class="activity-page-heading mb-4">
+                        <div class="activity-page-heading-content">
+                            <div class="activity-page-heading-icon"><i class="ri-file-list-3-line"></i></div>
+                            <div>
+                                <h3 class="mb-1 fw-semibold">Student Activities</h3>
+                                <p class="mb-0 fs-14">Track and manage all recorded student activities</p>
+                            </div>
+                        </div>
+
+                        <nav class="payroll-page-breadcrumb" style="flex-shrink:0;padding:10px 16px;border-radius:999px;background:#f4f7fb;" aria-label="breadcrumb">
+                            <ol class="breadcrumb align-items-center mb-0 lh-1">
+                                <li class="breadcrumb-item active" aria-current="page"><span>Students</span></li>
+                                <li class="breadcrumb-item active" aria-current="page"><span class="text-secondary">Activity List</span></li>
+                            </ol>
+                        </nav>
+                    </div>
+
+                    <!-- Status summary cards -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="stat-card rounded-4 p-3 d-flex align-items-center gap-3">
+                                <div class="stat-icon stat-icon-blue rounded-3 d-flex align-items-center justify-content-center">
+                                    <i class="material-symbols-outlined">assignment</i>
+                                </div>
+                                <div>
+                                    <span class="stat-label">Total Activities</span>
+                                    <h4 class="stat-value mb-0" id="statTotal">0</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="stat-card rounded-4 p-3 d-flex align-items-center gap-3">
+                                <div class="stat-icon stat-icon-green rounded-3 d-flex align-items-center justify-content-center">
+                                    <i class="material-symbols-outlined">task_alt</i>
+                                </div>
+                                <div>
+                                    <span class="stat-label">Completed</span>
+                                    <h4 class="stat-value mb-0" id="statCompleted">0</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="stat-card rounded-3 p-3 d-flex align-items-center gap-3">
+                                <div class="stat-icon stat-icon-orange rounded-3 d-flex align-items-center justify-content-center">
+                                    <i class="material-symbols-outlined">schedule</i>
+                                </div>
+                                <div>
+                                    <span class="stat-label">Pending</span>
+                                    <h4 class="stat-value mb-0" id="statPending">0</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="stat-card rounded-3 p-3 d-flex align-items-center gap-3">
+                                <div class="stat-icon stat-icon-purple rounded-3 d-flex align-items-center justify-content-center">
+                                    <i class="material-symbols-outlined">autorenew</i>
+                                </div>
+                                <div>
+                                    <span class="stat-label">Follow-up</span>
+                                    <h4 class="stat-value mb-0" id="statFollowUp">0</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card bg-white rounded-10 border border-white mb-4 overflow-hidden">
+                        <div class="card-header bg-transparent border-0 p-20 pb-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
+                            <div>
+                                <h5 class="fs-18 fw-semibold mb-1">Activity Records</h5>
+                                <span class="fs-14 text-secondary">Search, filter, and manage student activity records</span>
+                            </div>
+                            <a href="add-activity.html" class="btn btn-primary text-white btn-sm px-3 fw-normal">
+                                <i class="ri-add-line me-1"></i> Add Activity
+                            </a>
+                        </div>
+                        <div class="p-20 pt-0">
+                            <div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-5">
+                                <div class="col">
+                                    <label class="label fs-15 mb-2">Student Name</label>
+                                    <div class="position-relative">
+                                        <i class="ri-search-line position-absolute top-50 start-0 translate-middle-y ps-3 text-secondary" style="font-size:16px;pointer-events:none;"></i>
+                                        <input type="text" id="studentNameFilter" class="form-control ps-5" placeholder="Search by name">
+                                    </div>
+                                </div>
+                                <div class="col">
+                                    <label class="label fs-15 mb-2">Level</label>
+                                    <select id="levelFilter" class="form-select">
+                                        <option value="">All Levels</option>
+                                        <option value="Preschool">Preschool</option>
+                                        <option value="Kindergarten">Kindergarten</option>
+                                        <option value="Grade 1">Grade 1</option>
+                                        <option value="Grade 2">Grade 2</option>
+                                        <option value="Grade 3">Grade 3</option>
+                                        <option value="Grade 4">Grade 4</option>
+                                        <option value="Grade 5">Grade 5</option>
+                                        <option value="Grade 6">Grade 6</option>
+                                    </select>
+                                </div>
+                                <div class="col">
+                                    <label class="label fs-15 mb-2">Section</label>
+                                    <div class="position-relative">
+                                        <i class="ri-search-line position-absolute top-50 start-0 translate-middle-y ps-3 text-secondary" style="font-size:16px;pointer-events:none;"></i>
+                                        <input type="text" id="sectionFilter" class="form-control ps-5" placeholder="Search by section">
+                                    </div>
+                                </div>
+                                <div class="col">
+                                    <label class="label fs-15 mb-2">Activity Type</label>
+                                    <select id="activityTypeFilter" class="form-select">
+                                        <option value="">All Activity Types</option>
+                                        <option value="Clinic">Clinic</option>
+                                        <option value="Library">Library</option>
+                                        <option value="Guidance">Guidance</option>
+                                        <option value="Principal">Principal</option>
+                                        <option value="Others">Others</option>
+                                    </select>
+                                </div>
+                                <div class="col">
+                                    <label class="label fs-15 mb-2">School Year</label>
+                                    <select id="schoolYearFilter" class="form-select" aria-label="Filter by school year">
+                                        <option value="2026-2027">2026-2027</option>
+                                        <option value="2027-2028">2027-2028</option>
+                                        <option value="2028-2029">2028-2029</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="default-table-area mx-minus-1 table-contact-list">
+                            <div class="table-responsive">
+                                <table class="table align-middle activity-table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col" class="fw-medium">No.</th>
+                                            <th scope="col" class="fw-medium">Student</th>
+                                            <th scope="col" class="fw-medium">Level</th>
+                                            <th scope="col" class="fw-medium">Section</th>
+                                            <th scope="col" class="fw-medium">Activity</th>
+                                            <th scope="col" class="fw-medium">Description</th>
+                                            <th scope="col" class="fw-medium">Start</th>
+                                            <th scope="col" class="fw-medium">End</th>
+                                            <th scope="col" class="fw-medium">Status</th>
+                                            <th scope="col" class="fw-medium text-center">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="activityListBody"></tbody>
+                                </table>
+                            </div>
+
+                            <div class="d-flex justify-content-center justify-content-sm-between align-items-center text-center flex-wrap gap-3 showing-wrap pt-15 p-20">
+                                <span class="fs-15 text-secondary fw-medium"></span>
+                                <nav class="custom-pagination" aria-label="Page navigation example">
+                                    <ul class="pagination mb-0 justify-content-center gap-1"></ul>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-grow-1"></div>
+
+                <footer class="footer-area bg-white text-center rounded-10 rounded-bottom-0">
+                    <p class="fs-16 text-body">© <span class="text-secondary">School Management System</span> is Owned by <a href="https://stcyracademy.cloud/" target="_blank" class="text-decoration-none text-primary">St. Cyr Academy</a></p>
+                </footer>
+            </div>
+        </div>
+
+        <button class="btn btn-primary theme-settings-btn p-0 position-fixed z-2 text-center rounded-circle" style="bottom: 24px; right: 24px; width: 56px; height: 56px; line-height: 54px;" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling">
+            <i class="text-white ri-settings-3-fill fs-28" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Click On Theme Settings"></i>
+        </button>
+
+        <div class="offcanvas offcanvas-end bg-white border-0" data-bs-scroll="true" data-bs-backdrop="true" tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel" style="box-shadow: 0 4px 20px #2f8fe812 !important; max-width: 300px;">
+            <div class="offcanvas-header bg-light p-20">
+                <h5 class="offcanvas-title fs-18 fw-medium" id="offcanvasScrollingLabel">Configuration Panel</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body p-0 overflow-hidden">
+                <div class="last-child-none" style="max-height: 858px;" data-simplebar>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">RTL Mode</h4>
+                        <div class="rtl-btn">
+                            <label id="switch"><input type="checkbox" onchange="toggleTheme()" class="toggle-switch rtl-switch" id="slider"></label>
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Only Sidebar Dark</h4>
+                        <div class="sidebar-light-dark" id="sidebar-light-dark"><input type="checkbox" class="toggle-switch sidebar-dark-switch"></div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Only Header Dark</h4>
+                        <div class="header-light-dark" id="header-light-dark"><input type="checkbox" class="toggle-switch header-dark-switch"></div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Right Sidebar</h4>
+                        <div class="right-sidebar" id="right-sidebar"><input type="checkbox" class="toggle-switch right-sidebar-switch"></div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Hide Sidebar</h4>
+                        <div class="icon-sidebar" id="icon-sidebar"><input type="checkbox" class="toggle-switch icon-sidebar-switch"></div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Bordered Card</h4>
+                        <div class="card-border" id="card-border"><input type="checkbox" class="toggle-switch border-switch"></div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Card Border Radius</h4>
+                        <div class="card-radius-square" id="card-radius-square"><input type="checkbox" class="toggle-switch border-radius-switch"></div>
+                    </div>
+                    <div class="p-20 border-bottom child"><a href="#" class="btn btn-primary text-white">SMS</a></div>
+                </div>
+            </div>
+        </div>
+
+        <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <script src="assets/js/sidebar-menu.js"></script>
+        <script src="assets/js/quill.min.js"></script>
+        <script src="assets/js/data-table.js"></script>
+        <script src="assets/js/prism.js"></script>
+        <script src="assets/js/clipboard.min.js"></script>
+        <script src="assets/js/simplebar.min.js"></script>
+        <script src="assets/js/apexcharts.min.js"></script>
+        <script src="assets/js/echarts.min.js"></script>
+        <script src="assets/js/swiper-bundle.min.js"></script>
+        <script src="assets/js/fullcalendar.main.js"></script>
+        <script src="assets/js/jsvectormap.min.js"></script>
+        <script src="assets/js/world-merc.js"></script>
+        <script src="assets/js/custom/apexcharts.js"></script>
+        <script src="assets/js/custom/echarts.js"></script>
+        <script src="assets/js/custom/maps.js"></script>
+        <script src="assets/js/custom/custom.js"></script>
+        <script>
+            const ACTIVITY_PAGE_SIZE = 10;
+            const schoolYearFilter = document.getElementById("schoolYearFilter");
+            const configuredSchoolYearPromise = fetch("/api/configuration/1", { credentials: "include" })
+                .then(response => {
+                    if (!response.ok) throw new Error("Unable to load school year configuration");
+                    return response.json();
+                })
+                .then(config => {
+                    const schoolYear = String(config?.schoolYear ?? "").trim();
+                    if (!schoolYear) return "";
+                    if (!Array.from(schoolYearFilter.options).some(option => option.value === schoolYear)) {
+                        schoolYearFilter.add(new Option(schoolYear, schoolYear));
+                    }
+                    schoolYearFilter.value = schoolYear;
+                    return schoolYear;
+                })
+                .catch(error => {
+                    console.warn("Unable to load school year from system configuration:", error);
+                    return "";
+                });
+
+            function getActivityFilters() {
+                return {
+                    studentName: document.getElementById("studentNameFilter")?.value.trim() || "",
+                    level: document.getElementById("levelFilter")?.value || "",
+                    section: document.getElementById("sectionFilter")?.value.trim() || "",
+                    activityType: document.getElementById("activityTypeFilter")?.value || "",
+                    schoolYear: document.getElementById("schoolYearFilter")?.value || ""
+                };
+            }
+
+            function formatDateTime(value) {
+                if (!value) return "-";
+                const d = new Date(value);
+                return d.toLocaleDateString("en-PH", { month: "short", day: "numeric", year: "numeric" }) +
+                    ", " + d.toLocaleTimeString("en-PH", { hour: "numeric", minute: "2-digit" });
+            }
+
+            function esc(str) {
+                if (str == null) return "";
+                return String(str)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
+
+            function initialsOf(name) {
+                if (!name) return "?";
+                return name.trim().split(/\s+/).slice(0, 2).map(p => p[0] || "").join("").toUpperCase() || "?";
+            }
+
+            function formatStudentName(name) {
+                return String(name || "")
+                    .trim()
+                    .toLocaleLowerCase()
+                    .replace(/(^|[\s,.'-])([a-z])/g, (_, separator, letter) => separator + letter.toUpperCase());
+            }
+
+            function toTitleCase(str) {
+                if (!str) return '';
+                return String(str)
+                    .split(' ')
+                    .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+                    .join(' ');
+            }
+
+            function avatarColor(seed) {
+                const palettes = [
+                    "linear-gradient(135deg,#6da8f8,#2f8fe8)",
+                    "linear-gradient(135deg,#0b9d8a,#0f9d8a)",
+                    "linear-gradient(135deg,#f59e0b,#d97706)",
+                    "linear-gradient(135deg,#8b5cf6,#7c3aed)",
+                    "linear-gradient(135deg,#ec4899,#db2777)"
+                ];
+                if (!seed) return palettes[0];
+                let h = 0;
+                for (const ch of String(seed)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+                return palettes[h % palettes.length];
+            }
+
+            function statusBadge(status) {
+                const s = (status || "").toLowerCase();
+                let cls = "status-default";
+                if (s.includes("complet") || s.includes("done")) cls = "status-completed";
+                else if (s.includes("pending")) cls = "status-pending";
+                else if (s.includes("follow")) cls = "status-follow-up";
+                return `<span class="status-badge ${cls}">${esc(status || "-")}</span>`;
+            }
+
+            function typeBadge(type) {
+                const t = (type || "").toLowerCase();
+                let cls = "type-others", icon = "ri-user-line";
+                if (t.includes("clinic"))      { cls = "type-clinic";    icon = "ri-medicine-bottle-line"; }
+                else if (t.includes("library")) { cls = "type-library";   icon = "ri-book-open-line"; }
+                else if (t.includes("guidance")) { cls = "type-guidance";  icon = "ri-chat-3-line"; }
+                else if (t.includes("principal")) { cls = "type-principal"; icon = "ri-user-star-line"; }
+                return `<span class="type-badge ${cls}"><i class="${icon}"></i>${esc(type || "-")}</span>`;
+            }
+
+            function updateStatCards(entries, totalElements) {
+                const set = (id, v) => {
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = (v ?? 0);
+                };
+                set("statTotal", totalElements);
+                let completed = 0, pending = 0, follow = 0;
+                (Array.isArray(entries) ? entries : []).forEach(a => {
+                    const s = (a.status || "").toLowerCase();
+                    if (s.includes("complet") || s.includes("done")) completed++;
+                    else if (s.includes("pending")) pending++;
+                    else if (s.includes("follow")) follow++;
+                });
+                set("statCompleted", completed);
+                set("statPending", pending);
+                set("statFollowUp", follow);
+            }
+
+            async function loadStudentActivities(page = 0, size = ACTIVITY_PAGE_SIZE) {
+                const tableBody = document.getElementById("activityListBody");
+                const filters = getActivityFilters();
+
+                try {
+                    const params = new URLSearchParams({ page, size });
+                    if (filters.studentName) params.set("studentName", filters.studentName);
+                    if (filters.level) params.set("level", filters.level);
+                    if (filters.section) params.set("section", filters.section);
+                    if (filters.activityType) params.set("activityType", filters.activityType);
+                    if (filters.schoolYear) params.set("schoolYear", filters.schoolYear);
+
+                    const res = await fetch(`/api/activities?${params.toString()}`, { credentials: "include" });
+                    if (!res.ok) throw new Error("Failed to fetch activities");
+
+                    const data = await res.json();
+                    const isPagedResponse = data && !Array.isArray(data) && Array.isArray(data.content);
+                    const entries = isPagedResponse ? data.content : (Array.isArray(data) ? data : []);
+                    const pageMetadata = isPagedResponse ? (data.page || data) : null;
+
+                    const currentPage = pageMetadata && Number.isFinite(pageMetadata.number) ? pageMetadata.number : page;
+                    const pageSize = pageMetadata && Number.isFinite(pageMetadata.size) ? pageMetadata.size : Math.max(1, Number(size) || ACTIVITY_PAGE_SIZE);
+                    const totalElements = pageMetadata && Number.isFinite(pageMetadata.totalElements)
+                        ? pageMetadata.totalElements
+                        : entries.length;
+                    const totalPages = pageMetadata && Number.isFinite(pageMetadata.totalPages)
+                        ? pageMetadata.totalPages
+                        : Math.max(1, Math.ceil(totalElements / Math.max(1, pageSize)));
+
+                    renderStudentActivities(entries, currentPage, pageSize);
+                    updateStatCards(entries, totalElements);
+                    renderStudentActivitiesPagination(totalPages, currentPage, pageSize, totalElements);
+                } catch (error) {
+                    console.error(error);
+                    if (tableBody) {
+                        tableBody.innerHTML = `<tr><td colspan="10" class="text-center py-5">
+                            <i class="ri-error-warning-line fs-40 text-muted d-block mb-2"></i>
+                            <span class="text-secondary fs-15">Error loading activities</span>
+                        </td></tr>`;
+                    }
+                }
+            }
+
+            window.loadStudentActivities = loadStudentActivities;
+
+            function renderStudentActivities(entries, page, size) {
+                const tableBody = document.getElementById("activityListBody");
+                if (!tableBody) return;
+                tableBody.innerHTML = "";
+
+                if (!Array.isArray(entries) || entries.length === 0) {
+                    tableBody.innerHTML = `<tr><td colspan="10" class="text-center py-5">
+                        <i class="ri-inbox-line fs-40 text-muted d-block mb-2"></i>
+                        <span class="text-secondary fs-15">No activities found</span>
+                    </td></tr>`;
+                    return;
+                }
+
+                entries.forEach((activity, index) => {
+                    const rowNumber = page * size + index + 1;
+                    const studentName = formatStudentName(activity.studentName);
+                    tableBody.insertAdjacentHTML("beforeend", `
+                        <tr>
+                            <td class="text-secondary">${rowNumber}</td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="avatar-circle" style="background:${avatarColor(activity.studentName)};">${esc(initialsOf(activity.studentName))}</div>
+                                    <div>
+                                        <div class="fw-semibold" style="white-space:nowrap;color:#1e293b;">${esc(studentName || "-")}</div>
+                                        <div class="small text-secondary" style="white-space:nowrap;">${esc(activity.studentNumber || "-")}</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>${esc(activity.level || "-")}</td>
+                            <td>${esc(toTitleCase(activity.section) || "-")}</td>
+                            <td>${typeBadge(activity.activityType)}</td>
+                            <td><span class="desc-cell text-primary" title="${esc(activity.description || "")}">${esc(activity.description || "-")}</span></td>
+                            <td class="time-cell text-secondary">${formatDateTime(activity.startTime || activity.activityDate)}</td>
+                            <td class="time-cell text-secondary">${formatDateTime(activity.endTime)}</td>
+                            <td>${statusBadge(activity.status)}</td>
+                            <td class="text-center">
+                                <div class="d-inline-flex align-items-center gap-2">
+                                <a class="btn btn-sm btn-outline-success view-link fw-medium"
+                                   href="add-activity.html?id=${encodeURIComponent(activity.id)}"
+                                   title="Edit this activity">
+                                    <i class="ri-edit-line"></i>
+                                    <span class="d-none d-md-inline">Edit</span>
+                                </a>
+                                <a class="btn btn-sm btn-outline-primary view-link fw-medium"
+                                   href="student-activities.html?studentNumber=${encodeURIComponent(activity.studentNumber || "")}"
+                                   title="View this student's activities">
+                                    <i class="ri-eye-line"></i>
+                                    <span class="d-none d-md-inline">View</span>
+                                </a>
+                                </div>
+                            </td>
+                        </tr>
+                    `);
+                });
+            }
+
+            function renderStudentActivitiesPagination(totalPages, currentPage, pageSize, totalElements) {
+                const pagination = document.querySelector(".pagination");
+                if (!pagination) return;
+                pagination.innerHTML = "";
+
+                if (totalPages <= 0) {
+                    const infoSpan = document.querySelector(".showing-wrap span");
+                    if (infoSpan) infoSpan.textContent = "Showing 0 to 0 of 0 activities";
+                    return;
+                }
+
+                const maxButtons = 10;
+                let startPage = Math.max(0, currentPage - Math.floor(maxButtons / 2));
+                let endPage = startPage + maxButtons - 1;
+
+                if (endPage >= totalPages) {
+                    endPage = totalPages - 1;
+                    startPage = Math.max(0, endPage - maxButtons + 1);
+                }
+
+                if (currentPage > 0) {
+                    pagination.innerHTML += `
+                        <li class="page-item">
+                            <button type="button" class="page-link" onclick="loadStudentActivities(${currentPage - 1}, ${pageSize})" aria-label="Previous page">
+                                <i class="material-symbols-outlined">west</i>
+                            </button>
+                        </li>`;
+                }
+
+                for (let i = startPage; i <= endPage; i++) {
+                    pagination.innerHTML += `
+                        <li class="page-item">
+                            <button type="button" class="page-link ${i === currentPage ? "active" : ""}" onclick="loadStudentActivities(${i}, ${pageSize})">${i + 1}</button>
+                        </li>`;
+                }
+
+                if (currentPage < totalPages - 1) {
+                    pagination.innerHTML += `
+                        <li class="page-item">
+                            <button type="button" class="page-link" onclick="loadStudentActivities(${currentPage + 1}, ${pageSize})" aria-label="Next page">
+                                <i class="material-symbols-outlined">east</i>
+                            </button>
+                        </li>`;
+                }
+
+                const start = totalElements > 0 ? currentPage * pageSize + 1 : 0;
+                const end = totalElements > 0 ? Math.min((currentPage + 1) * pageSize, totalElements) : 0;
+                const infoSpan = document.querySelector(".showing-wrap span");
+                if (infoSpan) {
+                    infoSpan.textContent = `Showing ${start} to ${end} of ${totalElements} activities`;
+                }
+            }
+
+            document.addEventListener("userReady", async event => {
+                const activityTypeFilter = document.getElementById("activityTypeFilter");
+                const role = String(event.detail?.role || "").toUpperCase();
+                const activityTypeByRole = {
+                    NURSE: "Clinic",
+                    LIBRARIAN: "Library",
+                    GUIDANCE: "Guidance",
+                    PRINCIPAL: "Principal"
+                };
+                const canSelectAllActivityTypes = ["ADMIN", "REGISTRAR"].includes(role);
+
+                activityTypeFilter.value = activityTypeByRole[role] || "";
+                activityTypeFilter.disabled = !canSelectAllActivityTypes;
+
+                await configuredSchoolYearPromise;
+                loadStudentActivities(0, ACTIVITY_PAGE_SIZE);
+            });
+
+            document.addEventListener("DOMContentLoaded", () => {
+                ["studentNameFilter", "levelFilter", "sectionFilter", "activityTypeFilter", "schoolYearFilter"].forEach(id => {
+                    const input = document.getElementById(id);
+                    if (!input) return;
+
+                    const eventName = input.tagName === "SELECT" ? "change" : "input";
+                    input.addEventListener(eventName, () => loadStudentActivities(0, ACTIVITY_PAGE_SIZE));
+                });
+            });
+        </script>
+    </body>
+</html>

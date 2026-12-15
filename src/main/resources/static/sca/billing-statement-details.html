@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="zxx">
+    <head>
+		<script src="assets/js/auth.js"></script>
+		<script src="assets/js/alert.js"></script>
+		<!-- Required meta tags -->
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+		<!-- Links Of CSS File -->
+		<link rel="stylesheet" href="assets/css/sidebar-menu.css">
+		<link rel="stylesheet" href="assets/css/simplebar.css">
+		<link rel="stylesheet" href="assets/css/prism.css">
+        <link rel="stylesheet" href="assets/css/quill.snow.css">
+        <link rel="stylesheet" href="assets/css/remixicon.css">
+        <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+        <link rel="stylesheet" href="assets/css/jsvectormap.min.css">
+		<link rel="stylesheet" href="assets/css/style.css">
+        <style>
+            /* Account details page accents */
+            .account-hero {
+                background: linear-gradient(105deg, #15803d 0%, #16a34a 50%, #0f766e 110%);
+            }
+            .hero-icon {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 54px;
+                height: 54px;
+                border-radius: 14px;
+                background: rgba(255, 255, 255, 0.16);
+                color: #fff;
+            }
+            .account-details-card {
+                position: relative;
+                overflow: hidden;
+            }
+            .account-details-card::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 5px;
+                background: linear-gradient(90deg, #5d4fe3, #22a093);
+            }
+
+            /* Table polish */
+            .grade-table thead tr {
+                background-color: #f1f5f9;
+            }
+            .grade-table thead th {
+                color: #475569;
+                font-size: 13px;
+                text-transform: uppercase;
+                letter-spacing: 0.4px;
+                white-space: nowrap;
+            }
+            .grade-table tbody tr:hover {
+                background-color: #eef2ff;
+            }
+            .grade-table .grand-total-row {
+                background-color: #e6f7f3;
+            }
+            .grade-table .grand-total-row td {
+                font-weight: 600;
+                color: #0f766e;
+            }
+
+            /* Dark mode overrides */
+            [data-theme="dark"] .grade-table thead tr {
+                background-color: #1e293b;
+            }
+            [data-theme="dark"] .grade-table thead th {
+                color: #cbd5e1;
+            }
+            [data-theme="dark"] .grade-table tbody tr:hover {
+                background-color: #24304a;
+            }
+            [data-theme="dark"] .grade-table .grand-total-row {
+                background-color: #0f3d36;
+            }
+            [data-theme="dark"] .grade-table .grand-total-row td {
+                color: #6ee7c7;
+            }
+            body[data-theme="dark"] .payroll-page-breadcrumb, body[sidebar-dark-light-data-theme="sidebar-dark"] .payroll-page-breadcrumb { background:#263241 !important; }
+        </style>
+		
+		<!-- Favicon -->
+		<link rel="icon" type="image/png" href="assets/images/logo-icon3.png">
+        
+		<!-- Title -->
+		<title>St. Cyr Academy - Student Management System</title>
+    </head>
+    <body class="bg-body-bg">
+        
+        <!-- Start Preloader Area -->
+        <div class="preloader" id="preloader">
+            <div class="preloader">
+                <div class="waviy position-relative">
+                    <span class="d-inline-block">S</span>
+                    <span class="d-inline-block">M</span>
+                    <span class="d-inline-block">S</span>
+                </div>
+            </div>
+        </div>
+        <!-- End Preloader Area -->
+
+        <!-- Start Sidebar Area -->
+        <div class="sidebar-area" id="sidebar-area">
+            <div class="logo position-relative d-flex align-items-center justify-content-between">
+                <a href="student-list.html" class="d-block text-decoration-none position-relative">
+                    <img src="assets/images/logo-icon.png" alt="logo-icon">
+                    <span class="logo-text text-secondary fw-semibold">SMS</span>
+                </a> 
+                <button class="sidebar-burger-menu-close bg-transparent py-3 border-0 opacity-0 z-n1 position-absolute top-50 end-0 translate-middle-y" id="sidebar-burger-menu-close">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(45deg);"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(-45deg);"></span>
+                </button>
+                <button class="sidebar-burger-menu bg-transparent p-0 border-0" id="sidebar-burger-menu">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                </button>
+            </div>
+
+            <aside id="layout-menu" class="layout-menu menu-vertical menu active" data-simplebar>
+                <div class="menu-inner">
+                    <!-- your menu items here -->
+                </div>
+            </aside>
+        </div>
+        <!-- End Sidebar Area -->
+
+        <!-- Start Main Content Area -->
+        <div class="container-fluid">
+            <div class="main-content d-flex flex-column">
+                <!-- Start Header Area -->
+                <header class="header-area bg-white mb-4 rounded-10 border border-white" id="header-area">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="left-header-content">
+                                <ul class="d-flex align-items-center ps-0 mb-0 list-unstyled justify-content-center justify-content-md-start">
+                                    <li class="d-xl-none">
+                                        <button class="header-burger-menu bg-transparent p-0 border-0 position-relative top-3" id="header-burger-menu">
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <form class="src-form position-relative">
+                                            <!-- <input type="text" class="form-control" placeholder="Search here..."> -->
+                                             <div class="brand-lockup" aria-label="ST. CYR ACADEMY School Management System"><span class="brand-mark">SCA</span><span class="brand-copy"><strong>ST. CYR ACADEMY</strong><small>School Management System</small></span></div>
+                                            <div class="src-btn position-absolute top-50 start-0 translate-middle-y bg-transparent p-0 border-0">
+                                                
+                                            </div>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+	                    <div class="col-md-6" id="navMenu">
+	                        
+	                    </div>
+                    </div>
+                </header>
+                <!-- End Header Area -->
+
+                <div class="main-content-container overflow-hidden">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 mt-1">
+                        <h3 class="mb-0">Statement of Account</h3>
+
+                        <nav class="payroll-page-breadcrumb" style="flex-shrink:0;padding:10px 16px;border-radius:999px;background:#f4f7fb;" aria-label="breadcrumb">
+                            <ol class="breadcrumb align-items-center mb-0 lh-1">
+                                <li class="breadcrumb-item active" aria-current="page">
+                                    <span>Statement of Account</span>
+                                </li>
+                                <li class="breadcrumb-item active" aria-current="page">
+                                    <span class="text-secondary">Account Details</span>
+                                </li>
+                            </ol>
+                        </nav>
+                    </div>
+                    
+                    <div class="card account-hero border-0 mb-4 overflow-hidden rounded-10">
+                        <div class="account-hero-inner d-flex flex-wrap justify-content-between align-items-center gap-3 p-4">
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="hero-icon"><i class="ri-bill-line fs-28"></i></span>
+                                <div>
+                                    <h4 class="mb-1 fs-4 text-white fw-semibold">Statement of Account</h4>
+                                    <span class="d-block text-white-50 fs-14">Billing statement details for your records</span>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button id="printBtn" class="btn btn-outline-light fw-medium">
+                                    <i class="ri-printer-line fs-16 align-middle me-1"></i> Print
+                                </button>
+                                <button id="downloadBtn" class="btn btn-outline-light fw-medium">
+                                    <i class="ri-download-2-line fs-16 align-middle me-1"></i> Download
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card bg-white rounded-10 border border-white p-20 rounded-bottom-0 account-details-card">
+                        <h3 class="mb-20">Account Details</h3>
+                        <div class="d-md-flex justify-content-between align-items-center">
+                            <div>
+								<h3 class="fw-normal mb-30">
+								    <span class="text-body">Account Number:</span>
+								    <span class="soa-number"></span>
+								</h3>
+                                <ul class="list-unstyled mb-0 p-0">
+                                    <li class="fs-18">Invoice To:</li>
+                                    <li class="fs-18 text-secondary customer-name"></li>
+                                    <li class="fs-18 text-secondary address"></li>
+									<li class="fs-18 text-secondary contact"></li>
+                                </ul>
+                            </div>
+                            <!-- <img src="assets/images/qr-code.png" class="my-4 my-md-0" alt="qr-code"> -->
+                            <div class="text-md-end">
+								<h3 class="fw-normal mb-30">
+								    <span class="text-body">Date:</span>
+								    <span class="pay-date"></span>
+								</h3>
+                                <ul class="list-unstyled mb-0 p-0">
+                                    <li class="fs-18">Pay To:</li>
+                                    <li class="fs-18 text-secondary">St. Cyr Academy</li>
+                                    <li class="fs-18 text-secondary pay-method"></li>
+									<li class="fs-18 text-secondary mail">Dr. A. Santos Avenue, Sucat, Parañaque City</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card bg-white rounded-10 border-0 mb-4">
+                        <div class="default-table-area mx-minus-1 table-invoice-details">
+                            <div class="table-responsive">
+                                <table class="table align-middle grade-table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col" class="fw-medium pe-0 rtl-pe">No</th>
+                                            <th scope="col" class="fw-medium">Item Description</th>
+                                            <th scope="col" class="fw-medium">Quantity</th>
+                                            <th scope="col" class="fw-medium">Price</th>
+                                            <th scope="col" class="fw-medium text-start">Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="invoice-tbody">
+                                        <!-- Rows will be generated dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-wrap align-items-center justify-content-center gap-4 mt-4 mb-20 px-2">
+                            <span class="fs-15 text-secondary"><i class="ri-list-check me-1 text-primary"></i> Items: <span class="fw-semibold text-body" id="itemsCount">0</span></span>
+                            <span class="fs-15 text-secondary"><i class="ri-money-dollar-circle-line me-1 text-primary"></i> Amount Due: <span class="fw-semibold text-body" id="amountDue">&mdash;</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-grow-1"></div>
+
+				<!-- Start Footer Area -->
+				<footer class="footer-area bg-white text-center rounded-10 rounded-bottom-0">
+				    <p class="fs-16 text-body">© <span class="text-secondary">School Management System</span> is Owned by <a href="https://stcyracademy.cloud/" target="_blank" class="text-decoration-none text-primary">St. Cyr Academy</a></p>
+				</footer>
+                <!-- End Footer Area -->
+            </div>
+        </div>
+        <!-- Start Main Content Area -->
+
+        <button class="btn btn-primary theme-settings-btn p-0 position-fixed z-2 text-center rounded-circle" style="bottom: 24px; right: 24px; width: 56px; height: 56px; line-height: 54px;" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling">
+            <i class="text-white ri-settings-3-fill fs-28" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Click On Theme Settings"></i>
+        </button>
+        
+        <!-- Start Theme Setting Area -->
+        <div class="offcanvas offcanvas-end bg-white border-0" data-bs-scroll="true" data-bs-backdrop="true" tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel" style="box-shadow: 0 4px 20px #2f8fe812 !important; max-width: 300px;">
+            <div class="offcanvas-header bg-light p-20">
+                <h5 class="offcanvas-title fs-18 fw-medium" id="offcanvasScrollingLabel">Configuration Panel</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body p-0 overflow-hidden">
+                <div class="last-child-none" style="max-height: 858px;" data-simplebar>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">RTL Mode</h4>
+                        <div class="rtl-btn">
+                            <label id="switch">
+                                <input type="checkbox" onchange="toggleTheme()" class="toggle-switch rtl-switch" id="slider">
+                            </label>
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Only Sidebar Dark</h4>
+                        <div class="sidebar-light-dark" id="sidebar-light-dark">
+                            <input type="checkbox" class="toggle-switch sidebar-dark-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Only Header Dark</h4>
+                        <div class="header-light-dark" id="header-light-dark">
+                            <input type="checkbox" class="toggle-switch header-dark-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Right Sidebar</h4>
+                        <div class="right-sidebar" id="right-sidebar">
+                            <input type="checkbox" class="toggle-switch right-sidebar-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Hide Sidebar</h4>
+                        <div class="icon-sidebar" id="icon-sidebar">
+                            <input type="checkbox" class="toggle-switch icon-sidebar-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Bordered Card</h4>
+                        <div class="card-border" id="card-border">
+                            <input type="checkbox" class="toggle-switch border-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Card Border Radius</h4>
+                        <div class="card-radius-square" id="card-radius-square">
+                            <input type="checkbox" class="toggle-switch border-radius-switch">
+                        </div>
+                    </div>
+                    
+                    <div class="p-20 border-bottom child">
+                        <a href="#" class="btn btn-primary text-white">
+                            SMS
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Theme Setting Area -->
+     
+        <!-- Link Of JS File -->
+        <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <script src="assets/js/sidebar-menu.js"></script>
+        <script src="assets/js/quill.min.js"></script>
+        <script src="assets/js/data-table.js"></script>
+        <script src="assets/js/prism.js"></script>
+        <script src="assets/js/clipboard.min.js"></script>
+        <script src="assets/js/simplebar.min.js"></script>
+        <script src="assets/js/apexcharts.min.js"></script>
+        <script src="assets/js/echarts.min.js"></script>
+        <script src="assets/js/swiper-bundle.min.js"></script>
+        <script src="assets/js/fullcalendar.main.js"></script>
+        <script src="assets/js/jsvectormap.min.js"></script>
+        <script src="assets/js/world-merc.js"></script>
+        <script src="assets/js/custom/apexcharts.js"></script>
+        <script src="assets/js/custom/echarts.js"></script>
+        <script src="assets/js/custom/maps.js"></script>
+        <script src="assets/js/custom/custom.js"></script>
+		<script>
+            const urlParams = new URLSearchParams(window.location.search);
+            const soa = urlParams.get("soa");
+
+            if (soa) {
+                loadSOA(soa);
+            }
+
+            function loadSOA(soa) {
+            // 🔎 Get customerType from URL query string
+            const params = new URLSearchParams(window.location.search);
+            const customerType = params.get("customerType") || "Student"; // default fallback
+
+            // ✅ Choose endpoint based on customerType
+            const endpoint = (customerType === "Customer")
+                ? `/api/customer-fees/soa/${soa}`
+                : `/api/fees/soa/${soa}`;
+
+            fetch(endpoint, { credentials: "include" })
+                .then(res => {
+                    console.log("Response status:", res.status);
+                    if (!res.ok) throw new Error("SOA not found");
+                    return res.json();
+                })
+                .then(data => {
+                    console.log("Fetched SOA data:", data);
+
+                    const formatPHP = (amount) =>
+                        new Intl.NumberFormat('en-PH', {
+                            style: 'currency',
+                            currency: 'PHP'
+                        }).format(amount);
+
+                    // HEADER
+                    document.querySelector(".soa-number").innerText = data.soaNumber || "";
+                    document.querySelector(".customer-name").innerText = data.customerName || "";
+                    document.querySelector(".address").innerText = data.address || "";
+                    document.querySelector(".contact").innerText = data.customerContact || "";
+                    document.querySelector(".pay-date").innerText = data.date || "";
+                    document.querySelector(".pay-method").innerText = data.paymentMethod || "";
+
+                    // Parse particulars into items
+                    const particularsStr = data.particulars || "";
+                    const items = particularsStr.split("~").map(item => {
+                        const parts = item.split("|");
+                        return {
+                            title: parts[0]?.trim() || "",
+                            quantity: parseInt(parts[1]) || 1,
+                            amount: parseFloat(parts[2]) || 0
+                        };
+                    }).filter(item => item.title && item.amount > 0);
+
+                    // Generate table rows
+                    let tbodyHTML = "";
+                    let grandTotal = 0;
+
+                    if (items.length === 0) {
+                        tbodyHTML = `
+                            <tr>
+                                <td colspan="5" class="text-center text-secondary">
+                                    No particulars found
+                                </td>
+                            </tr>
+                        `;
+                    } else {
+                        items.forEach((item, index) => {
+                            const no = (index + 1).toString().padStart(2, '0');
+
+                            // 👉 If Tuition Fee, add penaltyAmount to the item amount
+                            let effectiveAmount = item.amount;
+                            if (data.feeType && data.feeType.toLowerCase() === "tuition fee") {
+                                effectiveAmount += (data.penaltyAmount || 0);
+                            }
+
+                            const price = formatPHP(effectiveAmount);
+                            const lineTotal = formatPHP(effectiveAmount * item.quantity);
+                            grandTotal += effectiveAmount * item.quantity;
+
+                            tbodyHTML += `
+                                <tr>
+                                    <td class="text-body pe-0 rtl-pe" style="width: 70px;">${no}</td>
+                                    <td class="text-secondary fw-medium">${item.title}</td>
+                                    <td class="text-body">${item.quantity}</td>
+                                    <td class="text-body">${price}</td>
+                                    <td class="text-body text-start">${lineTotal}</td>
+                                </tr>
+                            `;
+                        });
+
+                        // Add grand total row
+                        tbodyHTML += `
+                            <tr class="grand-total-row">
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-secondary fw-medium">Grand Total</td>
+                                <td class="text-secondary text-start">${formatPHP(grandTotal)}</td>
+                            </tr>
+                        `;
+                    }
+
+                    document.getElementById("invoice-tbody").innerHTML = tbodyHTML;
+
+                    // Update the summary chips under the table
+                    const itemsInfo = document.getElementById("itemsCount");
+                    if (itemsInfo) itemsInfo.innerText = items.length;
+                    const amountEl = document.getElementById("amountDue");
+                    if (amountEl) amountEl.innerText = formatPHP(grandTotal);
+                })
+                .catch(err => {
+                    console.error("Fetch error:", err);
+                    alert("SOA not found or API failed");
+                });
+        }
+        </script>
+        <!-- Add jsPDF and autoTable from CDN -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const { jsPDF } = window.jspdf;
+
+                function generatePDF() {
+                    const doc = new jsPDF();
+                    const pageW = doc.internal.pageSize.getWidth();
+                    const margin = 12;
+
+                    // Read current statement data
+                    const soaNumber = document.querySelector(".soa-number")?.textContent || "";
+                    const customerName = document.querySelector(".customer-name")?.textContent || "";
+                    const address = document.querySelector(".address")?.textContent || "";
+                    const contact = document.querySelector(".contact")?.textContent || "";
+                    const payDate = document.querySelector(".pay-date")?.textContent || "";
+                    const payMethod = document.querySelector(".pay-method")?.textContent || "";
+
+                    // ----- Branding header band -----
+                    doc.setFillColor(22, 160, 133);
+                    doc.rect(0, 0, pageW, 40, "F");
+                    doc.setTextColor(255, 255, 255);
+                    doc.setFont("helvetica", "bold");
+                    doc.setFontSize(16);
+                    doc.text("ST. CYR ACADEMY", pageW / 2, 15, { align: "center" });
+                    doc.setFont("helvetica", "normal");
+                    doc.setFontSize(10);
+                    doc.text("Dr. A. Santos Avenue, Sucat, Parañaque City", pageW / 2, 23, { align: "center" });
+                    doc.setFont("helvetica", "bold");
+                    doc.setFontSize(12);
+                    doc.text("Statement of Account", pageW / 2, 33, { align: "center" });
+
+                    // Thin divider under the header band
+                    doc.setDrawColor(210, 214, 220);
+                    doc.line(margin, 48, pageW - margin, 48);
+
+                    // ----- INVOICE TO / PAY TO columns -----
+                    const colGap = 10;
+                    const colW = (pageW - 2 * margin - colGap) / 2;
+                    const leftX = margin;
+                    const colX = margin + colW + colGap;
+                    let y = 56;
+
+                    doc.setFontSize(10);
+                    doc.setFont("helvetica", "bold");
+                    doc.setTextColor(22, 160, 133);
+                    doc.text("INVOICE TO", margin, y);
+                    doc.setTextColor(51, 65, 85);
+                    y += 5;
+                    doc.setFontSize(11);
+                    const customerLines = doc.splitTextToSize(customerName || "-", colW);
+                    doc.text(customerLines, leftX, y);
+                    doc.setFont("helvetica", "normal");
+                    doc.setFontSize(9.5);
+                    doc.setTextColor(90, 100, 115);
+                    y += Math.max(customerLines.length, 1) * 5;
+                    const addressLines = doc.splitTextToSize(address || "-", colW);
+                    doc.text(addressLines, leftX, y);
+                    y += Math.max(addressLines.length, 1) * 4.5;
+                    const contactLines = doc.splitTextToSize("Contact: " + (contact || "-"), colW);
+                    doc.text(contactLines, leftX, y);
+                    y += Math.max(contactLines.length, 1) * 4.5;
+                    const leftBottom = y;
+
+                    let ry = 56;
+                    doc.setFont("helvetica", "bold");
+                    doc.setFontSize(10);
+                    doc.setTextColor(22, 160, 133);
+                    doc.text("PAY TO", colX, ry);
+                    doc.setTextColor(51, 65, 85);
+                    ry += 5;
+                    doc.setFontSize(11);
+                    doc.text("St. Cyr Academy", colX, ry);
+                    doc.setFont("helvetica", "normal");
+                    doc.setFontSize(9.5);
+                    doc.setTextColor(90, 100, 115);
+                    ry += 5;
+                    const payMethodLines = doc.splitTextToSize("Pay Method: " + (payMethod || "-"), colW);
+                    doc.text(payMethodLines, colX, ry);
+                    ry += Math.max(payMethodLines.length, 1) * 4.5;
+                    const payDateLines = doc.splitTextToSize("Date: " + (payDate || "-"), colW);
+                    doc.text(payDateLines, colX, ry);
+                    ry += Math.max(payDateLines.length, 1) * 4.5;
+                    const rightBottom = ry;
+
+                    // ----- Statement number band -----
+                    const infoBottom = Math.max(leftBottom, rightBottom) + 12;
+                    doc.setFillColor(245, 248, 250);
+                    doc.roundedRect(margin, infoBottom, pageW - 2 * margin, 11, 2, 2, "F");
+                    doc.setFont("helvetica", "bold");
+                    doc.setFontSize(9.5);
+                    doc.setTextColor(51, 65, 85);
+                    doc.text("Statement No.: " + soaNumber, margin + 4, infoBottom + 7.5);
+
+                    // ----- Collect table data -----
+                    const rows = [];
+                    let grandTotal = 0;
+                    let totalRowIndex = -1;
+
+                    const formatNumber = val => {
+                        const num = parseFloat(String(val).replace(/[^0-9.-]+/g, ""));
+                        return isNaN(num) ? "" : num.toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                    };
+
+                    document.querySelectorAll("#invoice-tbody tr").forEach(tr => {
+                        const cells = tr.querySelectorAll("td");
+                        if (cells.length < 5) return;
+                        const no = cells[0]?.textContent.trim() || "";
+                        const desc = cells[1]?.textContent.trim() || "";
+                        const qty = cells[2]?.textContent.trim() || "";
+                        const price = cells[3]?.textContent.trim() || "";
+                        const total = cells[4]?.textContent.trim() || "";
+
+                        if (desc.toLowerCase() === "grand total") {
+                            totalRowIndex = rows.length;
+                            rows.push([no, desc, qty, formatNumber(price), formatNumber(total)]);
+                            return;
+                        }
+
+                        rows.push([no, desc, qty, formatNumber(price), formatNumber(total)]);
+
+                        const numericTotal = parseFloat(String(total).replace(/[^0-9.-]+/g, ""));
+                        if (!isNaN(numericTotal)) grandTotal += numericTotal;
+                    });
+
+                    // ----- Items table -----
+                    doc.autoTable({
+                        head: [["No", "Item Description", "Quantity", "Price", "Total"]],
+                        body: rows,
+                        startY: infoBottom + 18,
+                        margin: { left: margin, right: margin },
+                        styles: { fontSize: 9.5, cellPadding: 4.2, textColor: [51, 65, 85] },
+                        headStyles: { fillColor: [22, 160, 133], textColor: 255, fontStyle: "bold", halign: "center" },
+                        alternateRowStyles: { fillColor: [245, 248, 250] },
+                        columnStyles: {
+                            0: { cellWidth: 26, halign: "center" },
+                            1: { cellWidth: "auto" },
+                            2: { halign: "center" },
+                            3: { halign: "right" },
+                            4: { halign: "right" }
+                        },
+                        didParseCell: (data) => {
+                            if (data.row.index === totalRowIndex) {
+                                data.cell.styles.fillColor = [22, 160, 133];
+                                data.cell.styles.textColor = 255;
+                                data.cell.styles.fontStyle = "bold";
+                            }
+                        }
+                    });
+
+                    // ----- Footer with page numbers -----
+                    const pageCount = doc.internal.getNumberOfPages();
+                    for (let i = 1; i <= pageCount; i++) {
+                        doc.setPage(i);
+                        doc.setFont("helvetica", "normal");
+                        doc.setFontSize(8.5);
+                        doc.setTextColor(130, 140, 155);
+                        const pageHeight = doc.internal.pageSize.getHeight();
+                        doc.text(`Page ${i} of ${pageCount}`, pageW - margin, pageHeight - 8, { align: "right" });
+                        doc.text("St. Cyr Academy • Student Management System", margin, pageHeight - 8);
+                    }
+
+                    return doc;
+                }
+
+                // Print button
+                document.getElementById("printBtn").addEventListener("click", function () {
+                    const doc = generatePDF();
+                    doc.autoPrint();
+                    window.open(doc.output("bloburl"), "_blank");
+                });
+
+                // Download button
+                document.getElementById("downloadBtn").addEventListener("click", function () {
+                    const doc = generatePDF();
+                    doc.save("StatementOfAccount.pdf");
+                });
+            });
+        </script>
+    </body>
+</html>

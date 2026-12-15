@@ -1,0 +1,225 @@
+# Student Grading System (Elementary - Philippines)
+
+## 🎯 Overview
+This grading system is designed for elementary schools in the Philippines, following the Department of Education (DepEd) K–12 grading policy. It ensures standardized computation of grades across subjects and quarters.
+
+---
+
+## 📚 Subjects
+Typical elementary subjects include:
+- English
+- Filipino
+- Mathematics
+- Science
+- Araling Panlipunan (Social Studies)
+- MAPEH (Music, Arts, PE, Health)
+- Edukasyon sa Pagpapakatao (Values Education)
+
+---
+
+## 🗓️ Grading Periods
+- 4 quarters per school year
+- Each quarter contributes equally to the final grade
+
+---
+
+## 🧮 Assessment Components
+DepEd requires weighted components for each subject:
+
+| Component          | Weight |
+|--------------------|--------|
+| Written Work (WW)  | 30%    |
+| Performance Tasks (PT) | 50% |
+| Quarterly Assessment (QA) | 20% |
+
+---
+
+## 📊 Computation Flow
+
+1. **Record Scores**
+   - Teachers input raw scores for WW, PT, QA.
+   - Scores are normalized:  
+     
+
+\[
+     \text{Normalized Score} = \frac{\text{Student Score}}{\text{Highest Possible Score}} \times 100
+     \]
+
+
+
+2. **Quarterly Grade**
+   
+
+\[
+   \text{Quarterly Grade} = (WW \times 0.30) + (PT \times 0.50) + (QA \times 0.20)
+   \]
+
+
+
+3. **Final Grade**
+   - Average of all 4 quarters
+   - Rounded to whole numbers
+
+4. **Descriptors (DepEd Standard)**
+   - 90–100 → Outstanding
+   - 85–89 → Very Satisfactory
+   - 80–84 → Satisfactory
+   - 75–79 → Fairly Satisfactory
+   - Below 75 → Did Not Meet Expectations
+
+---
+
+## 🖥️ System Features
+
+- **Teacher Dashboard**
+  - Input scores per student per subject
+  - Automatic computation of quarterly and final grades
+  - Generate class reports
+
+- **Student Profile**
+  - Shows grades per subject and descriptors
+  - Attendance and behavior notes
+
+- **Parent Portal**
+  - Access to report cards
+  - Notifications for low performance
+
+- **Admin Tools**
+  - Manage subjects, sections, teachers
+  - Export grades to DepEd-compliant forms (SF9, SF10)
+
+---
+
+## 🛡️ Safeguards
+- Validation: no grade below 0 or above 100
+- Audit trail: logs who entered/edited grades
+- Secure login for teachers, parents, and admins
+
+---
+
+## ✅ Example Grade Computation
+
+**Subject: Mathematics (Quarter 1)**  
+- Written Work: 85  
+- Performance Tasks: 90  
+- Quarterly Assessment: 80  
+
+
+
+\[
+\text{Quarterly Grade} = (85 \times 0.30) + (90 \times 0.50) + (80 \times 0.20) = 25.5 + 45 + 16 = 86.5 \approx 87
+\]
+
+
+
+**Descriptor:** Very Satisfactory
+
+---
+
+# 📚 Student Grading System Database Design
+
+This schema is designed for an elementary grading system in the Philippines, aligned with DepEd K–12 standards.
+
+---
+
+## 🧑‍🎓 Students Table
+
+Stores student information.
+
+| Column               | Type        | Notes |
+|----------------------|-------------|-------|
+| id                   | BIGINT PK   | Auto-generated |
+| lrn                  | VARCHAR(12) | Unique, required |
+| student_number       | VARCHAR(50) | Optional |
+| first_name           | VARCHAR(100)| Required |
+| middle_name          | VARCHAR(100)| Optional |
+| last_name            | VARCHAR(100)| Required |
+| birth_date           | DATE        | Required |
+| age                  | INT         | Derived or stored |
+| gender               | VARCHAR(10) | Male/Female |
+| citizenship          | VARCHAR(50) | Required |
+| religion             | VARCHAR(50) | Optional |
+| address              | VARCHAR(255)| Required |
+| fathers_name         | VARCHAR(100)| Optional |
+| mothers_name         | VARCHAR(100)| Optional |
+| guardian_name        | VARCHAR(100)| Required |
+| guardian_contact     | VARCHAR(20) | Required |
+| level                | VARCHAR(50) | e.g., Grade 1 |
+| section              | VARCHAR(50) | e.g., Section A |
+| school_year          | VARCHAR(20) | Default: 2026-2027 |
+| school_last_attended | VARCHAR(255)| Optional |
+| status               | ENUM        | CREATED, ENROLLED, etc. |
+| is_new_student       | BOOLEAN     | Required |
+| is_returning_student | BOOLEAN     | Required |
+| user_key             | UUID        | For tracking |
+| image_path           | VARCHAR(255)| Optional |
+
+---
+
+## 📖 Subjects Table
+
+Defines subjects offered.
+
+| Column      | Type        | Notes |
+|-------------|-------------|-------|
+| id          | BIGINT PK   | Auto-generated |
+| name        | VARCHAR(100)| e.g., Mathematics |
+| description | TEXT        | Optional |
+
+---
+
+## 📝 Grades Table
+
+Stores quarterly grades per student per subject.
+
+| Column           | Type        | Notes |
+|------------------|-------------|-------|
+| id               | BIGINT PK   | Auto-generated |
+| student_id       | BIGINT FK   | → students.id |
+| subject_id       | BIGINT FK   | → subjects.id |
+| quarter          | INT         | 1–4 |
+| written_work     | DECIMAL(5,2)| Normalized score |
+| performance_task | DECIMAL(5,2)| Normalized score |
+| quarterly_exam   | DECIMAL(5,2)| Normalized score |
+| quarterly_grade  | DECIMAL(5,2)| Computed |
+| final_grade      | DECIMAL(5,2)| Average of 4 quarters |
+| descriptor       | VARCHAR(50) | Outstanding, Satisfactory, etc. |
+
+---
+
+## 👩‍🏫 Teachers Table (Optional)
+
+Tracks teachers and their assigned subjects.
+
+| Column      | Type        | Notes |
+|-------------|-------------|-------|
+| id          | BIGINT PK   | Auto-generated |
+| name        | VARCHAR(100)| Teacher’s name |
+| email       | VARCHAR(100)| Login credential |
+| subject_id  | BIGINT FK   | → subjects.id |
+
+---
+
+## 🔗 Relationships
+
+- **students → grades**: One student can have many grades.
+- **subjects → grades**: One subject can have many grades.
+- **teachers → subjects**: One teacher can handle multiple subjects.
+
+---
+
+## ✅ Example ER Diagram (Textual)
+
+students (1) ────< grades >──── (1) subjects
+teachers (1) ────< subjects
+
+
+---
+
+## 🛡️ Notes
+
+- Age can be computed dynamically from `birth_date` using application logic.
+- Grades follow DepEd’s weighted components: Written Work (30%), Performance Tasks (50%), Quarterly Assessment (20%).
+- Final grade is the average of 4 quarters, rounded to whole numbers.
+- Descriptors: Outstanding, Very Satisfactory, Satisfactory, Fairly Satisfactory, Did Not Meet Expectations.
+

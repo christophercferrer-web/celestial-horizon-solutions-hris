@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zxx">
+    <head>
+		<script src="assets/js/auth.js"></script>
+		<script src="assets/js/alert.js"></script>
+		<!-- Required meta tags -->
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+		<!-- Links Of CSS File -->
+		<link rel="stylesheet" href="assets/css/sidebar-menu.css">
+		<link rel="stylesheet" href="assets/css/simplebar.css">
+		<link rel="stylesheet" href="assets/css/prism.css">
+        <link rel="stylesheet" href="assets/css/quill.snow.css">
+        <link rel="stylesheet" href="assets/css/remixicon.css">
+        <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+        <link rel="stylesheet" href="assets/css/jsvectormap.min.css">
+		<link rel="stylesheet" href="assets/css/style.css">
+		
+		<!-- Favicon -->
+		<link rel="icon" type="image/png" href="assets/images/logo-icon3.png">
+        
+		<!-- Title -->
+		<title>St. Cyr Academy - Student Management System</title>
+        <style>
+            .payroll-page-heading { display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; padding:20px 24px; background:#fff; border:1px solid #fff; border-radius:10px; box-shadow:0 8px 24px rgba(30,58,95,.06); margin-top:4px; }
+            .payroll-page-heading-content { display:flex; align-items:center; gap:16px; min-width:0; }
+            .payroll-page-heading-icon { display:inline-flex; align-items:center; justify-content:center; width:54px; height:54px; flex-shrink:0; border-radius:10px; background:#e7f0fe; color:#2563eb; font-size:26px; }
+            .enroll-page-breadcrumb { flex-shrink:0; padding:10px 16px; border-radius:999px; background:#f4f7fb; }
+            .enroll-section-header { display:flex; align-items:center; gap:14px; }
+            .enroll-section-icon { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; flex-shrink:0; border-radius:12px; font-size:22px; color:#fff; }
+            .enroll-step-badge { margin-left:auto; flex-shrink:0; border-radius:999px; padding:6px 13px; font-size:11px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; }
+            .guide-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:14px; }
+            .guide-list li { display:flex; gap:12px; }
+            .guide-step { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; flex-shrink:0; border-radius:50%; font-size:12px; font-weight:700; color:#fff; background:linear-gradient(135deg,#2f8fe8,#1d6fd1); }
+            .submit-bar { border-top:1px dashed #e2e8f0; padding-top:18px; }
+            [data-theme="dark"] .payroll-page-heading,
+            [data-theme="dark"] .payroll-page-heading .enroll-page-breadcrumb,
+            [data-theme="dark"] .card { background:#131920; border-color:#1f2937; }
+        </style>
+    </head>
+    <body class="bg-body-bg">
+        
+        <!-- Start Preloader Area -->
+        <div class="preloader" id="preloader">
+            <div class="preloader">
+                <div class="waviy position-relative">
+                    <span class="d-inline-block">S</span>
+                    <span class="d-inline-block">M</span>
+                    <span class="d-inline-block">S</span>
+                </div>
+            </div>
+        </div>
+        <script>
+            window.addEventListener("load", () => {
+                document.getElementById("preloader")?.remove();
+            });
+        </script>
+        <!-- End Preloader Area -->
+
+        <!-- Start Sidebar Area -->
+        <div class="sidebar-area" id="sidebar-area">
+            <div class="logo position-relative d-flex align-items-center justify-content-between">
+                <a href="student-list.html" class="d-block text-decoration-none position-relative">
+                    <img src="assets/images/logo-icon.png" alt="logo-icon">
+                    <span class="logo-text text-secondary fw-semibold">SMS</span>
+                </a> 
+                <button class="sidebar-burger-menu-close bg-transparent py-3 border-0 opacity-0 z-n1 position-absolute top-50 end-0 translate-middle-y" id="sidebar-burger-menu-close">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(45deg);"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(-45deg);"></span>
+                </button>
+                <button class="sidebar-burger-menu bg-transparent p-0 border-0" id="sidebar-burger-menu">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                </button>
+            </div>
+
+            <aside id="layout-menu" class="layout-menu menu-vertical menu active" data-simplebar>
+                <div class="menu-inner">
+                    <!-- your menu items here -->
+                </div>
+            </aside>
+        </div>
+        <!-- End Sidebar Area -->
+
+        <!-- Start Main Content Area -->
+        <div class="container-fluid">
+            <div class="main-content d-flex flex-column">
+                <!-- Start Header Area -->
+                <header class="header-area bg-white mb-4 rounded-10 border border-white" id="header-area">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="left-header-content">
+                                <ul class="d-flex align-items-center ps-0 mb-0 list-unstyled justify-content-center justify-content-md-start">
+                                    <li class="d-xl-none">
+                                        <button class="header-burger-menu bg-transparent p-0 border-0 position-relative top-3" id="header-burger-menu">
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <form class="src-form position-relative">
+                                            <div class="brand-lockup" aria-label="ST. CYR ACADEMY School Management System"><span class="brand-mark">SCA</span><span class="brand-copy"><strong>ST. CYR ACADEMY</strong><small>School Management System</small></span></div>
+                                            <div class="src-btn position-absolute top-50 start-0 translate-middle-y bg-transparent p-0 border-0">
+                                                
+                                            </div>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+	                    <div class="col-md-6" id="navMenu">
+	                        
+	                    </div>						                        
+                    </div>
+                </header>
+                <!-- End Header Area -->
+
+                <div class="main-content-container overflow-hidden">
+                    <div class="payroll-page-heading mb-4">
+                        <div class="payroll-page-heading-content">
+                            <div class="payroll-page-heading-icon"><i class="ri-account-circle-line"></i></div>
+                            <div>
+                                <h3 class="mb-1 fw-semibold" id="formTitle">Add Pag-ibig Loan</h3>
+                                <p class="mb-0 fs-14">Enter the employee and loan details below</p>
+                            </div>
+                        </div>
+                        <nav class="payroll-page-breadcrumb" style="flex-shrink:0;padding:10px 16px;border-radius:999px;background:#f4f7fb;" aria-label="breadcrumb">
+                            <ol class="breadcrumb align-items-center mb-0 lh-1">
+                                <li class="breadcrumb-item active" aria-current="page"><a href="pagibig-loan-list.html" class="text-decoration-none text-primary">Loans</a></li>
+                                <li class="breadcrumb-item active" aria-current="page"><a href="pagibig-loan-list.html" class="text-decoration-none text-primary">Pag-ibig Loan</a></li>
+                                <li class="breadcrumb-item active" aria-current="page"><span class="text-secondary" id="formSubtitle">Add Loan</span></li>
+                            </ol>
+                        </nav>
+                    </div>
+                    <form id="loanForm">
+                        <div class="row g-4">
+                            <div class="col-lg-8">
+
+                                <div class="card bg-white p-20 rounded-10 border border-white mb-4">
+                                    <div class="enroll-section-header mb-4">
+                                        <div class="enroll-section-icon" style="background:linear-gradient(135deg,#2f8fe8,#1d6fd1);box-shadow:0 6px 18px rgba(47,143,232,.28);">
+                                            <i class="ri-user-line"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="fs-18 fw-semibold mb-1">Employee Information</h3>
+                                            <p class="fs-14 text-secondary mb-0">Select the employee and their details</p>
+                                        </div>
+                                        <span class="enroll-step-badge" style="background:rgba(47,143,232,.12);color:#2f8fe8;">Step 1</span>
+                                    </div>
+                                    <div class="row g-3">
+                                        <div class="col-lg-6">
+                                            <label class="label fs-15 mb-2" for="employeeId">Employee</label>
+                                            <select class="form-select form-control" name="employeeId" id="employeeId" aria-label="Select employee">
+                                                <option value="">Select Employee</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <label class="label fs-15 mb-2" for="employeeNumber">Employee Number</label>
+                                            <div class="form-floating">
+                                                <input type="text" class="form-control" name="employeeNumber" id="employeeNumber" placeholder="Employee number" readonly>
+                                                <label for="employeeNumber">Employee Number</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card bg-white p-20 rounded-10 border border-white mb-4">
+                                    <div class="enroll-section-header mb-4">
+                                        <div class="enroll-section-icon" style="background:linear-gradient(135deg,#ec4899,#db2777);box-shadow:0 6px 18px rgba(236,72,153,.28);">
+                                            <i class="ri-money-dollar-circle-line"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="fs-18 fw-semibold mb-1">Loan Details</h3>
+                                            <p class="fs-14 text-secondary mb-0">Amount, interest rate and dates</p>
+                                        </div>
+                                        <span class="enroll-step-badge" style="background:rgba(236,72,153,.12);color:#db2777;">Step 2</span>
+                                    </div>
+                                    <div class="row g-3">
+                                        <div class="col-lg-6">
+                                            <label class="label fs-15 mb-2" for="loanAmount">Loan Amount</label>
+                                            <div class="form-floating">
+                                                <input type="number" step="0.01" class="form-control" name="loanAmount" id="loanAmount" placeholder="Enter loan amount">
+                                                <label for="loanAmount">Loan Amount (PHP)</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <label class="label fs-15 mb-2" for="interestRate">Interest Rate (%)</label>
+                                            <div class="form-floating">
+                                                <input type="number" step="0.01" class="form-control" name="interestRate" id="interestRate" placeholder="Enter interest rate" value="0.00">
+                                                <label for="interestRate">Interest Rate (%)</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <label class="label fs-15 mb-2" for="loanCategory">Pag-ibig Loan Category</label>
+                                            <div class="form-floating">
+                                                <select class="form-select form-control" name="loanCategory" id="loanCategory" required aria-label="Select Pag-ibig loan category">
+                                                    <option value="">Select Category</option>
+                                                    <option value="SALARY">Salary</option>
+                                                    <option value="CALAMITY">Calamity</option>
+                                                </select>
+                                                <label for="loanCategory">Pag-ibig Loan Category</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <label class="label fs-15 mb-2" for="startDate">Start Date</label>
+                                            <div class="form-floating">
+                                                <input type="date" class="form-control" name="startDate" id="startDate" placeholder="Enter start date">
+                                                <label for="startDate">Start Date</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <label class="label fs-15 mb-2" for="dueDate">Due Date</label>
+                                            <div class="form-floating">
+                                                <input type="date" class="form-control" name="dueDate" id="dueDate" placeholder="Enter due date">
+                                                <label for="dueDate">Due Date</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-12">
+                                            <label class="label fs-15 mb-2" for="reason">Reason / Purpose</label>
+                                            <div class="form-floating">
+                                                <textarea class="form-control" name="reason" id="reason" placeholder="Enter reason for loan" style="height: 100px;"></textarea>
+                                                <label for="reason">Reason / Purpose</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card bg-white p-20 rounded-10 border border-white mb-4">
+                                    <div class="enroll-section-header mb-4">
+                                        <div class="enroll-section-icon" style="background:linear-gradient(135deg,#0f766e,#0fb5a6);box-shadow:0 6px 18px rgba(15,118,110,.28);">
+                                            <i class="ri-refund-line"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="fs-18 fw-semibold mb-1">Repayment &amp; Status</h3>
+                                            <p class="fs-14 text-secondary mb-0">Track payments and current status</p>
+                                        </div>
+                                        <span class="enroll-step-badge" style="background:rgba(15,118,110,.12);color:#0f766e;">Step 3</span>
+                                    </div>
+                                    <div class="row g-3">
+                                        <div class="col-lg-6">
+                                            <label class="label fs-15 mb-2" for="amountPaid">Amount Paid</label>
+                                            <div class="form-floating">
+                                                <input type="number" step="0.01" class="form-control" name="amountPaid" id="amountPaid" placeholder="Enter amount paid" value="0">
+                                                <label for="amountPaid">Amount Paid (PHP)</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <label class="label fs-15 mb-2" for="status">Status</label>
+                                            <div class="form-floating">
+                                                <select class="form-select form-control" name="status" id="status" aria-label="Select status">
+                                                    <option value="" selected>Select Status</option>
+                                                    <option value="PENDING">Pending</option>
+                                                    <option value="APPROVED">Approved</option>
+                                                    <option value="PAYMENT">Payment (payroll receipt)</option>
+                                                    <option value="REJECTED">Rejected</option>
+                                                    <option value="PAID">Paid</option>
+                                                    <option value="CANCELLED">Cancelled</option>
+                                                </select>
+                                                <label for="status">Select Status</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card bg-white p-20 rounded-10 border border-white mb-4">
+                                    <div class="enroll-section-header mb-4">
+                                        <div class="enroll-section-icon" style="background:linear-gradient(135deg,#0f766e,#0fb5a6);box-shadow:0 6px 18px rgba(15,118,110,.28);">
+                                            <i class="ri-check-double-line"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="fs-18 fw-semibold mb-1">Review &amp; Submit</h3>
+                                            <p class="fs-14 text-secondary mb-0">Double-check the loan details before saving</p>
+                                        </div>
+                                        <span class="enroll-step-badge" style="background:rgba(15,118,110,.12);color:#0f766e;">Step 4</span>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <div class="submit-bar d-flex flex-wrap align-items-center gap-2">
+                                                <button type="submit" class="btn btn-primary fw-normal text-white px-4"><i class="ri-save-line me-1"></i> Save Loan</button>
+                                                <span id="formSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                                                <button type="button" id="cancelBtn" class="btn btn-outline-danger fw-normal">Cancel</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4">
+                                <div class="card bg-white p-20 rounded-10 border border-white mb-4">
+                                    <h6 class="fs-15 fw-semibold mb-3 d-flex align-items-center gap-2"><i class="ri-lightbulb-line text-warning fs-18"></i> Loan Guide</h6>
+                                    <ul class="guide-list">
+                                        <li><span class="guide-step">1</span><span class="fs-14 text-body">Select an employee from the dropdown.</span></li>
+                                        <li><span class="guide-step">2</span><span class="fs-14 text-body">Enter the loan amount, interest rate and dates.</span></li>
+                                        <li><span class="guide-step">3</span><span class="fs-14 text-body">Record the amount paid and current status.</span></li>
+                                        <li><span class="guide-step">4</span><span class="fs-14 text-body">The remaining balance is calculated automatically.</span></li>
+                                    </ul>
+                                </div>
+
+                                <div class="card need-help-card p-20 rounded-10 mb-4" style="background:linear-gradient(135deg,#2f8fe8,#1d6fd1);border:none;">
+                                    <div class="d-flex align-items-center gap-2 mb-2 text-white"><i class="ri-information-line fs-20"></i><h6 class="fs-15 fw-semibold mb-0">Need Help?</h6></div>
+                                    <p class="fs-14 text-white mb-0" style="opacity:.8;">Ensure the employee number matches the payroll record. The remaining balance is always loan amount minus amount paid.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="flex-grow-1"></div>
+
+                <!-- Start Footer Area -->
+                <footer class="footer-area bg-white text-center rounded-10 rounded-bottom-0">
+                    <p class="fs-16 text-body">© <span class="text-secondary">School Management System</span> is Owned by <a href="https://stcyracademy.cloud/" target="_blank" class="text-decoration-none text-primary">St. Cyr Academy</a></p>
+                </footer>
+                <!-- End Footer Area -->
+            </div>
+        </div>
+        <!-- End Main Content Area -->
+
+        <button class="btn btn-primary theme-settings-btn p-0 position-fixed z-2 text-center rounded-circle" style="bottom: 24px; right: 24px; width: 56px; height: 56px; line-height: 54px;" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling">
+            <i class="text-white ri-settings-3-fill fs-28" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Click On Theme Settings"></i>
+        </button>
+
+        <!-- Theme Settings -->
+        <div class="offcanvas offcanvas-end bg-white rounded-10 border-0" tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel">
+            <div class="offcanvas-header p-20 pb-0">
+                <h5 class="offcanvas-title fw-semibold mb-0">Customize</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+                <span>Theme Settings &amp; Colors</span>
+            </div>
+        </div>
+
+        <!-- Start Footer Scripts -->
+        <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <script src="assets/js/sidebar-menu.js"></script>
+        <!-- End Footer Scripts -->
+
+        <script src="assets/js/custom/custom.js"></script>
+        <script>
+            const LOANS_API_URL = "/api/loans";
+            const EMPLOYEES_API_URL = "/api/users/getAll";
+            let loanId = null;
+            let isEditMode = false;
+            let employeeDirectory = {};
+
+            const urlParams = new URLSearchParams(window.location.search);
+            loanId = urlParams.get("id");
+            const loanCategory = (urlParams.get("category") || "").trim().toUpperCase();
+            const categoryListUrl = loanCategory
+                ? `pagibig-loan-list.html?category=${encodeURIComponent(loanCategory)}`
+                : "pagibig-loan-list.html";
+
+            // Only the loan-management roles may create or edit loans; everyone
+            // else (employees included) is sent back to the read-only list page.
+            const LOAN_MANAGER_ROLES = ["ADMIN", "ACCOUNTANT", "FINANCE"];
+
+            document.addEventListener("userReady", () => {
+                const role = String(window.currentUser?.role || "").toUpperCase();
+                if (!LOAN_MANAGER_ROLES.includes(role)) {
+                    window.location.replace("pagibig-loan-list.html");
+                    return;
+                }
+                loadEmployees();
+                if (loanId) {
+                    isEditMode = true;
+                    document.getElementById("formTitle").textContent = "Edit Pag-ibig Loan";
+                    document.getElementById("formSubtitle").textContent = "Edit Loan";
+                    loadLoan(loanId);
+                } else {
+                    isEditMode = false;
+                    document.getElementById("formTitle").textContent = "Add Pag-ibig Loan";
+                    document.getElementById("formSubtitle").textContent = "Add Loan";
+                    document.getElementById("loanCategory").value = loanCategory;
+                }
+            });
+
+            document.getElementById("cancelBtn").addEventListener("click", () => {
+                window.location.href = categoryListUrl;
+            });
+
+            async function loadEmployees() {
+                const select = document.getElementById("employeeId");
+                if (!select) return;
+                try {
+                    let allEmployees = [];
+                    let page = 0;
+                    const size = 500;
+                    while (true) {
+                        const response = await fetch(`${EMPLOYEES_API_URL}?page=${page}&size=${size}`, {
+                            method: "GET",
+                            credentials: "include"
+                        });
+                        if (!response.ok) break;
+                        const data = await response.json();
+                        const users = data.content || [];
+                        const employees = users.filter(u => u.isEmployee === true);
+                        allEmployees = allEmployees.concat(employees);
+                        if (!data.last && users.length > 0) {
+                            page++;
+                        } else {
+                            break;
+                        }
+                        if (users.length === 0) break;
+                    }
+                    allEmployees.sort((a, b) => {
+                        const firstA = (a.firstName || "").trim();
+                        const lastA = (a.lastName || "").trim();
+                        const displayNameA = lastA && firstA ? `${lastA}, ${firstA}`
+                            : (a.fullName || `${firstA} ${lastA}`.trim() || `ID ${a.id}`);
+                        const firstB = (b.firstName || "").trim();
+                        const lastB = (b.lastName || "").trim();
+                        const displayNameB = lastB && firstB ? `${lastB}, ${firstB}`
+                            : (b.fullName || `${firstB} ${lastB}`.trim() || `ID ${b.id}`);
+                        return displayNameA.localeCompare(displayNameB);
+                    });
+                    allEmployees.forEach(emp => {
+                        employeeDirectory[emp.id] = emp;
+                        const first = (emp.firstName || "").trim();
+                        const last = (emp.lastName || "").trim();
+                        const displayName = last && first ? `${last}, ${first}`
+                            : (emp.fullName || `${first} ${last}`.trim() || `ID ${emp.id}`);
+                        const option = document.createElement("option");
+                        option.value = emp.id;
+                        option.textContent = `${displayName.trim()} (${emp.employeeNumber || ""})`;
+                        select.appendChild(option);
+                    });
+                } catch (error) {
+                    console.error("Error loading employees:", error);
+                }
+            }
+
+            async function loadLoan(id) {
+                try {
+                    const response = await fetch(`${LOANS_API_URL}/${id}`, {
+                        method: "GET",
+                        credentials: "include"
+                    });
+                    if (!response.ok) throw new Error("Loan not found");
+                    const loan = await response.json();
+
+                    // This form only manages PAGIBIG loans. Anything else is bounced
+                    // back to the owning list page, same as the PAYMENT guard.
+                    if ((loan.loanType || "").trim().toUpperCase() !== "PAGIBIG") {
+                        window.smsAlert.info("Only Pag-ibig loans can be edited here.");
+                        window.location.href = categoryListUrl;
+                        return;
+                    }
+
+                    document.getElementById("employeeId").value = loan.employeeId || "";
+                    document.getElementById("employeeNumber").value = loan.employeeNumber || "";
+                    document.getElementById("loanAmount").value = loan.loanAmount || "";
+                    document.getElementById("interestRate").value = loan.interestRate || "0";
+                    document.getElementById("loanCategory").value = loan.loanCategory || "";
+                    document.getElementById("startDate").value = loan.startDate || "";
+                    document.getElementById("dueDate").value = loan.dueDate || "";
+                    document.getElementById("reason").value = loan.reason || "";
+                    document.getElementById("amountPaid").value = loan.amountPaid || "0";
+                    document.getElementById("status").value = loan.status || "PENDING";
+                    if ((loan.status || "").toUpperCase() === "PAYMENT") {
+                        window.smsAlert.info("This is an auto-generated payroll payment receipt and cannot be edited.");
+                        window.location.href = categoryListUrl;
+                        return;
+                    }
+                } catch (error) {
+                    console.error("Error loading loan:", error);
+                    alert("Unable to load loan details.");
+                }
+            }
+
+            document.getElementById("employeeId").addEventListener("change", function() {
+                const empId = this.value;
+                const empNumField = document.getElementById("employeeNumber");
+                if (!empId) {
+                    empNumField.value = "";
+                    return;
+                }
+                const emp = employeeDirectory[empId];
+                if (emp) {
+                    empNumField.value = emp.employeeNumber || "";
+                }
+            });
+
+            document.getElementById("loanForm").addEventListener("submit", async (e) => {
+                e.preventDefault();
+
+                const employeeId = document.getElementById("employeeId").value;
+                const loanAmount = document.getElementById("loanAmount").value;
+                const interestRate = document.getElementById("interestRate").value;
+                const loanCategory = document.getElementById("loanCategory").value;
+                const startDate = document.getElementById("startDate").value;
+                const dueDate = document.getElementById("dueDate").value;
+                const reason = document.getElementById("reason").value;
+                const amountPaid = document.getElementById("amountPaid").value;
+                const status = document.getElementById("status").value;
+
+                if (!employeeId || !loanAmount) {
+                    alert("Please select an employee and enter a loan amount.");
+                    return;
+                }
+
+                const loanData = {
+                    employeeId: parseInt(employeeId, 10),
+                    employeeNumber: document.getElementById("employeeNumber").value,
+                    loanAmount: parseFloat(loanAmount),
+                    interestRate: parseFloat(interestRate) || 0.0,
+                    loanCategory: loanCategory,
+                    startDate: startDate,
+                    dueDate: dueDate,
+                    reason: reason,
+                    amountPaid: parseFloat(amountPaid) || 0.0,
+                    status: status || "PENDING",
+                    // This form only books PAGIBIG loans. Tag every create with the
+                    // program type so the row lands on the PAGIBIG list and routes to
+                    // the "Pag-ibig Loan" payroll deduction line.
+                    loanType: "PAGIBIG"
+                };
+
+                const spinner = document.getElementById("formSpinner");
+                spinner.classList.remove("d-none");
+
+                try {
+                    const url = isEditMode ? `${LOANS_API_URL}/${loanId}` : LOANS_API_URL;
+                    const method = isEditMode ? "PUT" : "POST";
+                    const res = await fetch(url, {
+                        method: method,
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(loanData),
+                        credentials: "include"
+                    });
+
+                    if (!res.ok) {
+                        throw new Error(`HTTP ${res.status}`);
+                    }
+
+                    window.smsAlert.success(isEditMode ? "Loan updated successfully." : "Loan created successfully.");
+                    window.location.href = categoryListUrl;
+                } catch (err) {
+                    console.error(err);
+                    alert("Error saving loan: " + err.message);
+                } finally {
+                    spinner.classList.add("d-none");
+                }
+            });
+        </script>
+    </body>
+</html>

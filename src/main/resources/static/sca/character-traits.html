@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="zxx">
+    <head>
+		<script src="assets/js/auth.js"></script>
+		<script src="assets/js/alert.js"></script>
+		<!-- SheetJS for Excel export -->
+		<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+		<!-- Required meta tags -->
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+		<!-- Links Of CSS File -->
+		<link rel="stylesheet" href="assets/css/sidebar-menu.css">
+		<link rel="stylesheet" href="assets/css/simplebar.css">
+		<link rel="stylesheet" href="assets/css/prism.css">
+        <link rel="stylesheet" href="assets/css/quill.snow.css">
+        <link rel="stylesheet" href="assets/css/remixicon.css">
+        <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+        <link rel="stylesheet" href="assets/css/jsvectormap.min.css">
+		<link rel="stylesheet" href="assets/css/style.css">
+		
+		<!-- Favicon -->
+		<link rel="icon" type="image/png" href="assets/images/logo-icon3.png">
+        
+		<!-- Title -->
+		<title>St. Cyr Academy - Student Management System</title>
+        <style>
+            /* Frozen table header: header stays visible while scrolling down */
+            .default-table-area.table-student-list .table-responsive {
+                max-height: max(400px, calc(100vh - 350px));
+                overflow-y: auto;
+                overflow-x: auto;
+            }
+            .default-table-area .table-responsive .table thead th {
+                position: sticky;
+                top: 0;
+                z-index: 3;
+                background-color: #e7effd; /* opaque so rows slide under header */
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+            }
+            [data-theme="dark"] .default-table-area .table-responsive .table thead th {
+                background-color: #131920;
+            }
+            /* Gender divider rows: Male / Female section labels */
+            .default-table-area .table-responsive .table tbody tr.gender-divider-row:hover {
+                background: transparent;
+            }
+            .default-table-area .table-responsive .table tbody tr td.gender-divider-cell {
+                padding: 9px 16px;
+                border-top: 1px solid #cbd5e1;
+                border-bottom: 1px solid #cbd5e1;
+                background: #e2e8f0 !important;
+                color: #334155;
+                font-size: 12px;
+                font-weight: 700;
+                letter-spacing: .4px;
+                text-align: left;
+                text-transform: uppercase;
+            }
+            .table .gender-divider-label {
+                position: sticky;
+                left: 16px;
+                display: flex;
+                align-items: center;
+                gap: 7px;
+                width: max-content;
+            }
+            .table .gender-divider-label i { font-size: 17px; }
+            [data-theme="dark"] .default-table-area .table-responsive .table tbody tr td.gender-divider-cell {
+                border-color: #475569;
+                background: #263241 !important;
+                color: #e2e8f0;
+            }
+        </style>
+    </head>
+    <body class="bg-body-bg">
+        
+        <!-- Start Preloader Area -->
+        <div class="preloader" id="preloader">
+            <div class="preloader">
+                <div class="waviy position-relative">
+                    <span class="d-inline-block">S</span>
+                    <span class="d-inline-block">M</span>
+                    <span class="d-inline-block">S</span>
+                </div>
+            </div>
+        </div>
+        <!-- End Preloader Area -->
+
+        <!-- Start Sidebar Area -->
+        <div class="sidebar-area" id="sidebar-area">
+            <div class="logo position-relative d-flex align-items-center justify-content-between">
+                <a href="student-list.html" class="d-block text-decoration-none position-relative">
+                    <img src="assets/images/logo-icon.png" alt="logo-icon">
+                    <span class="logo-text text-secondary fw-semibold">SMS</span>
+                </a> 
+                <button class="sidebar-burger-menu-close bg-transparent py-3 border-0 opacity-0 z-n1 position-absolute top-50 end-0 translate-middle-y" id="sidebar-burger-menu-close">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(45deg);"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(-45deg);"></span>
+                </button>
+                <button class="sidebar-burger-menu bg-transparent p-0 border-0" id="sidebar-burger-menu">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                </button>
+            </div>
+			
+			<aside id="layout-menu" class="layout-menu menu-vertical menu active" data-simplebar>
+                <div class="menu-inner">
+                    <!-- your menu items here -->
+                </div>
+            </aside>
+            
+        </div>
+        <!-- End Sidebar Area -->
+
+        <!-- Start Main Content Area -->
+        <div class="container-fluid">
+            <div class="main-content d-flex flex-column">
+                <!-- Start Header Area -->
+                <header class="header-area bg-white mb-4 rounded-10 border border-white" id="header-area">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="left-header-content">
+                                <ul class="d-flex align-items-center ps-0 mb-0 list-unstyled justify-content-center justify-content-md-start">
+                                    <li class="d-xl-none">
+                                        <button class="header-burger-menu bg-transparent p-0 border-0 position-relative top-3" id="header-burger-menu">
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <form class="src-form position-relative">
+                                            <!-- <input type="text" class="form-control" placeholder="Search here..."> -->
+                                             <div class="brand-lockup" aria-label="ST. CYR ACADEMY School Management System"><span class="brand-mark">SCA</span><span class="brand-copy"><strong>ST. CYR ACADEMY</strong><small>School Management System</small></span></div>
+                                            <div class="src-btn position-absolute top-50 start-0 translate-middle-y bg-transparent p-0 border-0">
+                                                
+                                            </div>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6" id="navMenu">
+                            
+                        </div>
+                    </div>
+                </header>
+                <!-- End Header Area -->
+
+                <div class="main-content-container overflow-hidden">
+                    <div class="payroll-page-heading mb-4 mt-1" style="display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 24px;background:#fff;border:1px solid #fff;border-radius:10px;box-shadow:0 8px 24px rgba(30,58,95,.06);">
+    <div class="payroll-page-heading-content" style="display:flex;align-items:center;gap:16px;min-width:0;">
+        <div class="payroll-page-heading-icon" style="display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;flex-shrink:0;border-radius:10px;background:#e7f8f3;color:#0f9d8a;font-size:26px;">
+            <i class="ri-heart-2-line fs-26"></i>
+        </div>
+        <div>
+            <h3 class="mb-1 fw-semibold">Character Traits</h3>
+            <span class="fs-14 text-secondary d-block">Capture and manage student character traits per quarter</span>
+        </div>
+    </div>
+
+    <nav class="payroll-page-breadcrumb" aria-label="breadcrumb">
+        <ol class="breadcrumb align-items-center mb-0 lh-1">
+            <li class="breadcrumb-item active" aria-current="page">
+                <a href="student-list.html" class="text-decoration-none text-primary">Academics</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">
+                <span class="text-body">Grades</span>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">
+                <span class="text-secondary">Character Traits</span>
+            </li>
+        </ol>
+    </nav>
+</div>
+
+<!-- Stat cards -->
+<div class="row g-3 mb-4">
+    <div class="col-xxl-3 col-md-6">
+        <div class="card bg-white rounded-10 border border-white p-20 d-flex flex-row align-items-center gap-3 mb-0">
+            <div class="d-flex align-items-center justify-content-center rounded-10 flex-shrink-0" style="width:54px;height:54px;background:rgba(143,92,246,.12);">
+                <i class="ri-contacts-book-2-line fs-24" style="color:#8f5cf6;"></i>
+            </div>
+            <div>
+                <span class="fs-14 text-secondary d-block">Total Students</span>
+                <h4 class="fs-24 fw-semibold mb-0 text-body" id="statTotal">0</h4>
+            </div>
+        </div>
+    </div>
+    <div class="col-xxl-3 col-md-6">
+        <div class="card bg-white rounded-10 border border-white p-20 d-flex flex-row align-items-center gap-3 mb-0">
+            <div class="d-flex align-items-center justify-content-center rounded-10 flex-shrink-0" style="width:54px;height:54px;background:rgba(47,143,232,.12);">
+                <i class="ri-user-line fs-24 text-primary"></i>
+            </div>
+            <div>
+                <span class="fs-14 text-secondary d-block">Male Students</span>
+                <h4 class="fs-24 fw-semibold mb-0 text-body" id="statMale">0</h4>
+            </div>
+        </div>
+    </div>
+    <div class="col-xxl-3 col-md-6">
+        <div class="card bg-white rounded-10 border border-white p-20 d-flex flex-row align-items-center gap-3 mb-0">
+            <div class="d-flex align-items-center justify-content-center rounded-10 flex-shrink-0" style="width:54px;height:54px;background:rgba(232,47,139,.12);">
+                <i class="ri-user-2-line fs-24" style="color:#e82f8b;"></i>
+            </div>
+            <div>
+                <span class="fs-14 text-secondary d-block">Female Students</span>
+                <h4 class="fs-24 fw-semibold mb-0 text-body" id="statFemale">0</h4>
+            </div>
+        </div>
+    </div>
+    <div class="col-xxl-3 col-md-6">
+        <div class="card bg-white rounded-10 border border-white p-20 d-flex flex-row align-items-center gap-3 mb-0">
+            <div class="d-flex align-items-center justify-content-center rounded-10 flex-shrink-0" style="width:54px;height:54px;background:rgba(245,158,11,.12);">
+                <i class="ri-calendar-check-line fs-24" style="color:#f59e0b;"></i>
+            </div>
+            <div>
+                <span class="fs-14 text-secondary d-block">Current Quarter</span>
+                <h4 class="fs-24 fw-semibold mb-0 text-body" id="statQuarter">Q1</h4>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="card bg-white rounded-10 border border-white mb-4">
+    <div class="card-header bg-transparent border-0 p-20 pb-0 d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div>
+            <h5 class="fs-18 fw-semibold mb-1">Character Traits List</h5>
+            <span class="fs-14 text-secondary">Legend: AO - Always Observed, SO - Sometimes Observed, RO - Rarely Observed, NO - Not Observed</span>
+        </div>
+        <button type="button" class="btn btn-success text-white fw-normal px-3" onclick="generateReportsExcel()" title="Generate an Excel report from the current table">
+            <i class="ri-file-excel-2-fill me-1"></i> Generate Reports
+        </button>
+    </div>
+    <div class="card-body p-20">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <form class="table-src-form position-relative m-0" style="min-width:180px;max-width:340px;" onsubmit="event.preventDefault()">
+                <i class="ri-search-line position-absolute top-50 start-0 translate-middle-y ps-3 text-secondary" style="font-size:18px;pointer-events:none;"></i>
+                <input type="text" class="form-control ps-5 academic-toolbar-control" placeholder="Search by student number...">
+            </form>
+
+            <select id="quarterSelect" class="form-select w-auto rounded-3 academic-toolbar-control" style="margin-left: 20px; min-width: 160px; max-width: 200px;">
+                <option value="Q1" selected>First Quarter</option>
+                <option value="Q2">Second Quarter</option>
+                <option value="Q3">Third Quarter</option>
+                <option value="Q4">Fourth Quarter</option>
+            </select>
+
+            <!-- Filter badges populated from URL query params -->
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <span id="levelBadge" class="badge rounded-pill d-none align-items-center gap-1 px-3 py-2 fw-normal academic-toolbar-control" style="background:rgba(245,158,11,.12);color:#b45309;">
+                    <i class="ri-stairs-line"></i> <span></span>
+                </span>
+                <span id="sectionBadge" class="badge rounded-pill d-none align-items-center gap-1 px-3 py-2 fw-normal academic-toolbar-control" style="background:rgba(16,185,129,.12);color:#0f766e;">
+                    <i class="ri-team-line"></i> <span></span>
+                </span>
+            </div>
+        </div>
+
+        <script>
+            // Get query params from URL (case-insensitive)
+            const params = new URLSearchParams(window.location.search);
+            const getParamCI = (name) => {
+                const key = Array.from(params.keys()).find(k => k.toLowerCase() === name.toLowerCase());
+                return key ? params.get(key) : null;
+            };
+
+            // Populate filter badges from query params
+            const levelValue = getParamCI("level");
+            const sectionValue = getParamCI("section");
+
+            if (levelValue) {
+                document.getElementById("levelBadge").querySelector("span").textContent = levelValue;
+                document.getElementById("levelBadge").classList.remove("d-none");
+            }
+            if (sectionValue) {
+                document.getElementById("sectionBadge").querySelector("span").textContent = sectionValue;
+                document.getElementById("sectionBadge").classList.remove("d-none");
+            }
+        </script>
+    </div>
+
+                    <div class="default-table-area mx-minus-1 style-two table-student-list">
+                            <div class="table-responsive">
+                                <table class="table align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col" class="fw-medium pe-0">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="flexCheckDefault1">
+                                                </div>
+                                            </th>
+                                            <th scope="col" class="fw-medium ps-0">Student No.</th>
+                                            <th scope="col" class="fw-medium" style="min-width: 200px;">Student Name</th>
+                                            <th scope="col" class="fw-medium">Maka-Diyos</th>
+                                            <th scope="col" class="fw-medium">Maka-Tao</th>
+                                            <th scope="col" class="fw-medium">Maka-Kalikasan</th>
+                                            <th scope="col" class="fw-medium">Maka-Bansa</th>
+                                            <th scope="col" class="fw-medium text-start">Action</th>
+                                        </tr>
+                                    </thead>
+									<tbody id="studentTableBodys" class="style-two">
+										
+									</tbody>
+                                </table>
+                            </div>
+
+                            <div class="d-flex justify-content-center justify-content-sm-between align-items-center text-center flex-wrap gap-2 showing-wrap p-20">
+                                <span class="fs-15">Showing 1 to 50 of 150 entries</span>
+
+                                <nav class="custom-pagination" aria-label="Page navigation example">
+                                    <ul class="pagination mb-0 justify-content-center">
+                                        <li class="page-item">
+                                            <button class="page-link icon" aria-label="Previous">
+                                                <i class="material-symbols-outlined">west</i>
+                                            </button>
+                                        </li>
+                                        <li class="page-item">
+                                            <button class="page-link active">1</button>
+                                        </li>
+                                        <li class="page-item">
+                                            <button class="page-link">2</button>
+                                        </li>
+                                        <li class="page-item">
+                                            <button class="page-link">3</button>
+                                        </li>
+                                        <li class="page-item">
+                                            <button class="page-link icon" aria-label="Next">
+                                                <i class="material-symbols-outlined">east</i>
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-grow-1"></div>
+
+                <!-- Start Footer Area -->
+                <footer class="footer-area bg-white text-center rounded-10 rounded-bottom-0">
+                    <p class="fs-16 text-body">© <span class="text-secondary">School Management System</span> is Owned by <a href="https://stcyracademy.cloud/" target="_blank" class="text-decoration-none text-primary">St. Cyr Academy</a></p>
+                </footer>
+                <!-- End Footer Area -->
+            </div>
+        </div>
+        <!-- Start Main Content Area -->
+
+        <button class="btn btn-primary theme-settings-btn p-0 position-fixed z-2 text-center rounded-circle" style="bottom: 24px; right: 24px; width: 56px; height: 56px; line-height: 54px;" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling">
+            <i class="text-white ri-settings-3-fill fs-28" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Click On Theme Settings"></i>
+        </button>
+
+        <!-- Start Theme Setting Area -->
+        <div class="offcanvas offcanvas-end bg-white border-0" data-bs-scroll="true" data-bs-backdrop="true" tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel" style="box-shadow: 0 4px 20px #2f8fe812 !important; max-width: 300px;">
+            <div class="offcanvas-header bg-light p-20">
+                <h5 class="offcanvas-title fs-18 fw-medium" id="offcanvasScrollingLabel">Configuration Panel</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body p-0 overflow-hidden">
+                <div class="last-child-none" style="max-height: 858px;" data-simplebar>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">RTL Mode</h4>
+                        <div class="rtl-btn">
+                            <label id="switch">
+                                <input type="checkbox" onchange="toggleTheme()" class="toggle-switch rtl-switch" id="slider">
+                            </label>
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Only Sidebar Dark</h4>
+                        <div class="sidebar-light-dark" id="sidebar-light-dark">
+                            <input type="checkbox" class="toggle-switch sidebar-dark-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Only Header Dark</h4>
+                        <div class="header-light-dark" id="header-light-dark">
+                            <input type="checkbox" class="toggle-switch header-dark-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Right Sidebar</h4>
+                        <div class="right-sidebar" id="right-sidebar">
+                            <input type="checkbox" class="toggle-switch right-sidebar-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Hide Sidebar</h4>
+                        <div class="icon-sidebar" id="icon-sidebar">
+                            <input type="checkbox" class="toggle-switch icon-sidebar-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Bordered Card</h4>
+                        <div class="card-border" id="card-border">
+                            <input type="checkbox" class="toggle-switch border-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Card Border Radius</h4>
+                        <div class="card-radius-square" id="card-radius-square">
+                            <input type="checkbox" class="toggle-switch border-radius-switch">
+                        </div>
+                    </div>
+                    
+                    <div class="p-20 border-bottom child">
+                        <a href="#" class="btn btn-primary text-white">
+                            SMS
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Theme Setting Area -->
+     
+        <!-- Link Of JS File -->
+        <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <script src="assets/js/sidebar-menu.js"></script>
+        <script src="assets/js/quill.min.js"></script>
+        <script src="assets/js/data-table.js"></script>
+        <script src="assets/js/prism.js"></script>
+        <script src="assets/js/clipboard.min.js"></script>
+        <script src="assets/js/simplebar.min.js"></script>
+        <script src="assets/js/apexcharts.min.js"></script>
+        <script src="assets/js/echarts.min.js"></script>
+        <script src="assets/js/swiper-bundle.min.js"></script>
+        <script src="assets/js/fullcalendar.main.js"></script>
+        <script src="assets/js/jsvectormap.min.js"></script>
+        <script src="assets/js/world-merc.js"></script>
+        <script src="assets/js/custom/apexcharts.js"></script>
+        <script src="assets/js/custom/echarts.js"></script>
+        <script src="assets/js/custom/maps.js"></script>
+        <script src="assets/js/custom/custom.js"></script>
+		<style>
+            .form-control:disabled {
+                color: #adb5bd !important; /* Bootstrap's gray */
+            }
+
+            .academic-toolbar-control {
+                height: 46px;
+                min-height: 46px;
+                display: inline-flex;
+                align-items: center;
+            }
+
+            .traits-input {
+                border-radius: 8px;
+                transition: border-color .15s ease, box-shadow .15s ease;
+            }
+            .traits-input:focus {
+                border-color: #8f5cf6;
+                box-shadow: 0 0 0 .2rem rgba(143,92,246,.12);
+            }
+
+            .default-table-area tbody tr {
+                transition: background-color .15s ease;
+            }
+            .default-table-area tbody tr:hover {
+                background: rgba(47,143,232,.03);
+            }
+            .default-table-area .table-responsive tbody tr td.student-name-cell {
+                color: #334155;
+                font-weight: 500;
+            }
+            [data-theme="dark"] .default-table-area .table-responsive tbody tr td.student-name-cell {
+                color: #e2e8f0 !important;
+            }
+        </style>
+
+		<script>
+        function getQueryParam(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        async function loadTraits(page = 0, size = 50) {
+            try {
+                // Read params from URL
+                const teacherId = getQueryParam("teacherId");
+                const level = getQueryParam("level");
+                const section = getQueryParam("Section");
+                const selectedQuarter = document.getElementById("quarterSelect").value;
+
+                // Build base URL
+                let url = `/api/traits?page=${page}&size=${size}`;
+
+                // Only append filters if they exist
+                if (teacherId) url += `&teacherId=${teacherId}`;
+                if (level) url += `&level=${level.toUpperCase()}`;
+                if (section) url += `&section=${section.toUpperCase()}`;
+                if (selectedQuarter) url += `&quarter=${selectedQuarter}`;
+
+                const res = await fetch(url, { credentials: "include" });
+                if (!res.ok) throw new Error("Failed to fetch traits");
+
+                const data = await res.json();
+
+                // Get student number search input
+                const studentSearch = document.querySelector(".table-src-form input[type='text']").value.trim();
+                let filteredTraits = data.content || [];
+                if (studentSearch !== "") {
+                    filteredTraits = filteredTraits.filter(t => String(t.studentNumber ?? "").includes(studentSearch));
+                }
+
+                // Render table rows
+                // Update stat cards
+                const maleCount = filteredTraits.filter(t => String(t.gender ?? "").toLowerCase() === "male").length;
+                const femaleCount = filteredTraits.filter(t => String(t.gender ?? "").toLowerCase() === "female").length;
+                document.getElementById("statTotal").textContent = filteredTraits.length;
+                document.getElementById("statMale").textContent = maleCount;
+                document.getElementById("statFemale").textContent = femaleCount;
+                document.getElementById("statQuarter").textContent = selectedQuarter;
+
+                // Store the last filtered data + active filters for Excel export
+                window.lastTraits = filteredTraits;
+                window.lastLevel = level;
+                window.lastSection = section;
+
+                renderTraitsTable(filteredTraits);
+
+                // Render pagination
+                let currentPage = data.number ?? page;
+                let pageSize = data.size ?? size;
+                let totalElements = data.totalElements ?? filteredTraits.length;
+                let totalPages = data.totalPages ?? Math.ceil(totalElements / pageSize);
+
+                // Student number search is local-only for now, so keep page info aligned with filtered page content.
+                if (studentSearch !== "") {
+                    currentPage = 0;
+                    pageSize = size;
+                    totalElements = filteredTraits.length;
+                    totalPages = Math.ceil(totalElements / pageSize);
+                }
+
+                renderPagination(totalPages, currentPage, pageSize, totalElements);
+            } catch (err) {
+                console.error(err);
+                alert("Error loading traits: " + err.message);
+            }
+        }
+
+        // 🔑 Attach event listeners so filters reload automatically
+        document.getElementById("quarterSelect").addEventListener("change", () => loadTraits());
+        document.querySelector(".table-src-form input[type='text']").addEventListener("input", () => loadTraits());
+
+        function formatStudentName(name) {
+            return String(name || "-")
+                .trim()
+                .split(/\s+/)
+                .map(part => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
+                .join(" ");
+        }
+
+        function renderTraitsTable(traits) {
+            const tbody = document.getElementById("studentTableBodys");
+            const showDelete = (window.currentUser?.role || "").toUpperCase() === "ADMIN";
+            tbody.innerHTML = "";
+
+            if (!traits || traits.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="30" class="text-center">No traits found</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            // 🔑 Sort: Male first, then Female, then others; within each group sort by studentName
+            traits.sort((a, b) => {
+                const order = g => {
+                    const gender = (g.gender || "").toLowerCase();
+                    if (gender === "male") return 0;
+                    if (gender === "female") return 1;
+                    return 2; // for any other/undefined gender
+                };
+
+                const genderCompare = order(a) - order(b);
+                if (genderCompare !== 0) return genderCompare;
+
+                return (a.studentName || "").localeCompare(b.studentName || "");
+            });
+
+            let currentGenderGroup = null;
+            traits.forEach(t => {
+                const normalizedGender = String(t.gender || "").trim().toLowerCase();
+                const genderGroup = normalizedGender === "male"
+                    ? "male"
+                    : normalizedGender === "female" ? "female" : "other";
+
+                if (genderGroup !== currentGenderGroup) {
+                    const groupLabel = genderGroup === "male"
+                        ? "Male Students"
+                        : genderGroup === "female" ? "Female Students" : "Other Students";
+                    const groupIcon = genderGroup === "male"
+                        ? "male"
+                        : genderGroup === "female" ? "female" : "person";
+                    tbody.insertAdjacentHTML("beforeend", `
+                        <tr class="gender-divider-row" aria-label="${groupLabel}">
+                            <td colspan="8" class="gender-divider-cell">
+                                <span class="gender-divider-label">
+                                    <i class="material-symbols-outlined" aria-hidden="true">${groupIcon}</i>
+                                    ${groupLabel}
+                                </span>
+                            </td>
+                        </tr>
+                    `);
+                    currentGenderGroup = genderGroup;
+                }
+
+                const studentNumber = t.studentNumber || "";
+                const studentNumberCell = studentNumber
+                    ? `<a href="student-traits.html?studentNumber=${encodeURIComponent(studentNumber)}" target="_blank" rel="noopener noreferrer">${studentNumber}</a>`
+                    : "-";
+
+                const row = `
+                    <tr data-id="${t.id}">
+                        <td><input type="checkbox" class="form-check-input"></td>
+                        <td>${studentNumberCell}</td>
+                        <td class="student-name-cell">${formatStudentName(t.studentName)}</td>
+                        
+                        <td>
+                            <input type="text"
+                                class="form-control form-control-sm traits-input"
+                                value="${t.traits1 ?? ''}"
+                                onchange="updateTraitsField(${t.id}, '${t.quarter}', 'traits1', this.value)" />
+                        </td>
+                        <td>
+                            <input type="text"
+                                class="form-control form-control-sm traits-input"
+                                value="${t.traits2 ?? ''}"
+                                onchange="updateTraitsField(${t.id}, '${t.quarter}', 'traits2', this.value)" />
+                        </td>
+                        <td>
+                            <input type="text"
+                                class="form-control form-control-sm traits-input"
+                                value="${t.traits3 ?? ''}"
+                                onchange="updateTraitsField(${t.id}, '${t.quarter}', 'traits3', this.value)" />
+                        </td>
+                        <td>
+                            <input type="text"
+                                class="form-control form-control-sm traits-input"
+                                value="${t.traits4 ?? ''}"
+                                onchange="updateTraitsField(${t.id}, '${t.quarter}', 'traits4', this.value)" />
+                        </td>
+
+                        <td class="text-start">
+                            <button class="bg-transparent p-0 border-0" title="View">
+                                <i class="material-symbols-outlined fs-16 fw-normal text-primary">visibility</i>
+                            </button>
+                            ${showDelete ? `
+                            <button class="bg-transparent p-0 border-0 hover-text-danger" title="Delete">
+                                <i class="material-symbols-outlined fs-16 fw-normal text-body">delete</i>
+                            </button>` : ""}
+                        </td>
+                    </tr>
+                `;
+                tbody.insertAdjacentHTML("beforeend", row);
+            });
+        }
+
+                /**
+         * Generate an Excel report of the currently filtered character traits using SheetJS.
+         */
+        function generateReportsExcel() {
+            if (typeof XLSX === "undefined") {
+                alert("Excel export library is not available. Please check your connection and try again.");
+                return;
+            }
+
+            const records = window.lastTraits || [];
+            if (records.length === 0) {
+                alert("There are no character traits to export. Load some data first.");
+                return;
+            }
+
+            const quarter = document.getElementById("quarterSelect")?.value || "Q1";
+            const level = window.lastLevel || "";
+            const section = window.lastSection || "";
+
+            const header = [
+                "Student No.", "Student Name", "Gender", "Level", "Section", "Quarter",
+                "Maka-Diyos", "Maka-Tao", "Maka-Kalikasan", "Maka-Bansa"
+            ];
+            const rows = [header];
+
+            records.forEach((t) => {
+                const gender = String(t.gender || "").toLowerCase() === "male" ? "Male"
+                    : String(t.gender || "").toLowerCase() === "female" ? "Female" : "-";
+                rows.push([
+                    t.studentNumber ?? "",
+                    t.studentName ?? "",
+                    gender,
+                    t.level ?? "",
+                    t.section ?? "",
+                    t.quarter || quarter,
+                    t.traits1 ?? "",
+                    t.traits2 ?? "",
+                    t.traits3 ?? "",
+                    t.traits4 ?? ""
+                ]);
+            });
+
+            const wb = XLSX.utils.book_new();
+            const ws = XLSX.utils.aoa_to_sheet(rows);
+            ws["!cols"] = [
+                { wch: 14 }, { wch: 30 }, { wch: 10 },
+                { wch: 12 }, { wch: 12 }, { wch: 10 },
+                { wch: 18 }, { wch: 18 }, { wch: 18 }, { wch: 18 }
+            ];
+
+            const sheetName = ("Traits " + quarter).slice(0, 31);
+            XLSX.utils.book_append_sheet(wb, ws, sheetName);
+
+            const levelTag = level ? level.replace(/[^a-zA-Z0-9]/g, "_") : "All";
+            const sectionTag = section ? section.replace(/[^a-zA-Z0-9]/g, "_") : "All";
+            const filename = "Traits_" + quarter + "_" + levelTag + "_" + sectionTag + ".xlsx";
+
+            XLSX.writeFile(wb, filename);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const quarterSelect = document.getElementById("quarterSelect");
+            const currentMonth = new Date().getMonth() + 1;
+            const currentQuarter = currentMonth >= 6 && currentMonth <= 8 ? "Q1"
+                : currentMonth >= 9 && currentMonth <= 11 ? "Q2"
+                : currentMonth === 12 || currentMonth <= 2 ? "Q3"
+                : "Q4";
+
+            quarterSelect.value = currentQuarter;
+
+            quarterSelect.addEventListener("change", function() {
+                // Reload traits from backend whenever quarter changes
+                loadTraits(0, 50);
+            });
+
+            // Initial load
+            loadTraits(0, 50);
+        });
+
+        document.addEventListener("userReady", () => loadTraits(0, 50));
+
+        function filterAndRenderTraits(traits) {
+            const selectedQuarter = document.getElementById("quarterSelect").value;
+
+            // Filter traits by quarter
+            const filteredTraits = traits.filter(t => t.quarter === selectedQuarter);
+
+            renderTraitsTable(filteredTraits);
+        }
+
+        function renderPagination(totalPages, currentPage, pageSize, totalElements) {
+            const pagination = document.querySelector(".pagination");
+            if (!pagination) return;
+            pagination.innerHTML = "";
+
+            // Previous arrow
+            if (currentPage > 0) {
+                pagination.innerHTML += `
+                    <li class="page-item">
+                        <button class="page-link icon" onclick="loadTraits(${currentPage - 1}, ${pageSize})">
+                            <i class="material-symbols-outlined">west</i>
+                        </button>
+                    </li>`;
+            }
+
+            // Page numbers
+            for (let i = 0; i < totalPages; i++) {
+                pagination.innerHTML += `
+                    <li class="page-item">
+                        <button class="page-link ${i === currentPage ? 'active' : ''}" onclick="loadTraits(${i}, ${pageSize})">${i + 1}</button>
+                    </li>`;
+            }
+
+            // Next arrow
+            if (currentPage < totalPages - 1) {
+                pagination.innerHTML += `
+                    <li class="page-item">
+                        <button class="page-link icon" onclick="loadTraits(${currentPage + 1}, ${pageSize})">
+                            <i class="material-symbols-outlined">east</i>
+                        </button>
+                    </li>`;
+            }
+
+            // Showing info
+            const start = totalPages > 0 ? currentPage * pageSize + 1 : 0;
+            const end = totalPages > 0 ? Math.min((currentPage + 1) * pageSize, totalElements) : 0;
+            const infoSpan = document.querySelector(".showing-wrap span");
+            if (infoSpan) {
+                infoSpan.textContent = `Showing ${start} to ${end} of ${totalElements} entries`;
+            }
+        }
+        
+        async function deleteTraits(id) {
+            if (!(await window.smsConfirm("Are you sure you want to delete this traits?"))) {
+                return;
+            }
+
+            fetch(`/api/traits/${id}`, { method: "DELETE" })
+                .then(res => {
+                    if (!res.ok) throw new Error("Failed to delete traits");
+                    alert("Traits deleted successfully");
+                    loadTraits(); // reload table
+                })
+                .catch(err => alert("Error: " + err.message));
+        }
+
+        // Load traits on page load
+        document.addEventListener("DOMContentLoaded", () => loadTraits());
+        </script>
+
+        <script>
+        function updateTraitsField(traitsId, quarter, fieldName, newValue) {
+            // Build payload dynamically based on which trait field was edited
+            const payload = {
+                quarter: quarter
+            };
+            payload[fieldName] = newValue;
+
+            fetch(`/api/traits/${traitsId}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            })
+            .then(res => {
+                if (!res.ok) {
+                    throw new Error("Failed to update traits");
+                }
+                return res.json();
+            })
+            .then(updated => {
+                console.log("Traits updated:", updated);
+                // Optionally show a success message or refresh the row
+            })
+            .catch(err => alert("Error: " + err.message));
+        }
+        </script>
+        
+    </body>
+</html>

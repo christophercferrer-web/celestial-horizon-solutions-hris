@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zxx">
+    <head>
+		<script src="assets/js/auth.js"></script>
+		<script src="assets/js/alert.js"></script>
+		<!-- Required meta tags -->
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+		<!-- Links Of CSS File -->
+		<link rel="stylesheet" href="assets/css/sidebar-menu.css">
+		<link rel="stylesheet" href="assets/css/simplebar.css">
+		<link rel="stylesheet" href="assets/css/remixicon.css">
+		<link rel="stylesheet" href="assets/css/style.css">
+
+		<!-- Favicon -->
+		<link rel="icon" type="image/png" href="assets/images/logo-icon3.png">
+
+		<!-- Title -->
+		<title>Edit Asset - St. Cyr Academy</title>
+
+		<style>
+			.form-section-title {
+				font-size: 13px;
+				font-weight: 700;
+				text-transform: uppercase;
+				letter-spacing: .5px;
+				color: #64748b;
+			}
+		</style>
+    </head>
+    <body class="bg-body-bg">
+
+        <!-- Start Preloader Area -->
+        <div class="preloader" id="preloader">
+            <div class="preloader">
+                <div class="waviy position-relative">
+                    <span class="d-inline-block">S</span>
+                    <span class="d-inline-block">M</span>
+                    <span class="d-inline-block">S</span>
+                </div>
+            </div>
+        </div>
+        <!-- End Preloader Area -->
+
+        <!-- Start Sidebar Area -->
+        <div class="sidebar-area" id="sidebar-area">
+            <div class="logo position-relative d-flex align-items-center justify-content-between">
+                <a href="student-list.html" class="d-block text-decoration-none position-relative">
+                    <img src="assets/images/logo-icon.png" alt="logo-icon">
+                    <span class="logo-text text-secondary fw-semibold">SMS</span>
+                </a>
+                <button class="sidebar-burger-menu-close bg-transparent py-3 border-0 opacity-0 z-n1 position-absolute top-50 end-0 translate-middle-y" id="sidebar-burger-menu-close">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(45deg);"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(-45deg);"></span>
+                </button>
+                <button class="sidebar-burger-menu bg-transparent p-0 border-0" id="sidebar-burger-menu">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                </button>
+            </div>
+
+            <aside id="layout-menu" class="layout-menu menu-vertical menu active" data-simplebar>
+                <div class="menu-inner">
+                    <!-- your menu items here -->
+                </div>
+            </aside>
+        </div>
+        <!-- End Sidebar Area -->
+
+        <!-- Start Main Content Area -->
+        <div class="container-fluid">
+            <div class="main-content d-flex flex-column">
+                <!-- Start Header Area -->
+                <header class="header-area bg-white mb-4 rounded-10 border border-white" id="header-area">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="left-header-content">
+                                <ul class="d-flex align-items-center ps-0 mb-0 list-unstyled justify-content-center justify-content-md-start">
+                                    <li class="d-xl-none">
+                                        <button class="header-burger-menu bg-transparent p-0 border-0 position-relative top-3" id="header-burger-menu">
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <form class="src-form position-relative">
+                                             <div class="brand-lockup" aria-label="ST. CYR ACADEMY School Management System"><span class="brand-mark">SCA</span><span class="brand-copy"><strong>ST. CYR ACADEMY</strong><small>School Management System</small></span></div>
+                                            <div class="src-btn position-absolute top-50 start-0 translate-middle-y bg-transparent p-0 border-0">
+
+                                            </div>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6" id="navMenu">
+
+                        </div>
+                    </div>
+                </header>
+                <!-- End Header Area -->
+
+                <div class="main-content-container overflow-hidden">
+                    <div class="payroll-page-heading mb-4 mt-1" style="display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 24px;background:#fff;border:1px solid #fff;border-radius:10px;box-shadow:0 8px 24px rgba(30,58,95,.06);">
+                        <div class="payroll-page-heading-content" style="display:flex;align-items:center;gap:16px;min-width:0;">
+                            <div class="payroll-page-heading-icon" style="display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;flex-shrink:0;border-radius:10px;background:#eef2ff;color:#6f3ff5;font-size:26px;"><i class="material-symbols-outlined">edit_square</i></div>
+                            <div>
+                                <h3 class="mb-1 fw-semibold">Edit Asset</h3>
+                                <p class="mb-0 fs-14">Update an existing asset record</p>
+                            </div>
+                        </div>
+
+                        <nav class="payroll-page-breadcrumb" style="flex-shrink:0;padding:10px 16px;border-radius:999px;background:#f4f7fb;" aria-label="breadcrumb">
+                            <ol class="breadcrumb align-items-center mb-0 lh-1">
+                                <li class="breadcrumb-item active" aria-current="page">
+                                    <a href="asset-list.html" class="text-decoration-none text-primary">Assets</a>
+                                </li>
+                                <li class="breadcrumb-item active" aria-current="page">
+                                    <span class="text-secondary">Edit Asset</span>
+                                </li>
+                            </ol>
+                        </nav>
+                    </div>
+
+                    <form id="assetForm">
+                        <div class="card bg-white rounded-10 border border-white mb-4 shadow-sm">
+                            <div class="p-20 border-bottom">
+                                <h5 class="fw-semibold mb-0">Asset Details</h5>
+                                <p class="fs-14 text-secondary mb-0">Identification, ownership, condition, value, lifecycle and vendor information</p>
+                            </div>
+                            <div class="p-20">
+                                <!-- Identification -->
+                                <p class="form-section-title mb-3">Identification</p>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-medium" for="f_assetName">Asset Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="f_assetName" placeholder="e.g. Dell Desktop Computer" required>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label fw-medium" for="f_assetType">Type</label>
+                                        <input type="text" class="form-control" id="f_assetType" list="assetTypeSuggestions" placeholder="e.g. Equipment">
+                                        <datalist id="assetTypeSuggestions">
+                                            <option value="Equipment"></option>
+                                            <option value="Furniture"></option>
+                                            <option value="Vehicle"></option>
+                                            <option value="Computer"></option>
+                                            <option value="Tool"></option>
+                                            <option value="Software License"></option>
+                                            <option value="Cloud Subscription"></option>
+                                            <option value="Digital File"></option>
+                                            <option value="Investment"></option>
+                                            <option value="Prepaid Expense"></option>
+                                            <option value="Accounts Receivable"></option>
+                                            <option value="Skill"></option>
+                                            <option value="Certification"></option>
+                                            <option value="Responsibility"></option>
+                                        </datalist>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label fw-medium" for="f_category">Category <span class="text-danger">*</span></label>
+                                        <select class="form-select" id="f_category" required>
+                                            <option value="">-- select category --</option>
+                                            <option value="PHYSICAL">Physical</option>
+                                            <option value="DIGITAL">Digital</option>
+                                            <option value="FINANCIAL">Financial</option>
+                                            <option value="HUMAN">Human</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label fw-medium" for="f_assetTag">Asset Tag / Unique ID</label>
+                                        <input type="text" class="form-control" id="f_assetTag" placeholder="e.g. SCA-IT-001" maxlength="50">
+                                    </div>
+                                </div>
+
+                                <!-- Ownership & Location -->
+                                <p class="form-section-title mb-3">Ownership &amp; Location</p>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-medium" for="f_responsiblePerson">Responsible Person / Owner</label>
+                                        <input type="text" class="form-control" id="f_responsiblePerson" placeholder="Who owns or is responsible for it">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-medium" for="f_location">Location</label>
+                                        <input type="text" class="form-control" id="f_location" placeholder="Where the asset is stored or used">
+                                    </div>
+                                </div>
+
+                                <!-- Condition / Status -->
+                                <p class="form-section-title mb-3">Condition / Status</p>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-medium" for="f_status">Status</label>
+                                        <select class="form-select" id="f_status">
+                                            <option value="NEW">New</option>
+                                            <option value="IN_USE">In Use</option>
+                                            <option value="UNDER_REPAIR">Under Repair</option>
+                                            <option value="RETIRED">Retired</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Value -->
+                                <p class="form-section-title mb-3">Value</p>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-medium" for="f_purchaseCost">Purchase Cost (PHP)</label>
+                                        <input type="number" step="0.01" min="0" class="form-control" id="f_purchaseCost" placeholder="0.00">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-medium" for="f_currentValue">Current Value (PHP)</label>
+                                        <input type="number" step="0.01" min="0" class="form-control" id="f_currentValue" placeholder="0.00">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-medium" for="f_depreciation">Depreciation (PHP)</label>
+                                        <input type="number" step="0.01" min="0" class="form-control" id="f_depreciation" placeholder="0.00">
+                                    </div>
+                                </div>
+
+                                <!-- Lifecycle -->
+                                <p class="form-section-title mb-3">Lifecycle</p>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-3">
+                                        <label class="form-label fw-medium" for="f_purchaseDate">Purchase Date</label>
+                                        <input type="date" class="form-control" id="f_purchaseDate">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label fw-medium" for="f_warrantyExpiry">Warranty Expiry</label>
+                                        <input type="date" class="form-control" id="f_warrantyExpiry">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label fw-medium" for="f_expectedLifespan">Expected Lifespan</label>
+                                        <input type="text" class="form-control" id="f_expectedLifespan" placeholder="e.g. 5 years">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label fw-medium" for="f_disposalDate">Disposal Date</label>
+                                        <input type="date" class="form-control" id="f_disposalDate">
+                                    </div>
+                                </div>
+
+                                <!-- Vendor -->
+                                <p class="form-section-title mb-3">Vendor</p>
+                                <div class="row g-3 mb-2">
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-medium" for="f_vendorName">Supplier / Vendor</label>
+                                        <input type="text" class="form-control" id="f_vendorName" placeholder="Supplier name">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-medium" for="f_vendorContact">Vendor Contact</label>
+                                        <input type="text" class="form-control" id="f_vendorContact" placeholder="Phone / email / address">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-medium" for="f_serviceAgreement">Service Agreement</label>
+                                        <input type="text" class="form-control" id="f_serviceAgreement" placeholder="Service agreement notes">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-20 border-top d-flex justify-content-end gap-2">
+                                <a href="asset-list.html" class="btn btn-outline-secondary">Cancel</a>
+                                <button type="submit" class="btn btn-primary" id="assetSaveBtn">Update Asset</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div class="flex-grow-1"></div>
+
+                    <!-- Start Footer Area -->
+                    <footer class="footer-area bg-white text-center rounded-10 rounded-bottom-0">
+                        <p class="fs-16 text-body">© <span class="text-secondary">School Management System</span> is Owned by <a href="https://stcyracademy.cloud/" target="_blank" class="text-decoration-none text-primary">St. Cyr Academy</a></p>
+                    </footer>
+                    <!-- End Footer Area -->
+                </div>
+            </div>
+        </div>
+        <!-- End Main Content Area -->
+
+        <!-- Start Footer Scripts -->
+        <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <script src="assets/js/sidebar-menu.js"></script>
+        <!-- End Footer Scripts -->
+
+        <script src="assets/js/custom/custom.js"></script>
+        <script>
+            // ---------- Initialisation ----------
+            let currentAssetId = null;
+
+            document.addEventListener("DOMContentLoaded", () => {
+                document.getElementById('assetForm').addEventListener('submit', saveAsset);
+
+                const params = new URLSearchParams(window.location.search);
+                const id = Number(params.get('id'));
+                if (!id) {
+                    alert("No asset selected. Choose an asset from the list.");
+                    window.location.href = 'asset-list.html';
+                    return;
+                }
+                currentAssetId = id;
+                loadAsset(id);
+            });
+
+            // ---------- Data Loading ----------
+            async function loadAsset(id) {
+                try {
+                    const a = await api(`/api/assets/${id}`);
+                    document.getElementById('f_assetName').value = a.assetName ?? '';
+                    document.getElementById('f_assetType').value = a.assetType ?? '';
+                    document.getElementById('f_category').value = a.category ?? '';
+                    document.getElementById('f_assetTag').value = a.assetTag ?? '';
+                    document.getElementById('f_responsiblePerson').value = a.responsiblePerson ?? '';
+                    document.getElementById('f_location').value = a.location ?? '';
+                    document.getElementById('f_status').value = a.status || 'NEW';
+                    document.getElementById('f_purchaseCost').value = a.purchaseCost ?? '';
+                    document.getElementById('f_currentValue').value = a.currentValue ?? '';
+                    document.getElementById('f_depreciation').value = a.depreciation ?? '';
+                    document.getElementById('f_purchaseDate').value = a.purchaseDate ?? '';
+                    document.getElementById('f_warrantyExpiry').value = a.warrantyExpiry ?? '';
+                    document.getElementById('f_expectedLifespan').value = a.expectedLifespan ?? '';
+                    document.getElementById('f_disposalDate').value = a.disposalDate ?? '';
+                    document.getElementById('f_vendorName').value = a.vendorName ?? '';
+                    document.getElementById('f_vendorContact').value = a.vendorContact ?? '';
+                    document.getElementById('f_serviceAgreement').value = a.serviceAgreement ?? '';
+                } catch (err) {
+                    alert("Failed to load asset: " + err.message);
+                    window.location.href = 'asset-list.html';
+                }
+            }
+
+            // ---------- API Helpers ----------
+            async function api(path, opts = {}) {
+                const res = await fetch(path, {
+                    headers: { "Content-Type": "application/json", ...opts.headers },
+                    ...opts
+                });
+                if (res.status === 403) {
+                    throw new Error("Access denied. ADMIN, ACCOUNTANT or FINANCE role required.");
+                }
+                if (res.status === 401) {
+                    throw new Error("Session expired. Please log in again.");
+                }
+                if (!res.ok) {
+                    const text = await res.text().catch(() => "");
+                    throw new Error(text || `Request failed (${res.status})`);
+                }
+                const ct = res.headers.get("content-type") || "";
+                if (ct.includes("application/json")) return res.json();
+                return res.text();
+            }
+
+            function val(id) {
+                const v = document.getElementById(id).value.trim();
+                return v === '' ? null : v;
+            }
+
+            // ---------- Save ----------
+            async function saveAsset(e) {
+                e.preventDefault();
+                const payload = {
+                    assetName: document.getElementById('f_assetName').value.trim(),
+                    assetType: val('f_assetType'),
+                    category: document.getElementById('f_category').value,
+                    assetTag: val('f_assetTag'),
+                    responsiblePerson: val('f_responsiblePerson'),
+                    location: val('f_location'),
+                    status: document.getElementById('f_status').value,
+                    purchaseCost: val('f_purchaseCost'),
+                    currentValue: val('f_currentValue'),
+                    depreciation: val('f_depreciation'),
+                    purchaseDate: val('f_purchaseDate'),
+                    warrantyExpiry: val('f_warrantyExpiry'),
+                    expectedLifespan: val('f_expectedLifespan'),
+                    disposalDate: val('f_disposalDate'),
+                    vendorName: val('f_vendorName'),
+                    vendorContact: val('f_vendorContact'),
+                    serviceAgreement: val('f_serviceAgreement')
+                };
+
+                const btn = document.getElementById('assetSaveBtn');
+                btn.disabled = true;
+                btn.textContent = "Saving...";
+                try {
+                    await api(`/api/assets/${currentAssetId}`, {
+                        method: 'PUT',
+                        body: JSON.stringify(payload)
+                    });
+                    alert("Asset updated successfully");
+                    window.location.href = 'asset-list.html';
+                } catch (err) {
+                    alert("Error saving asset: " + err.message);
+                    btn.disabled = false;
+                    btn.textContent = "Update Asset";
+                }
+            }
+        </script>
+    </body>
+</html>
+
+
+
+
+

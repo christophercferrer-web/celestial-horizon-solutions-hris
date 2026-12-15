@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zxx">
+    <head>
+        <script src="assets/js/auth.js"></script>
+        <script src="assets/js/alert.js"></script>
+		<!-- Required meta tags -->
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+		<!-- Links Of CSS File -->
+		<link rel="stylesheet" href="assets/css/sidebar-menu.css">
+		<link rel="stylesheet" href="assets/css/simplebar.css">
+		<link rel="stylesheet" href="assets/css/prism.css">
+        <link rel="stylesheet" href="assets/css/quill.snow.css">
+        <link rel="stylesheet" href="assets/css/remixicon.css">
+        <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+        <link rel="stylesheet" href="assets/css/jsvectormap.min.css">
+		<link rel="stylesheet" href="assets/css/style.css">
+		
+		<!-- Favicon -->
+		<link rel="icon" type="image/png" href="assets/images/logo-icon3.png">
+        
+		<!-- Title -->
+		<title>St. Cyr Academy - Student Management System</title>
+        <style>
+            /* Page header icon tile */
+            .stat-icon {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 48px;
+                height: 48px;
+                border-radius: 10px;
+                flex-shrink: 0;
+            }
+            .stat-icon-info { background: rgba(47, 143, 232, 0.12); color: #2f8fe8; }
+            .payroll-page-heading { display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; padding:20px 24px; background:#fff; border:1px solid #fff; border-radius:10px; box-shadow:0 8px 24px rgba(30,58,95,.06); margin-top:4px; }
+            .payroll-page-heading-content { display:flex; align-items:center; gap:16px; min-width:0; }
+            .payroll-page-heading-icon { display:inline-flex; align-items:center; justify-content:center; width:54px; height:54px; flex-shrink:0; border-radius:10px; background:#e7f8f3; color:#0f9d8a; font-size:26px; }
+            .enroll-page-breadcrumb { flex-shrink:0; padding:10px 16px; border-radius:999px; background:#f4f7fb; }
+            [data-theme="dark"] .payroll-page-heading { background:#131920 !important; border-color:#1f2937 !important; box-shadow:0 8px 24px rgba(0,0,0,.18); }
+            [data-theme="dark"] .payroll-page-heading h3 { color:#f8fafc; }
+            [data-theme="dark"] .payroll-page-heading p { color:#dbe5ef !important; }
+            [data-theme="dark"] .enroll-page-breadcrumb { background:#263241; }
+            [data-theme="dark"] .enroll-page-breadcrumb .breadcrumb-item,
+            [data-theme="dark"] .enroll-page-breadcrumb .breadcrumb-item span { color:#dbe5ef; }
+
+            /* Ranking table polish */
+            .ranking-table thead tr {
+                background-color: #f1f5f9;
+            }
+            .ranking-table thead th {
+                color: #475569;
+                font-size: 13px;
+                text-transform: uppercase;
+                letter-spacing: 0.4px;
+                white-space: nowrap;
+            }
+            .ranking-table tbody tr {
+                transition: background-color 0.15s ease;
+            }
+            .ranking-table tbody tr:nth-of-type(even) {
+                background-color: #f8fafc;
+            }
+            .ranking-table tbody tr:hover {
+                background-color: #eef2ff;
+            }
+
+            /* Level / section pills */
+            .ranking-badge-level   { background: rgba(245, 158, 11, 0.12); color: #b45309; }
+            .ranking-badge-section { background: rgba(16, 185, 129, 0.12); color: #0f766e; }
+
+            /* Action buttons */
+            .ranking-table .btn {
+                border-radius: 8px;
+            }
+
+            /* Dark mode overrides */
+            [data-theme="dark"] .ranking-table thead tr {
+                background-color: #1e293b;
+            }
+            [data-theme="dark"] .ranking-table thead th {
+                color: #cbd5e1;
+            }
+            [data-theme="dark"] .ranking-table tbody tr:nth-of-type(even) {
+                background-color: #1a2234;
+            }
+            [data-theme="dark"] .ranking-table tbody tr:hover {
+                background-color: #24304a;
+            }
+            .card > .d-flex:first-child input.form-control:not([type="hidden"]), .card > .d-flex:first-child select.form-select, .card > .d-flex:first-child button:not(.dropdown-item), .card > .d-flex:first-child .badge { height:40px; min-height:40px; box-sizing:border-box; }
+            .card > .d-flex:first-child button:not(.dropdown-item), .card > .d-flex:first-child .badge, .card > .d-flex:first-child label { display:inline-flex; align-items:center; }
+        </style>
+    </head>
+    <body class="bg-body-bg">
+        
+        <!-- Start Preloader Area -->
+        <div class="preloader" id="preloader">
+            <div class="preloader">
+                <div class="waviy position-relative">
+                    <span class="d-inline-block">S</span>
+                    <span class="d-inline-block">M</span>
+                    <span class="d-inline-block">S</span>
+                </div>
+            </div>
+        </div>
+        <!-- End Preloader Area -->
+
+        <!-- Start Sidebar Area -->
+        <div class="sidebar-area" id="sidebar-area">
+            <div class="logo position-relative d-flex align-items-center justify-content-between">
+                <a href="student-list.html" class="d-block text-decoration-none position-relative">
+                    <img src="assets/images/logo-icon.png" alt="logo-icon">
+                    <span class="logo-text text-secondary fw-semibold">SMS</span>
+                </a>  
+                <button class="sidebar-burger-menu-close bg-transparent py-3 border-0 opacity-0 z-n1 position-absolute top-50 end-0 translate-middle-y" id="sidebar-burger-menu-close">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(45deg);"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(-45deg);"></span>
+                </button>
+                <button class="sidebar-burger-menu bg-transparent p-0 border-0" id="sidebar-burger-menu">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                </button>
+            </div>
+
+            <aside id="layout-menu" class="layout-menu menu-vertical menu active" data-simplebar>
+                <div class="menu-inner">
+                    <!-- your menu items here -->
+                </div>
+            </aside>
+        </div>
+        <!-- End Sidebar Area -->
+
+        <!-- Start Main Content Area -->
+        <div class="container-fluid">
+            <div class="main-content d-flex flex-column">
+                <!-- Start Header Area -->
+                <header class="header-area bg-white mb-4 rounded-10 border border-white" id="header-area">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="left-header-content">
+                                <ul class="d-flex align-items-center ps-0 mb-0 list-unstyled justify-content-center justify-content-md-start">
+                                    <li class="d-xl-none">
+                                        <button class="header-burger-menu bg-transparent p-0 border-0 position-relative top-3" id="header-burger-menu">
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <form class="src-form position-relative">
+                                            <!-- <input type="text" class="form-control" placeholder="Search here..."> -->
+                                             <div class="brand-lockup" aria-label="ST. CYR ACADEMY School Management System"><span class="brand-mark">SCA</span><span class="brand-copy"><strong>ST. CYR ACADEMY</strong><small>School Management System</small></span></div>
+                                            <div class="src-btn position-absolute top-50 start-0 translate-middle-y bg-transparent p-0 border-0">
+                                                
+                                            </div>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6" id="navMenu">
+	                        
+	                    </div> 
+                    </div>
+                </header>
+                <!-- End Header Area -->
+
+                <div class="main-content-container overflow-hidden">
+                    <div class="payroll-page-heading mb-4">
+                        <div class="payroll-page-heading-content">
+                            <div class="payroll-page-heading-icon"><i class="ri-bar-chart-grouped-line"></i></div>
+                            <div>
+                                <h3 class="mb-1 fw-semibold">Summary of Grades</h3>
+                                <p class="mb-0 fs-14">Pick a class to view its grade summary &mdash; per quarter or overall.</p>
+                            </div>
+                        </div>
+                        <nav class="payroll-page-breadcrumb" style="flex-shrink:0;padding:10px 16px;border-radius:999px;background:#f4f7fb;" aria-label="breadcrumb">
+                            <ol class="breadcrumb align-items-center mb-0 lh-1">
+                                <li class="breadcrumb-item"><span>Academics</span></li>
+                                <li class="breadcrumb-item"><span>Grades</span></li>
+                                <li class="breadcrumb-item active" aria-current="page"><span>Summary of Grades</span></li>
+                            </ol>
+                        </nav>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card bg-white rounded-10 border border-white mb-4">
+                                <div class="d-flex justify-content-end align-items-center flex-wrap gap-3 p-20">
+                                    <span class="badge rounded-pill align-items-center gap-1 px-3 py-2 fw-normal" style="background: rgba(47, 143, 232, 0.12); color: #2f8fe8;" title="Classes assigned to you">
+                                        <i class="ri-list-check"></i> <span id="classCount">0</span> classes
+                                    </span>
+                                </div>
+                                
+                                <div class="default-table-area mx-minus-1 table-all-projects">
+                                    <div class="table-responsive">
+                                        <table class="table align-middle ranking-table">
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col" class="fw-medium ps-4">Grade</th>
+                                                    <th scope="col" class="fw-medium">Section</th>
+                                                    <th scope="col" class="fw-medium pe-4 text-end">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="scheduleTableBody">
+                                                <tr>
+                                                    <td colspan="3" class="text-center py-5">
+                                                        <div class="spinner-border text-primary" role="status">
+                                                            <span class="visually-hidden">Loading...</span>
+                                                        </div>
+                                                        <p class="fs-14 text-body mt-3 mb-0">Loading your classes&hellip;</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-grow-1"></div>
+
+                <!-- Start Footer Area -->
+                <footer class="footer-area bg-white text-center rounded-10 rounded-bottom-0">
+                    <p class="fs-16 text-body">© <span class="text-secondary">School Management System</span> is Owned by <a href="https://stcyracademy.cloud/" target="_blank" class="text-decoration-none text-primary">St. Cyr Academy</a></p>
+                </footer>
+                <!-- End Footer Area -->
+            </div>
+        </div>
+        <!-- Start Main Content Area -->
+
+        <button class="btn btn-primary theme-settings-btn p-0 position-fixed z-2 text-center rounded-circle" style="bottom: 24px; right: 24px; width: 56px; height: 56px; line-height: 54px;" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling">
+            <i class="text-white ri-settings-3-fill fs-28" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Click On Theme Settings"></i>
+        </button>
+
+        <!-- Start Theme Setting Area -->
+        <div class="offcanvas offcanvas-end bg-white border-0" data-bs-scroll="true" data-bs-backdrop="true" tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel" style="box-shadow: 0 4px 20px #2f8fe812 !important; max-width: 300px;">
+            <div class="offcanvas-header bg-light p-20">
+                <h5 class="offcanvas-title fs-18 fw-medium" id="offcanvasScrollingLabel">Configuration Panel</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body p-0 overflow-hidden">
+                <div class="last-child-none" style="max-height: 858px;" data-simplebar>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">RTL Mode</h4>
+                        <div class="rtl-btn">
+                            <label id="switch">
+                                <input type="checkbox" onchange="toggleTheme()" class="toggle-switch rtl-switch" id="slider">
+                            </label>
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Only Sidebar Dark</h4>
+                        <div class="sidebar-light-dark" id="sidebar-light-dark">
+                            <input type="checkbox" class="toggle-switch sidebar-dark-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Only Header Dark</h4>
+                        <div class="header-light-dark" id="header-light-dark">
+                            <input type="checkbox" class="toggle-switch header-dark-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Right Sidebar</h4>
+                        <div class="right-sidebar" id="right-sidebar">
+                            <input type="checkbox" class="toggle-switch right-sidebar-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Hide Sidebar</h4>
+                        <div class="icon-sidebar" id="icon-sidebar">
+                            <input type="checkbox" class="toggle-switch icon-sidebar-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Bordered Card</h4>
+                        <div class="card-border" id="card-border">
+                            <input type="checkbox" class="toggle-switch border-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Card Border Radius</h4>
+                        <div class="card-radius-square" id="card-radius-square">
+                            <input type="checkbox" class="toggle-switch border-radius-switch">
+                        </div>
+                    </div>
+                    
+                    <div class="p-20 border-bottom child">
+                        <a href="#" class="btn btn-primary text-white">
+                            SMS
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Theme Setting Area -->
+        
+        <!-- Link Of JS File -->
+        <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <script src="assets/js/sidebar-menu.js"></script>
+        <script src="assets/js/quill.min.js"></script>
+        <script src="assets/js/data-table.js"></script>
+        <script src="assets/js/prism.js"></script>
+        <script src="assets/js/clipboard.min.js"></script>
+        <script src="assets/js/simplebar.min.js"></script>
+        <script src="assets/js/apexcharts.min.js"></script>
+        <script src="assets/js/echarts.min.js"></script>
+        <script src="assets/js/swiper-bundle.min.js"></script>
+        <script src="assets/js/fullcalendar.main.js"></script>
+        <script src="assets/js/jsvectormap.min.js"></script>
+        <script src="assets/js/world-merc.js"></script>
+        <script src="assets/js/custom/apexcharts.js"></script>
+        <script src="assets/js/custom/echarts.js"></script>
+        <script src="assets/js/custom/maps.js"></script>
+        <script src="assets/js/custom/custom.js"></script>
+        <script>
+        document.addEventListener("userReady", e => {
+            const userId = e.detail.id; // comes from /api/auth/me
+            const role = (e.detail.role || "").toUpperCase();
+            const params = new URLSearchParams(window.location.search);
+            const teacherIdParam = params.get("teacherId");
+            const scheduleTableBody = document.getElementById("scheduleTableBody");
+
+            const excludedSubjects = [
+                "Admission to Class",
+                "Recess/Nap Time",
+                "Activity/Play Time",
+                "Wrap-up Time",
+                "Flag Ceremony",
+                "Class Admission",
+                "Lunch",
+                "Recess",
+                "HOMEROOM"
+            ];
+
+            const renderScheduleGroups = schedules => {
+                scheduleTableBody.innerHTML = "";
+
+                const filteredSchedules = (schedules || []).filter(
+                    s => !excludedSubjects.includes(s.subjectName)
+                );
+
+                const grouped = {};
+                filteredSchedules.forEach(s => {
+                    const key = `${s.level}_${s.section}`;
+                    if (!grouped[key]) {
+                        grouped[key] = { level: s.level, section: s.section };
+                    }
+                });
+
+                // Order the classes by level (Preschool, Kindergarten, Grade 1..6)
+                // and then by section. The API returns rows in whatever order the
+                // join produced, which put Grade 4 after Grade 6 and so on, so the
+                // sequence is derived here rather than left to the response.
+                const levelOrder = [
+                    "PRESCHOOL", "KINDERGARTEN",
+                    "GRADE_1", "GRADE_2", "GRADE_3", "GRADE_4", "GRADE_5", "GRADE_6"
+                ];
+                const sectionOrder = [
+                    "RAINBOW", "SKY", "SUN", "MOON", "GOLD", "SILVER",
+                    "CARNATION", "TULIPS", "COLLINS", "PASCAL", "CASSIOPEIA",
+                    "PERSEUS", "JEREMIAH", "ISAIAH", "JUPITER", "SATURN"
+                ];
+
+                // Unknown levels/sections sort last instead of jumping to the front,
+                // so a newly added level still appears at the end of the list.
+                const rankOf = (order, value) => {
+                    const index = order.indexOf(String(value || "").toUpperCase());
+                    return index === -1 ? order.length : index;
+                };
+
+                const groups = Object.values(grouped).sort((left, right) => {
+                    const byLevel = rankOf(levelOrder, left.level) - rankOf(levelOrder, right.level);
+                    if (byLevel !== 0) return byLevel;
+                    return rankOf(sectionOrder, left.section) - rankOf(sectionOrder, right.section);
+                });
+
+                if (groups.length === 0) {
+                    scheduleTableBody.innerHTML = `
+                        <tr>
+                            <td colspan="3" class="text-center py-5">
+                                <i class="ri-inbox-2-line fs-40 text-secondary d-block mb-2"></i>
+                                <span class="fs-15 text-body">No classes assigned yet.</span>
+                            </td>
+                        </tr>`;
+                    return;
+                }
+
+                // Update the class counter chip in the card header
+                const classCountEl = document.getElementById("classCount");
+                if (classCountEl) classCountEl.textContent = groups.length;
+
+                groups.forEach(group => {
+                    const row = document.createElement("tr");
+                    row.innerHTML = `
+                        <td>
+                            <span class="badge rounded-pill align-items-center gap-1 px-3 py-2 fw-normal ranking-badge-level">
+                                <i class="ri-stairs-line"></i> ${group.level.replace("_", " ")}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge rounded-pill align-items-center gap-1 px-3 py-2 fw-normal ranking-badge-section">
+                                <i class="ri-team-line"></i> ${group.section}
+                            </span>
+                        </td>
+                        <td class="text-end">
+                            <div class="d-inline-flex flex-wrap gap-2">
+                                <button type="button" class="btn btn-warning btn-sm fw-normal per-quarter-btn" title="View grades per quarter">
+                                    <i class="ri-calendar-2-line fs-16 align-middle me-1"></i>Per Quarter
+                                </button>
+                                <button type="button" class="btn btn-primary btn-sm fw-normal overall-summary-btn" title="View overall summary of grades">
+                                    <i class="ri-bar-chart-2-line fs-16 align-middle me-1"></i>Overall Summary
+                                </button>
+                            </div>
+                        </td>
+                    `;
+                    scheduleTableBody.appendChild(row);
+
+                    row.querySelector(".per-quarter-btn").addEventListener("click", () => {
+                        const teacherId = role === "TEACHER" ? null : (teacherIdParam || window.currentTeacherId);
+                        const teacherFilter = teacherId ? `&teacherId=${encodeURIComponent(teacherId)}` : "";
+                        const url = `summary-of-grades-by-subject.html?level=${encodeURIComponent(group.level)}&section=${encodeURIComponent(group.section)}${teacherFilter}`;
+                        window.location.href = url;
+                    });
+
+                    row.querySelector(".overall-summary-btn").addEventListener("click", () => {
+                        const url = `summary-of-grades-by-level.html?level=${group.level}&section=${group.section}`;
+                        window.location.href = url;
+                    });
+                });
+            };
+
+            const fetchSchedulesForTeacher = teacherId => {
+                window.currentTeacherId = teacherId;
+
+                fetch(`/api/schedules/teacher/${teacherId}`, { credentials: "include" })
+                        .then(res => {
+                            if (!res.ok) throw new Error("No schedules found");
+                            return res.json();
+                        })
+                        .then(renderScheduleGroups)
+                        .catch(err => {
+                            console.error(err);
+                            scheduleTableBody.innerHTML = `
+                                <tr>
+                                    <td colspan="3" class="text-center py-5">
+                                        <i class="ri-error-warning-line fs-40 text-danger d-block mb-2"></i>
+                                        <span class="fs-15 text-danger">${err.message || "No schedules found."}</span>
+                                    </td>
+                                </tr>`;
+                        });
+            };
+
+            const fetchAllSchedules = () => {
+                fetch(`/api/schedules?page=0&size=9999`, { credentials: "include" })
+                    .then(res => {
+                        if (!res.ok) throw new Error("No schedules found");
+                        return res.json();
+                    })
+                    .then(data => renderScheduleGroups(data.content || []))
+                    .catch(err => {
+                        console.error(err);
+                        scheduleTableBody.innerHTML = `
+                            <tr>
+                                <td colspan="3" class="text-center py-5">
+                                    <i class="ri-error-warning-line fs-40 text-danger d-block mb-2"></i>
+                                    <span class="fs-15 text-danger">${err.message || "No schedules found."}</span>
+                                </td>
+                            </tr>`;
+                    });
+            };
+
+            if (teacherIdParam) {
+                fetchSchedulesForTeacher(teacherIdParam);
+                return;
+            }
+
+            fetch(`/api/teachers/by-user/${userId}`, { credentials: "include" })
+                .then(res => {
+                    if (!res.ok) {
+                        if (role === "ADMIN" || role === "REGISTRAR") {
+                            fetchAllSchedules();
+                            return null;
+                        }
+                        throw new Error("Teacher not found");
+                    }
+                    return res.json();
+                })
+                .then(teacherId => {
+                    if (teacherId) {
+                        fetchSchedulesForTeacher(teacherId);
+                    }
+                })
+                .catch(err => {
+                    if (role === "ADMIN" || role === "REGISTRAR") {
+                        fetchAllSchedules();
+                        return;
+                    }
+                    console.error("Error fetching teacher ID:", err);
+                });
+        });
+
+        // Convert "HH:mm:ss" to "h:mm AM/PM"
+        function formatTimeToAMPM(timeStr) {
+        if (!timeStr) return "";
+        const [hours, minutes] = timeStr.split(":").map(Number);
+        const date = new Date();
+        date.setHours(hours);
+        date.setMinutes(minutes);
+
+        return date.toLocaleTimeString("en-US", {
+            hour: "numeric",
+            minute: "2-digit",
+            hour12: true
+        });
+        }
+        </script>
+    </body>
+</html>

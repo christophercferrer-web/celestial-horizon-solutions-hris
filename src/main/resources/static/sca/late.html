@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zxx">
+<head>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/alert.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="assets/css/sidebar-menu.css">
+    <link rel="stylesheet" href="assets/css/simplebar.css">
+    <link rel="stylesheet" href="assets/css/prism.css">
+    <link rel="stylesheet" href="assets/css/quill.snow.css">
+    <link rel="stylesheet" href="assets/css/remixicon.css">
+    <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+    <link rel="stylesheet" href="assets/css/jsvectormap.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/images/logo-icon3.png">
+    <title>Late - St. Cyr Academy</title>
+    <style>
+        body[data-theme="dark"] #entriesCount,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] #entriesCount,
+        body[data-theme="dark"] #totalBalance,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] #totalBalance,
+        body[data-theme="dark"] .badge:has(#entriesCount),
+        body[sidebar-dark-light-data-theme="sidebar-dark"] .badge:has(#entriesCount) { background-color:#334155 !important; color:#f8fafc !important; border-color:rgba(255,255,255,.18) !important; }
+        .minutes-input { width: 80px; text-align: center; }
+        .academic-toolbar-control {
+            box-sizing: border-box;
+            height: 46px;
+            min-height: 46px;
+        }
+        .employee-search-form {
+            flex: 0 1 280px;
+            width: 280px;
+            min-width: 0;
+            max-width: 100%;
+        }
+        .employee-search-form .form-control {
+            width: 100%;
+            max-width: 100%;
+        }
+        .minutes-input {
+            height: 40px;
+            min-height: 40px;
+            max-height: 40px;
+        }
+        .table thead th.sticky-col,
+        .table tbody td.sticky-col {
+            position: sticky;
+        }
+        .table thead th.sticky-col {
+            top: 0;
+            z-index: 3;
+            background-color: #e7effd;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+        }
+        .default-table-area .table-responsive .table tbody tr td.sticky-col {
+            z-index: 2;
+            background-color: #fff;
+        }
+        [data-theme=dark] .default-table-area .table-responsive .table tbody tr td.sticky-col {
+            background-color: #1b232d;
+        }
+        .table .sticky-col-1 { left: 0; width: 150px; min-width: 150px; max-width: 150px; }
+        .table .sticky-col-2 { left: 150px; min-width: 200px; }
+        .table tbody td.sticky-col {
+            border-right: 1px solid #dee2e6;
+        }
+        body[data-theme="dark"] .table tbody td,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] .table tbody td {
+            color: #f1f5f9 !important;
+        }
+        body[data-theme="dark"] .table tbody td.sticky-col,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] .table tbody td.sticky-col {
+            background-color: #1b232d !important;
+        }
+        body[data-theme="dark"] .minutes-input,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] .minutes-input {
+            color: #f8fafc !important;
+        }
+    </style>
+</head>
+<body class="bg-body-bg">
+    <div class="preloader" id="preloader"><div class="preloader"><div class="waviy position-relative"><span class="d-inline-block">S</span><span class="d-inline-block">M</span><span class="d-inline-block">S</span></div></div></div>
+    <div class="sidebar-area" id="sidebar-area">
+        <div class="logo position-relative d-flex align-items-center justify-content-between"><a href="student-list.html" class="d-block text-decoration-none position-relative"><img src="assets/images/logo-icon.png" alt="logo-icon"><span class="logo-text text-secondary fw-semibold">SMS</span></a><button class="sidebar-burger-menu-close bg-transparent py-3 border-0 opacity-0 z-n1 position-absolute top-50 end-0 translate-middle-y" id="sidebar-burger-menu-close"><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;transform:rotate(45deg);"></span><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;transform:rotate(-45deg);"></span></button><button class="sidebar-burger-menu bg-transparent p-0 border-0" id="sidebar-burger-menu"><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;"></span><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;margin:6px 0;"></span><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;"></span></button></div>
+        <aside id="layout-menu" class="layout-menu menu-vertical menu active" data-simplebar><div class="menu-inner"></div></aside>
+    </div>
+    <div class="container-fluid"><div class="main-content d-flex flex-column">
+        <header class="header-area bg-white mb-4 rounded-10 border border-white" id="header-area">
+            <div class="row align-items-center">
+                <div class="col-md-6"><div class="left-header-content"><ul class="d-flex align-items-center ps-0 mb-0 list-unstyled justify-content-center justify-content-md-start"><li class="d-xl-none"><button class="header-burger-menu bg-transparent p-0 border-0 position-relative top-3" id="header-burger-menu"><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;"></span><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;margin:6px 0;"></span><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;"></span></button></li><li><form class="src-form position-relative"><div class="brand-lockup" aria-label="ST. CYR ACADEMY School Management System"><span class="brand-mark">SCA</span><span class="brand-copy"><strong>ST. CYR ACADEMY</strong><small>School Management System</small></span></div><div class="src-btn position-absolute top-50 start-0 translate-middle-y bg-transparent p-0 border-0"></div></form></li></ul></div></div><div class="col-md-6" id="navMenu"></div></div></header>
+                <div class="main-content-container overflow-hidden">
+                    <div class="payroll-page-heading mb-4 mt-1" style="display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 24px;background:#fff;border:1px solid #fff;border-radius:10px;box-shadow:0 8px 24px rgba(30,58,95,.06);">
+                        <div class="payroll-page-heading-content" style="display:flex;align-items:center;gap:16px;min-width:0;">
+                            <div class="payroll-page-heading-icon" style="display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;flex-shrink:0;border-radius:10px;background:#e7f8f3;color:#0f9d8a;font-size:26px;"><i class="ri-time-line fs-26"></i></div>
+                            <div><h3 class="mb-1 fw-semibold">Late</h3><p class="mb-0 fs-14 text-secondary d-block">Record employee late minutes per day</p></div>
+                        </div>
+                        <nav class="payroll-page-breadcrumb" aria-label="breadcrumb"><ol class="breadcrumb align-items-center mb-0 lh-1"><li class="breadcrumb-item active" aria-current="page"><a href="employees-list.html" class="text-decoration-none text-primary">Employment</a></li><li class="breadcrumb-item active" aria-current="page"><span class="text-secondary">Late</span></li></ol></nav>
+                    </div>
+                    <div class="card bg-white rounded-10 border border-white mb-4 shadow-sm no-print">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 p-20 border-bottom">
+                            <div><h5 class="fs-18 fw-semibold mb-1">Late Records</h5><span class="fs-14 text-secondary">Enter late minutes per day</span></div>
+                            <button type="button" class="btn btn-outline-secondary fw-medium px-3 py-2 rounded-3 d-inline-flex align-items-center gap-2 no-print" onclick="window.print()"><i class="material-symbols-outlined fs-5">print</i>Print</button>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 p-20 pt-3 no-print">
+                            <div class="d-flex flex-wrap align-items-center gap-2">
+                                <form class="table-src-form employee-search-form position-relative m-0" onsubmit="event.preventDefault()">
+                                    <i class="ri-search-line position-absolute top-50 start-0 translate-middle-y ps-3 text-secondary" style="font-size:18px;pointer-events:none;"></i>
+                                    <input type="text" id="employeeSearch" class="form-control ps-5 academic-toolbar-control" placeholder="Employee no. or name" aria-label="Search employees by number or name">
+                                </form>
+                                <select id="yearSelect" class="form-select w-auto rounded-3 academic-toolbar-control" aria-label="Filter by year" style="min-width:110px;max-width:130px;"></select>
+                                <select id="monthSelect" class="form-select w-auto rounded-3 academic-toolbar-control" aria-label="Filter by month" style="min-width:140px;max-width:180px;">
+                                    <option value="1">January</option>
+                                    <option value="2">February</option>
+                                    <option value="3">March</option>
+                                    <option value="4">April</option>
+                                    <option value="5">May</option>
+                                    <option value="6">June</option>
+                                    <option value="7">July</option>
+                                    <option value="8">August</option>
+                                    <option value="9">September</option>
+                                    <option value="10">October</option>
+                                    <option value="11">November</option>
+                                    <option value="12">December</option>
+                                </select>
+                            </div>
+                            <div class="d-flex align-items-center flex-wrap gap-2">
+                                <span class="badge rounded-pill text-bg-light border px-3 py-2 fs-14 fw-normal d-inline-flex align-items-center academic-toolbar-control" title="Employees in the current view"><i class="ri-list-check fs-16 align-middle me-1 text-primary"></i><span id="entriesCount">0</span> entries</span>
+                                <button type="button" class="btn btn-outline-secondary fw-normal academic-toolbar-control" onclick="resetFilters()" title="Clear employee search"><i class="ri-refresh-line fs-16 align-middle me-1"></i>Reset</button>
+                            </div>
+                        </div>
+                        <div class="default-table-area mx-minus-1 style-two table-student-list">
+                            <div class="table-responsive">
+                                <table class="table align-middle grade-table">
+                                    <thead id="lateHeader"></thead>
+                                    <tbody id="lateBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-end align-items-center p-20 pt-3">
+                            <span id="lateMessage" class="fs-14 text-warning-emphasis" role="status"></span>
+                        </div>
+                    </div>
+                </div>
+            <div class="flex-grow-1"></div>
+            <footer class="footer-area bg-white text-center rounded-10 rounded-bottom-0">
+                <p class="fs-16 text-body">&copy; <span class="text-secondary">School Management System</span> is Owned by <a href="https://stcyracademy.cloud/" target="_blank" class="text-decoration-none text-primary">St. Cyr Academy</a></p>
+            </footer>
+        </div>
+    </div>
+
+        <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <script src="assets/js/sidebar-menu.js"></script>
+        <script src="assets/js/custom/custom.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+        <script>
+            let lastLate = [];
+            let allEmployees = [];
+
+            async function api(path, options = {}) {
+                const res = await fetch(path, {
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "include",
+                    ...options
+                });
+                if (res.status === 401) throw new Error("Session expired. Please log in again.");
+                if (!res.ok) throw new Error("Request failed (" + res.status + ")");
+                return res.json();
+            }
+
+            function escapeHtml(value) {
+                return String(value ?? "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+            }
+
+            function renderTableHeader() {
+                const header = document.getElementById("lateHeader");
+                if (!header) return;
+
+                const dayHeaders = Array.from({ length: 31 }, (_, index) =>
+                    `<th scope="col" class="fw-medium">${String(index + 1).padStart(2, "0")}</th>`
+                ).join("");
+                header.innerHTML = `<tr>
+                    <th scope="col" class="fw-medium pe-0"><div class="form-check"><input class="form-check-input" type="checkbox" id="flexCheckDefault1" aria-label="Select all employees"></div></th>
+                    <th scope="col" class="sticky-col sticky-col-1 fw-medium ps-0">Employee No.</th>
+                    <th scope="col" class="sticky-col sticky-col-2 fw-medium" style="min-width:200px;">Employee Name</th>
+                    ${dayHeaders}
+                    <th scope="col" class="fw-medium">Total</th>
+                    <th scope="col" class="fw-medium">Action</th>
+                </tr>`;
+            }
+
+            function selectedPeriodDate() {
+                const year = document.getElementById("yearSelect").value;
+                const month = document.getElementById("monthSelect").value;
+                return `${year}-${String(month).padStart(2, "0")}-01`;
+            }
+
+            function renderEmployees() {
+                const tbody = document.getElementById("lateBody");
+                const search = document.getElementById("employeeSearch").value.trim().toLowerCase();
+                const slMap = new Map();
+                (lastLate || []).forEach(record => {
+                    slMap.set(record.userId || record.employeeId, record);
+                });
+
+                const filteredEmployees = allEmployees.filter(emp => {
+                    const number = String(emp.employeeNumber || "").toLowerCase();
+                    const name = String(emp.fullName || `${emp.firstName || ""} ${emp.lastName || ""}`).toLowerCase();
+                    return !search || number.includes(search) || name.includes(search);
+                });
+
+                tbody.innerHTML = "";
+                if (filteredEmployees.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="36" class="text-center py-4 text-secondary">No employees found.</td></tr>`;
+                }
+
+                filteredEmployees.forEach(function(emp) {
+                    const employeeId = emp.userId || emp.id;
+                    const sl = slMap.get(employeeId) || {};
+                    const employeeNumber = escapeHtml(emp.employeeNumber || "-");
+                    const employeeName = escapeHtml(emp.fullName || `${emp.firstName || ""} ${emp.lastName || ""}`.trim() || "-");
+
+                    var row = "<tr data-id=\"" + escapeHtml(employeeId) + "\">";
+                    row += "<td><input type=\"checkbox\" class=\"form-check-input\"></td>";
+                    row += "<td class=\"sticky-col sticky-col-1\">" + employeeNumber + "</td>";
+                    row += "<td class=\"sticky-col sticky-col-2 employee-name-cell\">" + employeeName + "</td>";
+
+                    for (var day = 1; day <= 31; day++) {
+                        var field = "d" + day;
+                        var value = escapeHtml(sl[field] ?? "");
+                        row += "<td><input type=\"number\" min=\"0\" step=\"1\" class=\"form-control form-control-sm minutes-input\" value=\"" + value + "\" placeholder=\"0\" onchange=\"updateLateField(" + Number(employeeId) + ", '" + field + "', this.value)\"></td>";
+                    }
+
+                    var totalMinutes = 0;
+                    for (var day = 1; day <= 31; day++) {
+                        totalMinutes += parseInt(sl["d" + day]) || 0;
+                    }
+
+                    row += "<td class=\"fw-medium text-end\">" + totalMinutes + "</td>";
+                    row += "<td class=\"text-start\">" + (sl.id
+                        ? "<button class=\"bg-transparent p-0 border-0 hover-text-danger\" title=\"Delete\" onclick=\"deleteLate(" + Number(sl.id) + ")\"><i class=\"material-symbols-outlined fs-16 fw-normal text-body\">delete</i></button>"
+                        : "") + "</td>";
+                    row += "</tr>";
+                    tbody.innerHTML += row;
+                });
+
+                const entriesEl = document.getElementById("entriesCount");
+                if (entriesEl) entriesEl.textContent = filteredEmployees.length;
+                const selectAll = document.getElementById("flexCheckDefault1");
+                if (selectAll) {
+                    selectAll.checked = false;
+                    selectAll.onchange = () => {
+                        tbody.querySelectorAll("input[type='checkbox']").forEach(checkbox => {
+                            checkbox.checked = selectAll.checked;
+                        });
+                    };
+                }
+            }
+
+            async function loadLate() {
+                try {
+                    const employeesRes = await api("/api/employee-details");
+                    if (!Array.isArray(employeesRes)) {
+                        throw new Error("The employee service returned an invalid response.");
+                    }
+                    allEmployees = employeesRes.filter(emp => emp.isEmployee === true);
+
+                    const message = document.getElementById("lateMessage");
+                    try {
+                        const records = await api("/api/late?date=" + encodeURIComponent(selectedPeriodDate()));
+                        if (!Array.isArray(records)) {
+                            throw new Error("The late service returned an invalid response.");
+                        }
+                        lastLate = records;
+                        if (message) message.textContent = "";
+                    } catch (error) {
+                        console.error("Could not load late records:", error);
+                        lastLate = [];
+                        if (message) {
+                            message.textContent = "Employee list loaded, but late records are unavailable.";
+                            message.title = error.message;
+                        }
+                    }
+
+                    renderEmployees();
+                } catch (err) {
+                    console.error(err);
+                    alert("Error loading late data: " + err.message);
+                }
+            }
+
+            async function updateLateField(employeeId, fieldName, newValue) {
+                try {
+                    const value = newValue.trim();
+                    if (value !== "" && !/^\d+$/.test(value)) {
+                        throw new Error("Enter a non-negative whole number of minutes.");
+                    }
+                    await api("/api/late", {
+                        method: "POST",
+                        body: JSON.stringify({
+                            userId: employeeId,
+                            date: selectedPeriodDate(),
+                            day: fieldName,
+                            minutes: value === "" ? null : Number(value)
+                        })
+                    });
+
+                    await loadLate();
+                } catch (err) {
+                    console.error(err);
+                    alert("Error saving: " + err.message);
+                }
+            }
+
+            async function deleteLate(id) {
+                if (!confirm("Delete this late record?")) return;
+                try {
+                    await api("/api/late/" + id, { method: "DELETE" });
+                    loadLate();
+                } catch (err) {
+                    console.error(err);
+                    alert("Error deleting: " + err.message);
+                }
+            }
+
+            document.addEventListener("DOMContentLoaded", function() {
+                const yearSelect = document.getElementById("yearSelect");
+                const monthSelect = document.getElementById("monthSelect");
+                const currentDate = new Date();
+                const currentYear = currentDate.getFullYear();
+                for (let year = 2026; year <= 2029; year++) {
+                    yearSelect.add(new Option(year, year));
+                }
+                yearSelect.value = String(currentYear);
+                if (!yearSelect.value) yearSelect.value = "2026";
+                monthSelect.value = String(currentDate.getMonth() + 1);
+
+                document.getElementById("employeeSearch").addEventListener("input", renderEmployees);
+                yearSelect.addEventListener("change", loadLate);
+                monthSelect.addEventListener("change", loadLate);
+                renderTableHeader();
+                loadLate();
+            });
+
+            function resetFilters() {
+                document.getElementById("employeeSearch").value = "";
+                renderEmployees();
+            }
+        </script>
+    </body>
+</html>

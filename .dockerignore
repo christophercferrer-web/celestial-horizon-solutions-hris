@@ -1,0 +1,12 @@
+target/
+node_modules/
+.git/
+.idea/
+*.iws
+*.iml
+*.ipr
+*.log
+test-out.log
+*.tmp.js
+.env
+uploads/

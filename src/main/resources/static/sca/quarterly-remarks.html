@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="zxx">
+    <head>
+		<script src="assets/js/auth.js"></script>
+		<script src="assets/js/alert.js"></script>
+		<!-- SheetJS for Excel export -->
+		<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+		<!-- Required meta tags -->
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+		<!-- Links Of CSS File -->
+		<link rel="stylesheet" href="assets/css/sidebar-menu.css">
+		<link rel="stylesheet" href="assets/css/simplebar.css">
+		<link rel="stylesheet" href="assets/css/prism.css">
+        <link rel="stylesheet" href="assets/css/quill.snow.css">
+        <link rel="stylesheet" href="assets/css/remixicon.css">
+        <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+        <link rel="stylesheet" href="assets/css/jsvectormap.min.css">
+		<link rel="stylesheet" href="assets/css/style.css">
+		
+		<!-- Favicon -->
+		<link rel="icon" type="image/png" href="assets/images/logo-icon3.png">
+        
+		<!-- Title -->
+		<title>St. Cyr Academy - Student Management System</title>
+        <style>
+            /* Frozen table header: header stays visible while scrolling down */
+            .default-table-area.table-student-list .table-responsive {
+                max-height: max(400px, calc(100vh - 350px));
+                overflow-y: auto;
+                overflow-x: auto;
+            }
+            .default-table-area .table-responsive .table thead th {
+                position: sticky;
+                top: 0;
+                z-index: 3;
+                background-color: #e7effd; /* opaque so rows slide under header */
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+            }
+            [data-theme="dark"] .default-table-area .table-responsive .table thead th {
+                background-color: #131920;
+            }
+            /* Gender divider rows: Male / Female section labels */
+            .default-table-area .table-responsive .table tbody tr.gender-divider-row:hover {
+                background: transparent;
+            }
+            .default-table-area .table-responsive .table tbody tr td.gender-divider-cell {
+                padding: 9px 16px;
+                border-top: 1px solid #cbd5e1;
+                border-bottom: 1px solid #cbd5e1;
+                background: #e2e8f0 !important;
+                color: #334155;
+                font-size: 12px;
+                font-weight: 700;
+                letter-spacing: .4px;
+                text-align: left;
+                text-transform: uppercase;
+            }
+            .table .gender-divider-label {
+                position: sticky;
+                left: 16px;
+                display: flex;
+                align-items: center;
+                gap: 7px;
+                width: max-content;
+            }
+            .table .gender-divider-label i { font-size: 17px; }
+            [data-theme="dark"] .default-table-area .table-responsive .table tbody tr td.gender-divider-cell {
+                border-color: #475569;
+                background: #263241 !important;
+                color: #e2e8f0;
+            }
+        </style>
+    </head>
+    <body class="bg-body-bg">
+        
+        <!-- Start Preloader Area -->
+        <div class="preloader" id="preloader">
+            <div class="preloader">
+                <div class="waviy position-relative">
+                    <span class="d-inline-block">S</span>
+                    <span class="d-inline-block">M</span>
+                    <span class="d-inline-block">S</span>
+                </div>
+            </div>
+        </div>
+        <!-- End Preloader Area -->
+
+        <!-- Start Sidebar Area -->
+        <div class="sidebar-area" id="sidebar-area">
+            <div class="logo position-relative d-flex align-items-center justify-content-between">
+                <a href="student-list.html" class="d-block text-decoration-none position-relative">
+                    <img src="assets/images/logo-icon.png" alt="logo-icon">
+                    <span class="logo-text text-secondary fw-semibold">SMS</span>
+                </a> 
+                <button class="sidebar-burger-menu-close bg-transparent py-3 border-0 opacity-0 z-n1 position-absolute top-50 end-0 translate-middle-y" id="sidebar-burger-menu-close">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(45deg);"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(-45deg);"></span>
+                </button>
+                <button class="sidebar-burger-menu bg-transparent p-0 border-0" id="sidebar-burger-menu">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                </button>
+            </div>
+			
+			<aside id="layout-menu" class="layout-menu menu-vertical menu active" data-simplebar>
+                <div class="menu-inner">
+                    <!-- your menu items here -->
+                </div>
+            </aside>
+            
+        </div>
+        <!-- End Sidebar Area -->
+
+        <!-- Start Main Content Area -->
+        <div class="container-fluid">
+            <div class="main-content d-flex flex-column">
+                <!-- Start Header Area -->
+                <header class="header-area bg-white mb-4 rounded-10 border border-white" id="header-area">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="left-header-content">
+                                <ul class="d-flex align-items-center ps-0 mb-0 list-unstyled justify-content-center justify-content-md-start">
+                                    <li class="d-xl-none">
+                                        <button class="header-burger-menu bg-transparent p-0 border-0 position-relative top-3" id="header-burger-menu">
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <form class="src-form position-relative">
+                                            <!-- <input type="text" class="form-control" placeholder="Search here..."> -->
+                                             <div class="brand-lockup" aria-label="ST. CYR ACADEMY School Management System"><span class="brand-mark">SCA</span><span class="brand-copy"><strong>ST. CYR ACADEMY</strong><small>School Management System</small></span></div>
+                                            <div class="src-btn position-absolute top-50 start-0 translate-middle-y bg-transparent p-0 border-0">
+                                                
+                                            </div>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6" id="navMenu">
+                            
+                        </div>
+                    </div>
+                </header>
+                <!-- End Header Area -->
+
+                <div class="main-content-container overflow-hidden">
+                    <div class="payroll-page-heading mb-4 mt-1" style="display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 24px;background:#fff;border:1px solid #fff;border-radius:10px;box-shadow:0 8px 24px rgba(30,58,95,.06);">
+                        <div class="payroll-page-heading-content" style="display:flex;align-items:center;gap:16px;min-width:0;">
+                            <div class="payroll-page-heading-icon" style="display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;flex-shrink:0;border-radius:10px;background:#e7f8f3;color:#0f9d8a;font-size:26px;">
+                                <i class="ri-chat-quote-line fs-26"></i>
+                            </div>
+                            <div>
+                                <h3 class="mb-1 fw-semibold">Quarterly Remarks</h3>
+                                <span class="fs-14 text-secondary d-block">Capture and manage student remarks per quarter</span>
+                            </div>
+                        </div>
+
+                        <nav class="payroll-page-breadcrumb" aria-label="breadcrumb">
+                            <ol class="breadcrumb align-items-center mb-0 lh-1">
+                                <li class="breadcrumb-item active" aria-current="page">
+                                    <a href="student-list.html" class="text-decoration-none text-primary">Academics</a>
+                                </li>
+                                <li class="breadcrumb-item active" aria-current="page">
+                                    <span class="text-body">Grades</span>
+                                </li>
+                                <li class="breadcrumb-item active" aria-current="page">
+                                    <span class="text-secondary">Quarterly Remarks</span>
+                                </li>
+                            </ol>
+                        </nav>
+                    </div>
+
+                    <!-- Stat cards -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card bg-white rounded-10 border border-white p-20 d-flex flex-row align-items-center gap-3 mb-0">
+                                <div class="d-flex align-items-center justify-content-center rounded-10 flex-shrink-0" style="width:54px;height:54px;background:rgba(47,143,232,.12);">
+                                    <i class="ri-chat-quote-line fs-24 text-primary"></i>
+                                </div>
+                                <div>
+                                    <span class="fs-14 text-secondary d-block">Total Remarks</span>
+                                    <h4 class="fs-24 fw-semibold mb-0 text-body" id="statTotal">0</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card bg-white rounded-10 border border-white p-20 d-flex flex-row align-items-center gap-3 mb-0">
+                                <div class="d-flex align-items-center justify-content-center rounded-10 flex-shrink-0" style="width:54px;height:54px;background:rgba(47,143,232,.12);">
+                                    <i class="ri-user-line fs-24 text-primary"></i>
+                                </div>
+                                <div>
+                                    <span class="fs-14 text-secondary d-block">Male Students</span>
+                                    <h4 class="fs-24 fw-semibold mb-0 text-body" id="statMale">0</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card bg-white rounded-10 border border-white p-20 d-flex flex-row align-items-center gap-3 mb-0">
+                                <div class="d-flex align-items-center justify-content-center rounded-10 flex-shrink-0" style="width:54px;height:54px;background:rgba(232,47,139,.12);">
+                                    <i class="ri-user-2-line fs-24" style="color:#e82f8b;"></i>
+                                </div>
+                                <div>
+                                    <span class="fs-14 text-secondary d-block">Female Students</span>
+                                    <h4 class="fs-24 fw-semibold mb-0 text-body" id="statFemale">0</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-6">
+                            <div class="card bg-white rounded-10 border border-white p-20 d-flex flex-row align-items-center gap-3 mb-0">
+                                <div class="d-flex align-items-center justify-content-center rounded-10 flex-shrink-0" style="width:54px;height:54px;background:rgba(245,158,11,.12);">
+                                    <i class="ri-calendar-check-line fs-24" style="color:#f59e0b;"></i>
+                                </div>
+                                <div>
+                                    <span class="fs-14 text-secondary d-block">Current Quarter</span>
+                                    <h4 class="fs-24 fw-semibold mb-0 text-body" id="statQuarter">Q1</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card bg-white rounded-10 border border-white mb-4 overflow-hidden">
+                        <div class="card-header bg-transparent border-0 p-20 pb-0 d-flex flex-wrap align-items-center justify-content-between gap-2">
+                            <div>
+                                <h5 class="fs-18 fw-semibold mb-1">Remarks List</h5>
+                                <span class="fs-14 text-secondary">Edit remarks inline and track changes per quarter</span>
+                            </div>
+                            <button type="button" class="btn btn-success text-white btn-sm px-3 fw-normal" onclick="generateRemarksExcel()" title="Generate an Excel file from the current table">
+                                    <i class="ri-file-excel-2-fill me-1"></i> Generate Remarks
+                                </button>
+                        </div>
+                        <div class="card-body p-20">
+                            <div class="d-flex flex-wrap align-items-center gap-2">
+                                <form class="table-src-form position-relative m-0" style="min-width:180px;max-width:340px;" onsubmit="event.preventDefault()">
+                                    <i class="ri-search-line position-absolute top-50 start-0 translate-middle-y ps-3 text-secondary" style="font-size:18px;pointer-events:none;"></i>
+                                    <input type="text" class="form-control ps-5 academic-toolbar-control" placeholder="Search by student number...">
+                                </form>
+
+                                <select id="quarterSelect" class="form-select w-auto rounded-3 academic-toolbar-control" style="margin-left: 20px; min-width: 140px; max-width: 180px;">
+                                    <option value="Q1" selected>First Quarter</option>
+                                    <option value="Q2">Second Quarter</option>
+                                    <option value="Q3">Third Quarter</option>
+                                    <option value="Q4">Fourth Quarter</option>
+                                </select>
+
+                                <!-- Filter badges populated from URL query params -->
+                                <div class="d-flex flex-wrap align-items-center gap-2">
+                                    <span id="subjectBadge" class="badge rounded-pill d-none align-items-center gap-1 px-3 py-2 fw-normal academic-toolbar-control" style="background:rgba(47,143,232,.12);color:#2f8fe8;">
+                                        <i class="ri-book-open-line"></i> <span></span>
+                                    </span>
+                                    <span id="levelBadge" class="badge rounded-pill d-none align-items-center gap-1 px-3 py-2 fw-normal academic-toolbar-control" style="background:rgba(245,158,11,.12);color:#b45309;">
+                                        <i class="ri-stairs-line"></i> <span></span>
+                                    </span>
+                                    <span id="sectionBadge" class="badge rounded-pill d-none align-items-center gap-1 px-3 py-2 fw-normal academic-toolbar-control" style="background:rgba(16,185,129,.12);color:#0f766e;">
+                                        <i class="ri-team-line"></i> <span></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <script>
+                            // Get query params from URL (case-insensitive)
+                            const params = new URLSearchParams(window.location.search);
+                            const getParamCI = (name) => {
+                                const key = Array.from(params.keys()).find(k => k.toLowerCase() === name.toLowerCase());
+                                return key ? params.get(key) : null;
+                            };
+
+                            // Populate filter badges from query params
+                            const subjectValue = getParamCI("subject");
+                            const levelValue = getParamCI("level");
+                            const sectionValue = getParamCI("section");
+                            
+                            if (levelValue) {
+                                document.getElementById("levelBadge").querySelector("span").textContent = levelValue;
+                                document.getElementById("levelBadge").classList.remove("d-none");
+                            }
+                            if (sectionValue) {
+                                document.getElementById("sectionBadge").querySelector("span").textContent = sectionValue;
+                                document.getElementById("sectionBadge").classList.remove("d-none");
+                            }
+                        </script>
+                        
+                        <div class="default-table-area mx-minus-1 style-two table-student-list">
+                            <div class="table-responsive">
+                                <table class="table align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col" class="fw-medium pe-0">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="flexCheckDefault1">
+                                                </div>
+                                            </th>
+                                            <th scope="col" class="fw-medium ps-0">Student No.</th>
+                                            <th scope="col" class="fw-medium" style="min-width: 200px;">Student Name</th>
+                                            <th scope="col" class="fw-medium">Gender</th>
+                                            <th scope="col" class="fw-medium text-start">Remarks</th>
+                                            <th scope="col" class="fw-medium text-start">Action</th>
+                                        </tr>
+                                    </thead>
+									<tbody id="studentTableBodys" class="style-two">
+										
+									</tbody>
+                                </table>
+                            </div>
+
+                            <div class="d-flex justify-content-center justify-content-sm-between align-items-center text-center flex-wrap gap-2 showing-wrap p-20">
+                                <span class="fs-15">Showing 1 to 50 of 150 entries</span>
+
+                                <nav class="custom-pagination" aria-label="Page navigation example">
+                                    <ul class="pagination mb-0 justify-content-center">
+                                        <li class="page-item">
+                                            <button class="page-link icon" aria-label="Previous">
+                                                <i class="material-symbols-outlined">west</i>
+                                            </button>
+                                        </li>
+                                        <li class="page-item">
+                                            <button class="page-link active">1</button>
+                                        </li>
+                                        <li class="page-item">
+                                            <button class="page-link">2</button>
+                                        </li>
+                                        <li class="page-item">
+                                            <button class="page-link">3</button>
+                                        </li>
+                                        <li class="page-item">
+                                            <button class="page-link icon" aria-label="Next">
+                                                <i class="material-symbols-outlined">east</i>
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-grow-1"></div>
+
+                <!-- Start Footer Area -->
+                <footer class="footer-area bg-white text-center rounded-10 rounded-bottom-0">
+                    <p class="fs-16 text-body">© <span class="text-secondary">School Management System</span> is Owned by <a href="https://stcyracademy.cloud/" target="_blank" class="text-decoration-none text-primary">St. Cyr Academy</a></p>
+                </footer>
+                <!-- End Footer Area -->
+            </div>
+        </div>
+        <!-- Start Main Content Area -->
+
+        <button class="btn btn-primary theme-settings-btn p-0 position-fixed z-2 text-center rounded-circle" style="bottom: 24px; right: 24px; width: 56px; height: 56px; line-height: 54px;" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling">
+            <i class="text-white ri-settings-3-fill fs-28" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Click On Theme Settings"></i>
+        </button>
+
+        <!-- Start Theme Setting Area -->
+        <div class="offcanvas offcanvas-end bg-white border-0" data-bs-scroll="true" data-bs-backdrop="true" tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel" style="box-shadow: 0 4px 20px #2f8fe812 !important; max-width: 300px;">
+            <div class="offcanvas-header bg-light p-20">
+                <h5 class="offcanvas-title fs-18 fw-medium" id="offcanvasScrollingLabel">Configuration Panel</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body p-0 overflow-hidden">
+                <div class="last-child-none" style="max-height: 858px;" data-simplebar>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">RTL Mode</h4>
+                        <div class="rtl-btn">
+                            <label id="switch">
+                                <input type="checkbox" onchange="toggleTheme()" class="toggle-switch rtl-switch" id="slider">
+                            </label>
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Only Sidebar Dark</h4>
+                        <div class="sidebar-light-dark" id="sidebar-light-dark">
+                            <input type="checkbox" class="toggle-switch sidebar-dark-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Only Header Dark</h4>
+                        <div class="header-light-dark" id="header-light-dark">
+                            <input type="checkbox" class="toggle-switch header-dark-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Right Sidebar</h4>
+                        <div class="right-sidebar" id="right-sidebar">
+                            <input type="checkbox" class="toggle-switch right-sidebar-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Hide Sidebar</h4>
+                        <div class="icon-sidebar" id="icon-sidebar">
+                            <input type="checkbox" class="toggle-switch icon-sidebar-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Bordered Card</h4>
+                        <div class="card-border" id="card-border">
+                            <input type="checkbox" class="toggle-switch border-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Card Border Radius</h4>
+                        <div class="card-radius-square" id="card-radius-square">
+                            <input type="checkbox" class="toggle-switch border-radius-switch">
+                        </div>
+                    </div>
+                    
+                    <div class="p-20 border-bottom child">
+                        <a href="#" class="btn btn-primary text-white">
+                            SMS
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Theme Setting Area -->
+     
+        <!-- Link Of JS File -->
+        <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <script src="assets/js/sidebar-menu.js"></script>
+        <script src="assets/js/quill.min.js"></script>
+        <script src="assets/js/data-table.js"></script>
+        <script src="assets/js/prism.js"></script>
+        <script src="assets/js/clipboard.min.js"></script>
+        <script src="assets/js/simplebar.min.js"></script>
+        <script src="assets/js/apexcharts.min.js"></script>
+        <script src="assets/js/echarts.min.js"></script>
+        <script src="assets/js/swiper-bundle.min.js"></script>
+        <script src="assets/js/fullcalendar.main.js"></script>
+        <script src="assets/js/jsvectormap.min.js"></script>
+        <script src="assets/js/world-merc.js"></script>
+        <script src="assets/js/custom/apexcharts.js"></script>
+        <script src="assets/js/custom/echarts.js"></script>
+        <script src="assets/js/custom/maps.js"></script>
+        <script src="assets/js/custom/custom.js"></script>
+		<style>
+            .grade-input {
+                min-width: 60px;  /* enough space for two-digit numbers */
+                height: 45px;
+                text-align: center;
+            }
+
+            .orange-text {
+                color: orange;
+            }
+
+            .green-text {
+                color: green;
+            }
+
+            .form-control:disabled {
+                color: #adb5bd !important; /* Bootstrap’s gray */
+            }
+
+            .academic-toolbar-control {
+                height: 46px;
+                min-height: 46px;
+                display: inline-flex;
+                align-items: center;
+            }
+
+            .remarks-input {
+                text-align: left;
+                border-radius: 8px;
+                transition: border-color .15s ease, box-shadow .15s ease;
+            }
+
+            .remarks-input:focus {
+                border-color: #2f8fe8;
+                box-shadow: 0 0 0 .2rem rgba(47,143,232,.12);
+            }
+
+            .avatar-sm {
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 13px;
+                font-weight: 600;
+                color: #2f8fe8;
+                background: rgba(47,143,232,.12);
+                flex-shrink: 0;
+            }
+
+            .btn-icon {
+                width: 32px;
+                height: 32px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 8px;
+            }
+
+            .save-badge {
+                min-width: 60px;
+                text-align: right;
+            }
+
+            .default-table-area tbody tr {
+                transition: background-color .15s ease;
+            }
+
+            .default-table-area tbody tr:hover {
+                background: rgba(47,143,232,.03);
+            }
+            .default-table-area .table-responsive tbody tr td.student-name-cell {
+                color: #334155;
+                font-weight: 500;
+            }
+            [data-theme="dark"] .default-table-area .table-responsive tbody tr td.student-name-cell {
+                color: #e2e8f0 !important;
+            }
+        </style>
+		<script>
+        function getQueryParam(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        async function fetchAllRemarks(size = 50) {
+            let page = 0;
+            let allContent = [];
+            let totalPages = 1;
+
+            do {
+                const teacherId = getQueryParam("teacherId");
+                const level = getQueryParam("level");
+                const section = getQueryParam("Section");
+
+                let url = `/api/remarks?page=${page}&size=${size}`;
+                if (teacherId) url += `&teacherId=${teacherId}`;
+                if (level) url += `&level=${level.toUpperCase()}`;
+                if (section) url += `&section=${section.toUpperCase()}`;
+
+                const res = await fetch(url);
+                if (!res.ok) throw new Error("Failed to fetch remarks");
+
+                const data = await res.json();
+                allContent = allContent.concat(data.content);
+                totalPages = data.page.totalPages;
+                page++;
+            } while (page < totalPages);
+
+            return allContent;
+        }
+
+        async function loadRemarks(page = 0, size = 50) {
+            try {
+                const allRemarks = await fetchAllRemarks();
+
+                const selectedQuarter = document.getElementById("quarterSelect").value;
+                const studentSearch = document.querySelector(".table-src-form input[type='text']").value.trim();
+                const normalize = value => String(value ?? "").trim().toUpperCase();
+
+                const teacherId = getQueryParam("teacherId");
+                const level = getQueryParam("level");
+                const section = getQueryParam("Section");
+
+                let filteredRemarks = allRemarks.filter(r => {
+                    const matchesTeacher = !teacherId || String(r.teacherId ?? "") === String(teacherId);
+                    const matchesLevel = !level || normalize(r.level) === normalize(level);
+                    const matchesSection = !section || normalize(r.section) === normalize(section);
+                    const matchesQuarter = r.quarter === selectedQuarter;
+                    const matchesStudent = studentSearch === "" || String(r.studentNumber ?? "").includes(studentSearch);
+                    return matchesTeacher && matchesLevel && matchesSection && matchesQuarter && matchesStudent;
+                });
+
+                // Update stat cards
+                const maleCount = filteredRemarks.filter(r => String(r.gender || "").toLowerCase() === "male").length;
+                const femaleCount = filteredRemarks.filter(r => String(r.gender || "").toLowerCase() === "female").length;
+                document.getElementById("statTotal").textContent = filteredRemarks.length;
+                document.getElementById("statMale").textContent = maleCount;
+                document.getElementById("statFemale").textContent = femaleCount;
+                document.getElementById("statQuarter").textContent = selectedQuarter;
+
+                // Store the last filtered data + active filters for Excel export
+                window.lastRemarks = filteredRemarks;
+                window.lastLevel = level;
+                window.lastSection = section;
+
+                // Pagination reflects the complete filtered set while rendering 50 rows at a time.
+                const pageSize = size;
+                const totalElements = filteredRemarks.length;
+                const totalPages = Math.ceil(totalElements / pageSize);
+                const currentPage = Math.min(page, Math.max(totalPages - 1, 0));
+                const pageRemarks = filteredRemarks.slice(
+                    currentPage * pageSize,
+                    (currentPage + 1) * pageSize
+                );
+
+                renderRemarksTable(pageRemarks);
+                renderPagination(totalPages, currentPage, pageSize, totalElements);
+            } catch (err) {
+                console.error(err);
+                alert("Error loading remarks: " + err.message);
+            }
+        }
+
+        // 🔑 Attach event listeners so filters reload automatically
+        document.getElementById("quarterSelect").addEventListener("change", () => loadRemarks());
+        document.querySelector(".table-src-form input[type='text']").addEventListener("input", () => loadRemarks());
+
+        function formatStudentName(name) {
+            return String(name || "-")
+                .trim()
+                .split(/\s+/)
+                .map(part => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
+                .join(" ");
+        }
+
+        function renderRemarksTable(remarks) {
+            const tbody = document.getElementById("studentTableBodys");
+            const showDelete = (window.currentUser?.role || "").toUpperCase() === "ADMIN";
+            tbody.innerHTML = "";
+
+            if (!remarks || remarks.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="text-center py-5">
+                            <div class="py-3">
+                                <i class="ri-chat-quote-line d-block mx-auto mb-3 text-secondary" style="font-size:44px;opacity:.35;"></i>
+                                <h6 class="fw-semibold mb-1">No remarks found</h6>
+                                <p class="text-secondary fs-14 mb-0">There are no remarks recorded for this filter and quarter.</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            remarks.sort((a, b) => {
+                const order = entry => {
+                    const gender = (entry.gender || "").toLowerCase();
+                    if (gender === "male") return 0;
+                    if (gender === "female") return 1;
+                    return 2;
+                };
+
+                const genderCompare = order(a) - order(b);
+                if (genderCompare !== 0) return genderCompare;
+
+                return (a.studentName || "").localeCompare(b.studentName || "");
+            });
+
+            // 🔑 Sort: Male first, then Female, then others; within each group sort by studentName
+            remarks.sort((a, b) => {
+                const order = g => {
+                    const gender = String(g.gender || "").toLowerCase();
+                    if (gender === "male") return 0;
+                    if (gender === "female") return 1;
+                    return 2; // for any other/undefined gender
+                };
+
+                const genderCompare = order(a) - order(b);
+                if (genderCompare !== 0) return genderCompare;
+
+                return String(a.studentName || "").localeCompare(String(b.studentName || ""));
+            });
+
+            let currentGenderGroup = null;
+            remarks.forEach(r => {
+                const normalizedGender = String(r.gender || "").trim().toLowerCase();
+                const genderGroup = normalizedGender === "male"
+                    ? "male"
+                    : normalizedGender === "female" ? "female" : "other";
+
+                if (genderGroup !== currentGenderGroup) {
+                    const groupLabel = genderGroup === "male"
+                        ? "Male Students"
+                        : genderGroup === "female" ? "Female Students" : "Other Students";
+                    const groupIcon = genderGroup === "male"
+                        ? "male"
+                        : genderGroup === "female" ? "female" : "person";
+                    tbody.insertAdjacentHTML("beforeend", `
+                        <tr class="gender-divider-row" aria-label="${groupLabel}">
+                            <td colspan="30" class="gender-divider-cell">
+                                <span class="gender-divider-label">
+                                    <i class="material-symbols-outlined" aria-hidden="true">${groupIcon}</i>
+                                    ${groupLabel}
+                                </span>
+                            </td>
+                        </tr>
+                    `);
+                    currentGenderGroup = genderGroup;
+                }
+                const gender = String(r.gender || "").toLowerCase();
+                const genderBadge = gender === "male"
+                    ? `<span class="badge rounded-pill px-3 py-2 fw-medium" style="background:rgba(47,143,232,.12);color:#2f8fe8;">Male</span>`
+                    : gender === "female"
+                    ? `<span class="badge rounded-pill px-3 py-2 fw-medium" style="background:rgba(232,47,139,.12);color:#e82f8b;">Female</span>`
+                    : `<span class="badge rounded-pill px-3 py-2 fw-medium bg-secondary-subtle text-secondary">-</span>`;
+
+                const initials = (r.studentName || "?")
+                    .split(/[\s,]+/).filter(Boolean).slice(0, 2)
+                    .map(w => w[0].toUpperCase()).join("") || "?";
+
+                const remarkLen = (r.remarks || "").length;
+
+                const row = `
+                    <tr data-id="${r.id}">
+                        <td><input type="checkbox" class="form-check-input"></td>
+                        <td>
+                            <a href="student-remarks.html?studentNumber=${encodeURIComponent(r.studentNumber || "")}" class="text-decoration-none d-flex align-items-center gap-2">
+                                <span class="avatar-sm">${initials}</span>
+                                <span class="fw-medium text-primary">${r.studentNumber || '-'}</span>
+                            </a>
+                        </td>
+                        <td class="student-name-cell">${formatStudentName(r.studentName)}</td>
+                        <td>${genderBadge}</td>
+                        <td>
+                            <textarea id="remarksTextarea-${r.id}"
+                                    class="form-control form-control-sm remarks-input"
+                                    rows="2" maxlength="500"
+                                    oninput="updateCharCounter(${r.id})"
+                                    onchange="updateRemarksField(${r.id}, '${r.quarter}', this.value, this)">${r.remarks ?? ''}</textarea>
+                            <div class="d-flex justify-content-between align-items-center mt-1">
+                                <small class="text-secondary fs-12 char-counter" id="charCounter-${r.id}">${remarkLen}/500</small>
+                                <small class="fs-12 fw-medium save-badge" id="saveBadge-${r.id}" style="color:#0f766e;">Saved</small>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex gap-2">
+                                <a href="student-remarks.html?studentNumber=${encodeURIComponent(r.studentNumber || "")}"
+                                   class="btn btn-sm btn-icon text-primary" style="background:rgba(47,143,232,.1);" title="View Student Remarks">
+                                    <i class="ri-eye-line"></i>
+                                </a>
+                                ${showDelete ? `
+                                <button class="btn btn-sm btn-icon text-danger" style="background:rgba(220,38,38,.1);" title="Delete"
+                                        onclick="deleteRemarksRow(${r.id})">
+                                    <i class="ri-delete-bin-line"></i>
+                                </button>` : ""}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                tbody.insertAdjacentHTML("beforeend", row);
+            });
+        }
+
+        /**
+         * Generate an Excel file from the currently filtered remarks table using SheetJS.
+         */
+        function generateRemarksExcel() {
+            if (typeof XLSX === "undefined") {
+                alert("Excel export library is not available. Please check your connection and try again.");
+                return;
+            }
+
+            const records = window.lastRemarks || [];
+            if (records.length === 0) {
+                alert("There are no remarks to export. Load some data first.");
+                return;
+            }
+
+            const quarter = document.getElementById("quarterSelect")?.value || "Q1";
+            const level = window.lastLevel || "";
+            const section = window.lastSection || "";
+
+            const header = ["Student No.", "Student Name", "Gender", "Quarter", "Level", "Section", "Remarks"];
+            const rows = [header];
+
+            records.forEach(r => {
+                const gender = String(r.gender || "").toLowerCase() === "male" ? "Male"
+                    : String(r.gender || "").toLowerCase() === "female" ? "Female" : "-";
+                rows.push([
+                    r.studentNumber ?? "",
+                    r.studentName ?? "",
+                    gender,
+                    r.quarter || quarter,
+                    r.level ?? "",
+                    r.section ?? "",
+                    r.remarks ?? ""
+                ]);
+            });
+
+            const wb = XLSX.utils.book_new();
+            const ws = XLSX.utils.aoa_to_sheet(rows);
+            ws["!cols"] = [
+                { wch: 14 }, { wch: 30 }, { wch: 10 }, { wch: 10 },
+                { wch: 14 }, { wch: 14 }, { wch: 60 }
+            ];
+
+            const sheetName = ("Remarks " + quarter).slice(0, 31);
+            XLSX.utils.book_append_sheet(wb, ws, sheetName);
+
+            const levelTag = level ? level.replace(/[^a-zA-Z0-9]/g, "_") : "All";
+            const sectionTag = section ? section.replace(/[^a-zA-Z0-9]/g, "_") : "All";
+            const filename = `Remarks_${quarter}_${levelTag}_${sectionTag}.xlsx`;
+
+            XLSX.writeFile(wb, filename);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const quarterSelect = document.getElementById("quarterSelect");
+            const currentMonth = new Date().getMonth() + 1;
+            const currentQuarter = currentMonth >= 6 && currentMonth <= 8 ? "Q1"
+                : currentMonth >= 9 && currentMonth <= 11 ? "Q2"
+                : currentMonth === 12 || currentMonth <= 2 ? "Q3"
+                : "Q4";
+
+            quarterSelect.value = currentQuarter;
+
+            quarterSelect.addEventListener("change", function() {
+                // Reload remarks from backend whenever quarter changes
+                loadRemarks(0, 50);
+            });
+
+            // Initial load
+            loadRemarks(0, 50);
+        });
+
+        document.addEventListener("userReady", () => loadRemarks(0, 50));
+
+        function filterAndRenderRemarks(remarks) {
+            const selectedQuarter = document.getElementById("quarterSelect").value;
+
+            // Filter remarks by quarter
+            const filteredRemarks = remarks.filter(r => r.quarter === selectedQuarter);
+
+            renderRemarksTable(filteredRemarks);
+        }
+
+        function renderPagination(totalPages, currentPage, pageSize, totalElements) {
+            const pagination = document.querySelector(".pagination");
+            if (!pagination) return;
+            pagination.innerHTML = "";
+
+            // Previous arrow
+            if (currentPage > 0) {
+                pagination.innerHTML += `
+                    <li class="page-item">
+                        <button class="page-link icon" onclick="loadRemarks(${currentPage - 1}, ${pageSize})">
+                            <i class="material-symbols-outlined">west</i>
+                        </button>
+                    </li>`;
+            }
+
+            // Page numbers
+            for (let i = 0; i < totalPages; i++) {
+                pagination.innerHTML += `
+                    <li class="page-item">
+                        <button class="page-link ${i === currentPage ? 'active' : ''}" onclick="loadRemarks(${i}, ${pageSize})">${i + 1}</button>
+                    </li>`;
+            }
+
+            // Next arrow
+            if (currentPage < totalPages - 1) {
+                pagination.innerHTML += `
+                    <li class="page-item">
+                        <button class="page-link icon" onclick="loadRemarks(${currentPage + 1}, ${pageSize})">
+                            <i class="material-symbols-outlined">east</i>
+                        </button>
+                    </li>`;
+            }
+
+            // Showing info
+            const start = totalPages > 0 ? currentPage * pageSize + 1 : 0;
+            const end = totalPages > 0 ? Math.min((currentPage + 1) * pageSize, totalElements) : 0;
+            const infoSpan = document.querySelector(".showing-wrap span");
+            if (infoSpan) {
+                infoSpan.textContent = `Showing ${start} to ${end} of ${totalElements} entries`;
+            }
+        }
+
+        // Example action handlers
+        function viewGrade(id) {
+            window.location.href = `grade-view.html?id=${id}`;
+        }
+
+        function editGrade(id) {
+            window.location.href = `grade-edit.html?id=${id}`;
+        }
+        
+        async function deleteGrade(id) {
+            if (!(await window.smsConfirm("Are you sure you want to delete this grade?"))) {
+                return;
+            }
+
+            fetch(`/api/remarks/${id}`, { method: "DELETE" })
+                .then(res => {
+                    if (!res.ok) throw new Error("Failed to delete grade");
+                    alert("Grade deleted successfully");
+                    loadRemarks(); // reload table
+                })
+                .catch(err => alert("Error: " + err.message));
+        }
+
+        async function deleteRemarksRow(id) {
+            if (!(await window.smsConfirm("Are you sure you want to delete this remark?"))) {
+                return;
+            }
+
+            fetch(`/api/remarks/${id}`, { method: "DELETE" })
+                .then(res => {
+                    if (!res.ok) throw new Error("Failed to delete remark");
+                    alert("Remark deleted successfully");
+                    loadRemarks();
+                })
+                .catch(err => alert("Error: " + err.message));
+        }
+
+        // Load grades on page load
+        document.addEventListener("DOMContentLoaded", () => loadRemarks());
+        </script>
+
+        <script>
+        function updateRemarksField(remarksId, quarter, newValue, el) {
+            const badge = el ? el.closest("td").querySelector(".save-badge") : null;
+            if (badge) {
+                badge.textContent = "Saving...";
+                badge.style.color = "#b45309";
+            }
+
+            const payload = {
+                quarter: quarter,   // ensure backend knows which quarter
+                remarks: newValue   // remarks text (up to 500 chars)
+            };
+
+            fetch(`/api/remarks/${remarksId}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            })
+            .then(res => {
+                if (!res.ok) {
+                    throw new Error("Failed to update remarks");
+                }
+                return res.json();
+            })
+            .then(updated => {
+                // Optionally refresh the row or show a success message
+                console.log("Remarks updated:", updated);
+                if (badge) {
+                    badge.textContent = "Saved";
+                    badge.style.color = "#0f766e";
+                }
+            })
+            .catch(err => {
+                alert("Error: " + err.message);
+                if (badge) {
+                    badge.textContent = "Save failed";
+                    badge.style.color = "#dc2626";
+                }
+            });
+        }
+
+        function updateCharCounter(remarksId) {
+            const ta = document.getElementById(`remarksTextarea-${remarksId}`);
+            const counter = document.getElementById(`charCounter-${remarksId}`);
+            if (ta && counter) {
+                counter.textContent = `${ta.value.length}/500`;
+                counter.style.color = ta.value.length >= 450 ? "#dc2626" : "";
+            }
+        }
+        </script>
+        
+    </body>
+</html>

@@ -1,0 +1,40 @@
+package com.sms.main.people.repository;
+
+import com.sms.main.people.entity.Loan;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
+
+import java.util.List;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
+@DataJpaTest
+class LoanRepositoryTest {
+
+    @Autowired
+    private LoanRepository repository;
+
+    @Test
+    void repositoryIsNotNull() {
+        assertNotNull(repository);
+    }
+
+    @Test
+    void testFindByEmployeeId() {
+        Loan loan = new Loan();
+        loan.setEmployeeId(10L);
+        loan.setEmployeeName("Cruz, Maria");
+        loan.setLoanAmount(50000.0);
+        loan.setLoanType("SCA");
+        loan.setStatus("PENDING");
+
+        repository.save(loan);
+
+        List<Loan> result = repository.findByEmployeeId(10L);
+
+        assertThat(result).hasSize(1);
+        assertThat(result.get(0).getLoanType()).isEqualTo("SCA");
+    }
+}

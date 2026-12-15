@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zxx">
+<head>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/alert.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="assets/css/sidebar-menu.css">
+    <link rel="stylesheet" href="assets/css/simplebar.css">
+    <link rel="stylesheet" href="assets/css/prism.css">
+    <link rel="stylesheet" href="assets/css/remixicon.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/images/logo-icon3.png">
+    <title>Student Transfer - St. Cyr Academy - SMS</title>
+    <style>
+        #sidebar-area { z-index: 20; }
+        .payroll-page-heading { display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; padding:20px 24px; background:#fff; border:1px solid #fff; border-radius:10px; box-shadow:0 8px 24px rgba(30,58,95,.06); margin-top:4px; }
+        .payroll-page-heading-content { display:flex; align-items:center; gap:16px; min-width:0; }
+        .payroll-page-heading-icon { display:inline-flex; align-items:center; justify-content:center; width:54px; height:54px; flex-shrink:0; border-radius:10px; background:#e7f8f3; color:#0f9d8a; font-size:26px; }
+        .enroll-page-breadcrumb { flex-shrink:0; padding:10px 16px; border-radius:999px; background:#f4f7fb; }
+        [data-theme="dark"] .payroll-page-heading { background:#131920 !important; border-color:#1f2937 !important; box-shadow:0 8px 24px rgba(0,0,0,.18); }
+        [data-theme="dark"] .payroll-page-heading h3 { color:#f8fafc; }
+        [data-theme="dark"] .payroll-page-heading p { color:#dbe5ef !important; }
+        [data-theme="dark"] .enroll-page-breadcrumb { background:#263241; }
+        [data-theme="dark"] .enroll-page-breadcrumb .breadcrumb-item,
+        [data-theme="dark"] .enroll-page-breadcrumb .breadcrumb-item span { color:#dbe5ef; }
+        .transfer-card { border:1px solid #e2e8f0; border-radius:12px; }
+        [data-theme="dark"] .transfer-card { background:#131920; border-color:#1f2937; color:#e2e8f0; }
+        .section-badge { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.4px; }
+        .guide-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:14px; }
+        .guide-list li { display:flex; gap:12px; }
+        .guide-step { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; flex-shrink:0; border-radius:50%; font-size:12px; font-weight:700; color:#fff; background:linear-gradient(135deg,#2f8fe8,#1d6fd1); }
+        .doc-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px; }
+        .doc-list li { display:flex; align-items:center; gap:10px; }
+        .doc-icon { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:8px; flex-shrink:0; font-size:15px; background:rgba(245,158,11,.12); color:#b45309; }
+        .table-preview td, .table-preview th { vertical-align: middle; }
+        .warn-text { color:#b45309; }
+        .list-group-item { cursor:pointer; }
+        /* Student search dropdown dark mode */
+        [data-theme="dark"] #studentResults {
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #e2e8f0;
+            box-shadow: 0 10px 30px rgba(0,0,0,.3);
+        }
+        [data-theme="dark"] #studentResults .list-group-item {
+            background: #1e293b;
+            border-color: #334155;
+            color: #e2e8f0;
+        }
+        [data-theme="dark"] #studentResults .list-group-item:hover {
+            background: #334155;
+            color: #f8fafc;
+        }
+        [data-theme="dark"] #studentResults .list-group-item-action:hover {
+            background: #334155;
+            color: #f8fafc;
+        }
+        [data-theme="dark"] #studentResults .list-group-item .text-muted {
+            color: #94a3b8 !important;
+        }
+        [data-theme="dark"] #studentEmpty {
+            color: #94a3b8;
+        }
+        body[data-theme="dark"] #studentInfo,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] #studentInfo { background:#1b232d !important; border-color:rgba(255,255,255,.12) !important; color:#e2e8f0; }
+        body[data-theme="dark"] #studentInfo .table,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] #studentInfo .table { --bs-table-bg:transparent; --bs-table-color:#e2e8f0; color:#e2e8f0; }
+        body[data-theme="dark"] #studentInfo .table td,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] #studentInfo .table td { background:transparent; color:#e2e8f0; border-color:rgba(255,255,255,.08); }
+        body[data-theme="dark"] #previewBox,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] #previewBox { background:#1b232d !important; border-color:rgba(255,255,255,.12) !important; color:#e2e8f0; }
+        body[data-theme="dark"] #previewBox .bg-light,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] #previewBox .bg-light { background:#263241 !important; color:#e2e8f0 !important; }
+        body[data-theme="dark"] #previewBox .text-muted,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] #previewBox .text-muted { color:#94a3b8 !important; }
+        body[data-theme="dark"] #previewBox .table,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] #previewBox .table { --bs-table-bg:transparent; --bs-table-color:#e2e8f0; --bs-table-border-color:rgba(255,255,255,.1); color:#e2e8f0; }
+        body[data-theme="dark"] #previewBox .table > :not(caption) > * > *,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] #previewBox .table > :not(caption) > * > * { background-color:transparent !important; color:#e2e8f0 !important; border-color:rgba(255,255,255,.1) !important; box-shadow:none; }
+    </style>
+</head>
+<body class="bg-body-bg">
+    <div class="sidebar-area" id="sidebar-area">
+        <div class="logo position-relative d-flex align-items-center justify-content-between">
+            <a href="student-list.html" class="d-block text-decoration-none position-relative">
+                <img src="assets/images/logo-icon.png" alt="logo-icon">
+                <span class="logo-text text-secondary fw-semibold">SMS</span>
+            </a>
+            <button class="sidebar-burger-menu-close bg-transparent py-3 border-0 opacity-0 z-n1 position-absolute top-50 end-0 translate-middle-y" id="sidebar-burger-menu-close" type="button" aria-label="Close sidebar">
+                <span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;transform:rotate(45deg);"></span>
+                <span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;transform:rotate(-45deg);"></span>
+            </button>
+            <button class="sidebar-burger-menu bg-transparent p-0 border-0" id="sidebar-burger-menu" type="button" aria-label="Open sidebar">
+                <span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;"></span>
+                <span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;margin:6px 0;"></span>
+                <span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;"></span>
+            </button>
+        </div>
+        <aside id="layout-menu" class="layout-menu menu-vertical menu active" data-simplebar>
+            <div class="menu-inner"></div>
+        </aside>
+    </div>
+    <div class="container-fluid">
+        <div class="main-content d-flex flex-column">
+            <header class="header-area bg-white mb-4 rounded-10 border border-white" id="header-area">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <div class="left-header-content">
+                            <ul class="d-flex align-items-center ps-0 mb-0 list-unstyled justify-content-center justify-content-md-start">
+                                <li class="d-xl-none"><button class="header-burger-menu bg-transparent p-0 border-0 position-relative top-3" id="header-burger-menu"><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;"></span><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;margin:6px 0;"></span><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;"></span></button></li>
+                                <li><form class="src-form position-relative"><div class="brand-lockup" aria-label="ST. CYR ACADEMY School Management System"><span class="brand-mark">SCA</span><span class="brand-copy"><strong>ST. CYR ACADEMY</strong><small>School Management System</small></span></div></form></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6" id="navMenu"></div>
+                </div>
+            </header>
+
+            <div class="main-content-container content-area overflow-hidden">
+                <div class="payroll-page-heading mb-4">
+                    <div class="payroll-page-heading-content">
+                        <div class="payroll-page-heading-icon"><i class="ri-arrow-left-right-line"></i></div>
+                        <div>
+                            <h3 class="mb-1 fw-semibold">Student Transfer</h3>
+                            <p class="mb-0 fs-14">Review student records and destination-section assignments before confirming</p>
+                        </div>
+                    </div>
+                    <nav class="payroll-page-breadcrumb" style="flex-shrink:0;padding:10px 16px;border-radius:999px;background:#f4f7fb;" aria-label="breadcrumb">
+                        <ol class="breadcrumb align-items-center mb-0 lh-1">
+                            <li class="breadcrumb-item"><span>Academics</span></li>
+                            <li class="breadcrumb-item"><span>Students</span></li>
+                            <li class="breadcrumb-item active" aria-current="page"><span>Student Transfer</span></li>
+                        </ol>
+                    </nav>
+                </div>
+                <div class="row">
+                    <div class="col-lg-8">
+                            <div class="transfer-card p-4 mb-4 shadow-sm">
+                                <p class="text-muted small mb-3">Move a student to another section. Grades, traits and remarks are carried over; subject-specific teacher_id is re-matched to the target section.</p>
+
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold">1. Choose a student</label>
+                                    <div class="input-group">
+                                        <input type="text" id="studentSearch" class="form-control" placeholder="Search by first or last name..." autocomplete="off">
+                                        <button class="btn btn-outline-secondary" id="btnSearch" type="button">Search</button>
+                                    </div>
+                                    <div id="studentResults" class="list-group list-group-flush mt-2" style="max-height:300px;overflow-y:auto;"></div>
+                                    <div id="studentEmpty" class="text-muted small mt-2" style="display:none;">No students found.</div>
+                                </div>
+
+                                <div id="studentInfo" class="card p-3 mb-4 bg-light" style="display:none;">
+                                    <label class="form-label fw-semibold">Selected student</label>
+                                    <table class="table table-sm border-0 mb-0">
+                                        <tr><td class="fw-semibold" style="width:30%;">Name</td><td id="infoName"></td></tr>
+                                        <tr><td class="fw-semibold">Student Number</td><td id="infoStudentNumber"></td></tr>
+                                        <tr><td class="fw-semibold">LRN</td><td id="infoLrn"></td></tr>
+                                        <tr><td class="fw-semibold">Level</td><td id="infoLevel"></td></tr>
+                                        <tr><td class="fw-semibold">Current Section</td><td id="infoSection"></td></tr>
+                                        <tr><td class="fw-semibold">School Year</td><td id="infoSchoolYear"></td></tr>
+                                    </table>
+                                </div>
+                                <div id="targetSectionBox" class="mb-4" style="display:none;">
+                                    <label class="form-label fw-semibold">2. Transfer to section</label>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <select id="targetSection" class="form-select" style="max-width:260px;height:38px;min-height:38px;box-sizing:border-box;" disabled></select>
+                                        <button class="btn btn-outline-primary" id="btnPreview" type="button" style="height:38px;min-height:38px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;">Preview</button>
+                                    </div>
+                                    <div class="form-text">Moving from <strong id="fromSectionText"></strong> to the selected section.</div>
+                                </div>
+
+                                <div id="previewBox" class="card p-3 mb-4" style="display:none;">
+                                    <h6 class="fw-semibold mb-2">Preview of changes</h6>
+                                    <div class="row mb-3">
+                                        <div class="col-md-4"><div class="bg-light p-2 rounded"><div class="text-muted small">Grades</div><div class="fw-semibold" id="prevGrades">0</div></div></div>
+                                        <div class="col-md-4"><div class="bg-light p-2 rounded"><div class="text-muted small">Character Traits</div><div class="fw-semibold" id="prevTraits">0</div></div></div>
+                                        <div class="col-md-4"><div class="bg-light p-2 rounded"><div class="text-muted small">Remarks</div><div class="fw-semibold" id="prevRemarks">0</div></div></div>
+                                    </div>
+                                    <table class="table table-sm table-preview mb-3">
+                                        <thead><tr><th style="width:50%;">Subject</th><th>Target Teacher</th><th class="text-end" style="width:18%;">Records</th></tr></thead>
+                                        <tbody id="prevSubjects"></tbody>
+                                    </table>
+                                    <div id="prevWarnings" class="warn-text small mb-3" style="display:none;"></div>
+                                </div>
+
+                                <div id="confirmBox" style="display:none;">
+                                    <button class="btn btn-danger" id="btnTransfer" type="button"><i class="ri-arrow-left-right-line me-2"></i>Confirm Transfer</button>
+                                    <button class="btn btn-outline-secondary ms-2" id="btnCancel" type="button">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    <div class="col-lg-4">
+                        <div class="card bg-white p-20 rounded-10 border border-white mb-4">
+                            <h6 class="fs-15 fw-semibold mb-3 d-flex align-items-center gap-2"><i class="ri-lightbulb-line text-warning fs-18"></i> Transfer Guide</h6>
+                            <ul class="guide-list">
+                                <li><span class="guide-step">1</span><span class="fs-14 text-body">Search for and select the student to transfer.</span></li>
+                                <li><span class="guide-step">2</span><span class="fs-14 text-body">Choose the destination section and preview the changes.</span></li>
+                                <li><span class="guide-step">3</span><span class="fs-14 text-body">Review the records and subject teacher assignments.</span></li>
+                                <li><span class="guide-step">4</span><span class="fs-14 text-body">Confirm the transfer when the preview is correct.</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="card bg-white p-20 rounded-10 border border-white mb-4">
+                            <h6 class="fs-15 fw-semibold mb-3 d-flex align-items-center gap-2"><i class="ri-lock-2-line text-primary fs-18"></i> Notes</h6>
+                            <ul class="doc-list">
+                                <li><span class="doc-icon"><i class="ri-information-line"></i></span><span class="fs-14 text-body">Grades, character traits, and remarks are carried over.</span></li>
+                                <li><span class="doc-icon"><i class="ri-information-line"></i></span><span class="fs-14 text-body">Subject teachers are matched to the destination section.</span></li>
+                                <li><span class="doc-icon"><i class="ri-information-line"></i></span><span class="fs-14 text-body">Transfers are available to authorized staff only.</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="card need-help-card p-20 rounded-10 mb-4" style="background:linear-gradient(135deg,#2f8fe8,#1d6fd1);border:none;">
+                            <div class="d-flex align-items-center gap-2 mb-2 text-white"><i class="ri-information-line fs-20"></i><h6 class="fs-15 fw-semibold mb-0">Need Help?</h6></div>
+                            <p class="fs-14 text-white mb-0" style="opacity:.8;">Contact the registrar's office if you need help reviewing or completing a student transfer.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script src="assets/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/sidebar-menu.js"></script>
+<script src="assets/js/custom/custom.js"></script>
+<script>
+const ALLOWED = ["ADMIN","REGISTRAR","FINANCE","ACCOUNTANT","CASHIER"];
+let currentStudent = null;
+let availableSections = [];
+const sectionsByLevel = {
+    "Preschool": ["RAINBOW", "SKY"],
+    "Kindergarten": ["SUN", "MOON"],
+    "Grade 1": ["GOLD", "SILVER"],
+    "Grade 2": ["CARNATION", "TULIPS"],
+    "Grade 3": ["COLLINS", "PASCAL"],
+    "Grade 4": ["CASSIOPEIA", "PERSEUS"],
+    "Grade 5": ["JEREMIAH", "ISAIAH"],
+    "Grade 6": ["JUPITER", "SATURN"]
+};
+async function loadSections() {
+    const res = await fetch("/api/student-transfer/sections", {credentials:"include"});
+    if (!res.ok) return;
+    availableSections = await res.json();
+    updateTargetSectionOptions();
+}
+function updateTargetSectionOptions() {
+    const sel = document.getElementById("targetSection");
+    sel.innerHTML = '<option value="">Select target section</option>';
+    if (!currentStudent) {
+        sel.disabled = true;
+        return;
+    }
+    const level = Object.keys(sectionsByLevel).find(key => key.toLowerCase() === (currentStudent.level || "").trim().toLowerCase());
+    const sections = (sectionsByLevel[level] || []).filter(section => availableSections.includes(section));
+    sections.forEach(section => {
+        const option = document.createElement("option");
+        option.value = section;
+        option.textContent = section.charAt(0) + section.slice(1).toLowerCase();
+        option.disabled = section.toUpperCase() === (currentStudent.section || "").trim().toUpperCase();
+        sel.appendChild(option);
+    });
+    sel.disabled = sections.length === 0;
+}
+async function searchStudents() {
+    const q = document.getElementById("studentSearch").value.trim();
+    const results = document.getElementById("studentResults");
+    const empty = document.getElementById("studentEmpty");
+    results.innerHTML = ""; empty.style.display="none";
+    if (!q) return;
+    const res = await fetch("/api/student-transfer/students?name=" + encodeURIComponent(q), {credentials:"include"});
+    if (!res.ok) { alert("Failed to search students"); return; }
+    const students = await res.json();
+    if (students.length === 0) { empty.style.display="block"; return; }
+    students.forEach(s => {
+        const row = document.createElement("button");
+        row.type="button"; row.className="list-group-item list-group-item-action";
+        row.innerHTML = '<div class="d-flex w-100 justify-content-between"><h6 class="mb-1">'+escapeHtml(s.name)+'</h6><small class="text-muted">'+escapeHtml(s.section||"—")+'</small></div><div class="d-flex justify-content-between align-items-center"><small>'+escapeHtml(s.studentNumber)+'</small><small class="text-muted">'+escapeHtml(s.level||"—")+' • '+escapeHtml(s.schoolYear||"—")+'</small></div>';
+        row.onclick = ()=>selectStudent(s);
+        results.appendChild(row);
+    });
+}
+function selectStudent(s) {
+    currentStudent = s;
+    document.getElementById("infoName").textContent = s.name;
+    document.getElementById("infoStudentNumber").textContent = s.studentNumber;
+    document.getElementById("infoLrn").textContent = s.lrn || "—";
+    document.getElementById("infoLevel").textContent = s.level || "—";
+    document.getElementById("infoSection").textContent = s.section || "—";
+    document.getElementById("infoSchoolYear").textContent = s.schoolYear || "—";
+    document.getElementById("studentInfo").style.display = "block";
+    document.getElementById("targetSectionBox").style.display = "block";
+    document.getElementById("fromSectionText").textContent = s.section || "—";
+    updateTargetSectionOptions();
+    document.getElementById("previewBox").style.display = "none";
+    document.getElementById("confirmBox").style.display = "none";
+}
+
+async function preview() {
+    const sel = document.getElementById("targetSection");
+    if (!sel.value) { alert("Please select a target section"); return; }
+    if (!currentStudent) return;
+    const res = await fetch("/api/student-transfer/preview?studentNumber=" + encodeURIComponent(currentStudent.studentNumber) + "&targetSection=" + encodeURIComponent(sel.value), {credentials:"include"});
+    if (!res.ok) {
+        let msg = "Preview failed";
+        try { const e = await res.json(); msg = e.error || msg; } catch(_){}
+        alert(msg); return;
+    }
+    const p = await res.json();
+    document.getElementById("prevGrades").textContent = p.gradeCount;
+    document.getElementById("prevTraits").textContent = p.traitCount;
+    document.getElementById("prevRemarks").textContent = p.remarkCount;
+    const tbody = document.getElementById("prevSubjects");
+    tbody.innerHTML = "";
+    (p.subjectTeachers || []).forEach(st => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = '<td>'+escapeHtml(st.subject)+'</td><td>'+(st.teacherLabel ? escapeHtml(st.teacherLabel) : '<em class="text-muted">not assigned</em>')+'</td><td class="text-end">—</td>';
+        tbody.appendChild(tr);
+    });
+    document.getElementById("prevWarnings").style.display = (p.warnings && p.warnings.length) ? "block" : "none";
+    document.getElementById("prevWarnings").textContent = (p.warnings || []).join("; ");
+    document.getElementById("previewBox").style.display = "block";
+    document.getElementById("confirmBox").style.display = "block";
+}
+async function transfer() {
+    if (!currentStudent) return;
+    const sel = document.getElementById("targetSection");
+    if (!sel.value) { alert("Please select a target section"); return; }
+    const ok = await window.smsConfirm("Transfer "+currentStudent.name+" to section "+sel.value+"?\nThis updates the student's section and re-points their grades/remarks teacher per subject.");
+    if (!ok) return;
+    const res = await fetch("/api/student-transfer/execute", {
+        method:"POST", credentials:"include",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({studentNumber: currentStudent.studentNumber, targetSection: sel.value})
+    });
+    if (!res.ok) {
+        let msg = "Transfer failed";
+        try { const e = await res.json(); msg = e.error || msg; } catch(_){}
+        alert(msg); return;
+    }
+    const result = await res.json();
+    alert("Transferred "+result.studentName+" to "+result.toSection+".\nGrades: "+result.gradesUpdated+"\nTraits: "+result.traitsUpdated+"\nRemarks: "+result.remarksUpdated);
+    window.location.reload();
+}
+function escapeHtml(t){
+    if (t == null) return "";
+    return String(t).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]) || c);
+}
+document.getElementById("btnSearch").onclick = searchStudents;
+document.getElementById("studentSearch").addEventListener("input", ()=>{ clearTimeout(window.__st); window.__st=setTimeout(searchStudents,300); });
+document.getElementById("btnPreview").onclick = preview;
+document.getElementById("btnTransfer").onclick = transfer;
+document.getElementById("btnCancel").onclick = ()=>window.location.reload();
+document.getElementById("targetSection").addEventListener("change", () => {
+    document.getElementById("previewBox").style.display = "none";
+    document.getElementById("confirmBox").style.display = "none";
+});
+document.addEventListener("userReady", () => {
+    const role = (window.currentUser && window.currentUser.role || "").toString().toUpperCase().replace(/^ROLE_/,"");
+    if (!ALLOWED.includes(role)) {
+        document.querySelector(".content-area").innerHTML = '<div class="alert alert-warning mt-4">You are not authorized to access the Student Transfer page.</div>';
+        return;
+    }
+    loadSections();
+});
+</script>
+</body>
+</html>

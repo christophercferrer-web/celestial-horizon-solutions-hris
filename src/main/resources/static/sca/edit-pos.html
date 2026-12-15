@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zxx">
+    <head>
+        <script src="assets/js/auth.js"></script>
+        <script src="assets/js/alert.js"></script>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <link rel="stylesheet" href="assets/css/sidebar-menu.css">
+        <link rel="stylesheet" href="assets/css/simplebar.css">
+        <link rel="stylesheet" href="assets/css/prism.css">
+        <link rel="stylesheet" href="assets/css/quill.snow.css">
+        <link rel="stylesheet" href="assets/css/remixicon.css">
+        <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+        <link rel="stylesheet" href="assets/css/jsvectormap.min.css">
+        <link rel="stylesheet" href="assets/css/style.css">
+        <link rel="icon" type="image/png" href="assets/images/logo-icon3.png">
+        <title>St. Cyr Academy - Student Management System</title>
+        <style>
+            /* ===== Enhanced enrollment page styling (mirrors add-student.html) ===== */
+            .payroll-page-heading { display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; padding:20px 24px; background:#fff; border:1px solid #fff; border-radius:10px; box-shadow:0 8px 24px rgba(30,58,95,.06); margin-top:4px; }
+            .payroll-page-heading-content { display:flex; align-items:center; gap:16px; min-width:0; }
+            .payroll-page-heading-icon { display:inline-flex; align-items:center; justify-content:center; width:54px; height:54px; flex-shrink:0; border-radius:10px; background:#e7f8f3; color:#0f9d8a; font-size:26px; }
+            .enroll-page-breadcrumb { flex-shrink:0; padding:10px 16px; border-radius:999px; background:#f4f7fb; }
+            .enroll-section-header { display:flex; align-items:center; gap:14px; }
+            .enroll-section-icon { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; flex-shrink:0; border-radius:12px; font-size:22px; color:#fff; }
+            .enroll-step-badge { margin-left:auto; flex-shrink:0; border-radius:999px; padding:6px 13px; font-size:11px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; }
+            .guide-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:14px; }
+            .guide-list li { display:flex; gap:12px; }
+            .guide-step { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; flex-shrink:0; border-radius:50%; font-size:12px; font-weight:700; color:#fff; background:linear-gradient(135deg,#2f8fe8,#1d6fd1); }
+            .doc-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px; }
+            .doc-list li { display:flex; align-items:center; gap:10px; }
+            .doc-icon { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:8px; flex-shrink:0; font-size:15px; background:rgba(245,158,11,.12); color:#b45309; }
+            .submit-bar { border-top:1px dashed #e2e8f0; padding-top:18px; }
+            [data-theme="dark"] .payroll-page-heading,
+            [data-theme="dark"] .payroll-page-heading .enroll-page-breadcrumb,
+            [data-theme="dark"] .card { background:#131920; border-color:#1f2937; }
+            [data-theme="dark"] .payroll-page-heading h3 { color:#f8fafc; }
+            [data-theme="dark"] .enroll-page-breadcrumb .breadcrumb-item span,
+            [data-theme="dark"] .enroll-page-breadcrumb .breadcrumb-item a { color:#dbe5ef; }
+            [data-theme="dark"] .submit-bar { border-top-color:#1f2937; }
+            body[data-theme="dark"] .edit-pos-help,
+            body[sidebar-dark-light-data-theme="sidebar-dark"] .edit-pos-help { background:#263241 !important; border:1px solid rgba(255,255,255,.1) !important; }
+        </style>
+
+    </head>
+    <body class="bg-body-bg">
+        <div class="preloader" id="preloader">
+            <div class="preloader">
+                <div class="waviy position-relative">
+                    <span class="d-inline-block">S</span>
+                    <span class="d-inline-block">M</span>
+                    <span class="d-inline-block">S</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar-area" id="sidebar-area">
+            <div class="logo position-relative d-flex align-items-center justify-content-between">
+                <a href="student-list.html" class="d-block text-decoration-none position-relative">
+                    <img src="assets/images/logo-icon.png" alt="logo-icon">
+                    <span class="logo-text text-secondary fw-semibold">SMS</span>
+                </a>
+                <button class="sidebar-burger-menu-close bg-transparent py-3 border-0 opacity-0 z-n1 position-absolute top-50 end-0 translate-middle-y" id="sidebar-burger-menu-close">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(45deg);"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(-45deg);"></span>
+                </button>
+                <button class="sidebar-burger-menu bg-transparent p-0 border-0" id="sidebar-burger-menu">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                </button>
+            </div>
+
+            <aside id="layout-menu" class="layout-menu menu-vertical menu active" data-simplebar>
+                <div class="menu-inner"></div>
+            </aside>
+        </div>
+
+        <div class="container-fluid">
+            <div class="main-content d-flex flex-column">
+                <header class="header-area bg-white mb-4 rounded-10 border border-white" id="header-area">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="left-header-content">
+                                <ul class="d-flex align-items-center ps-0 mb-0 list-unstyled justify-content-center justify-content-md-start">
+                                    <li class="d-xl-none">
+                                        <button class="header-burger-menu bg-transparent p-0 border-0 position-relative top-3" id="header-burger-menu">
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <form class="src-form position-relative">
+                                            <div class="brand-lockup" aria-label="ST. CYR ACADEMY School Management System"><span class="brand-mark">SCA</span><span class="brand-copy"><strong>ST. CYR ACADEMY</strong><small>School Management System</small></span></div>
+                                            <div class="src-btn position-absolute top-50 start-0 translate-middle-y bg-transparent p-0 border-0"></div>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6" id="navMenu"></div>
+                    </div>
+                </header>
+
+                <div class="main-content-container overflow-hidden">
+                                        <div class="payroll-page-heading mb-4">
+                        <div class="payroll-page-heading-content">
+                            <div class="payroll-page-heading-icon"><i class="ri-device-line"></i></div>
+                            <div>
+                                <h3 class="mb-1 fw-semibold">Edit POS</h3>
+                                <p class="mb-0 fs-14">Update the point-of-sale account details</p>
+                            </div>
+                        </div>
+
+                        <nav class="payroll-page-breadcrumb" style="flex-shrink:0;padding:10px 16px;border-radius:999px;background:#f4f7fb;" aria-label="breadcrumb">
+                            <ol class="breadcrumb align-items-center mb-0 lh-1">
+                                <li class="breadcrumb-item active" aria-current="page"><span>Billing</span></li><li class="breadcrumb-item active" aria-current="page"><span class="text-secondary">Edit POS</span></li>
+                            </ol>
+                        </nav>
+                    </div>
+
+                                        <form id="posForm">
+                    <div class="row g-4">
+                        <div class="col-lg-8">
+
+                            <!-- ===== POS Details ===== -->
+                            <div class="card bg-white p-20 rounded-10 border border-white mb-4">
+                                <div class="enroll-section-header mb-4">
+                                    <div class="enroll-section-icon" style="background:linear-gradient(135deg,#2f8fe8,#1d6fd1);box-shadow:0 6px 18px rgba(47,143,232,.28);">
+                                        <i class="ri-device-line"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="fs-18 fw-semibold mb-1">POS Details</h3>
+                                        <p class="fs-14 text-secondary mb-0">Terminal code, account name and amount</p>
+                                    </div>
+                                    <span class="enroll-step-badge" style="background:rgba(47,143,232,.12);color:#2f8fe8;">Step 1</span>
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-lg-6"><div><label class="label fs-15 mb-2">Code</label><div class="form-floating"><input type="text" class="form-control" id="posCode" placeholder="Enter code" maxlength="4" required><label for="posCode">Enter code</label></div></div></div>
+                                    <div class="col-lg-6"><div><label class="label fs-15 mb-2">Account Name</label><div class="form-floating"><input type="text" class="form-control" id="posAccount" placeholder="Enter account name" required><label for="posAccount">Enter account name</label></div></div></div>
+                                    <div class="col-lg-6"><div><label class="label fs-15 mb-2">Amount</label><div class="form-floating"><input type="number" step="0.01" min="0" class="form-control" id="posAmount" placeholder="Enter amount" required><label for="posAmount">Enter amount</label></div></div></div>
+                                </div>
+                            </div>
+
+                            <!-- ===== Review & Update ===== -->
+                            <div class="card bg-white p-20 rounded-10 border border-white mb-4">
+                                <div class="enroll-section-header mb-4">
+                                    <div class="enroll-section-icon" style="background:linear-gradient(135deg,#0f766e,#0fb5a6);box-shadow:0 6px 18px rgba(15,118,110,.28);">
+                                        <i class="ri-shield-check-line"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="fs-18 fw-semibold mb-1">Review &amp; Update</h3>
+                                        <p class="fs-14 text-secondary mb-0">Confirm the changes before saving</p>
+                                    </div>
+                                    <span class="enroll-step-badge" style="background:rgba(15,118,110,.12);color:#0f766e;">Step 2</span>
+                                </div>
+                                <div class="submit-bar d-flex flex-wrap align-items-center gap-2">
+                                    <button type="submit" class="btn btn-primary fw-normal text-white px-4"><i class="ri-device-line me-1"></i> Update POS</button>
+                                    <button type="button" class="btn btn-outline-danger fw-normal" id="cancelBtn">Cancel</button>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- ===== Right Sidebar ===== -->
+                        <div class="col-lg-4">
+
+                            <div class="card bg-white p-20 rounded-10 border border-white mb-4">
+                                <h6 class="fs-15 fw-semibold mb-3 d-flex align-items-center gap-2"><i class="ri-lightbulb-line text-warning fs-18"></i> Update Guide</h6>
+                                <ul class="guide-list">
+                                    <li><span class="guide-step">1</span><span class="fs-14 text-body">Review the terminal code and account name.</span></li>
+                                    <li><span class="guide-step">2</span><span class="fs-14 text-body">Confirm the amount is accurate.</span></li>
+                                    <li><span class="guide-step">3</span><span class="fs-14 text-body">Save the changes to update the POS record.</span></li>
+                                </ul>
+                            </div>
+
+                            <div class="card bg-white p-20 rounded-10 border border-white mb-4">
+                                <h6 class="fs-15 fw-semibold mb-3 d-flex align-items-center gap-2"><i class="ri-information-line text-primary fs-18"></i> Notes</h6>
+                                <ul class="doc-list">
+                                    <li><span class="doc-icon"><i class="ri-information-line"></i></span><span class="fs-14 text-body">The POS code is limited to 4 characters.</span></li>
+                                    <li><span class="doc-icon"><i class="ri-information-line"></i></span><span class="fs-14 text-body">Amount accepts two decimal places.</span></li>
+                                    <li><span class="doc-icon"><i class="ri-information-line"></i></span><span class="fs-14 text-body">Updates apply instantly to the POS list.</span></li>
+                                </ul>
+                            </div>
+
+                            <div class="card edit-pos-help p-20 rounded-10 mb-4" style="background:linear-gradient(135deg,#2f8fe8,#1d6fd1);border:none;">
+                                <div class="d-flex align-items-center gap-2 mb-2 text-white"><i class="ri-information-line fs-20"></i><h6 class="fs-15 fw-semibold mb-0">Need Help?</h6></div>
+                                <p class="fs-14 text-white mb-0" style="opacity:.8;">Reach the registrar's office for assistance with POS accounts and billing.</p>
+                            </div>
+
+                        </div>
+                    </div>
+                    </form>
+                </div>
+
+                <div class="flex-grow-1"></div>
+
+                <footer class="footer-area bg-white text-center rounded-10 rounded-bottom-0">
+                    <p class="fs-16 text-body">© <span class="text-secondary">School Management System</span> is Owned by <a href="https://stcyracademy.cloud/" target="_blank" class="text-decoration-none text-primary">St. Cyr Academy</a></p>
+                </footer>
+            </div>
+        </div>
+
+        <button class="btn btn-primary theme-settings-btn p-0 position-fixed z-2 text-center rounded-circle" style="bottom: 24px; right: 24px; width: 56px; height: 56px; line-height: 54px;" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling">
+            <i class="text-white ri-settings-3-fill fs-28" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Click On Theme Settings"></i>
+        </button>
+
+        <div class="offcanvas offcanvas-end bg-white border-0" data-bs-scroll="true" data-bs-backdrop="true" tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel" style="box-shadow: 0 4px 20px #2f8fe812 !important; max-width: 300px;">
+            <div class="offcanvas-header bg-light p-20">
+                <h5 class="offcanvas-title fs-18 fw-medium" id="offcanvasScrollingLabel">Configuration Panel</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body p-0 overflow-hidden">
+                <div class="last-child-none" style="max-height: 858px;" data-simplebar>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">RTL Mode</h4>
+                        <div class="rtl-btn">
+                            <label id="switch">
+                                <input type="checkbox" onchange="toggleTheme()" class="toggle-switch rtl-switch" id="slider">
+                            </label>
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Only Sidebar Dark</h4>
+                        <div class="sidebar-light-dark" id="sidebar-light-dark">
+                            <input type="checkbox" class="toggle-switch sidebar-dark-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Only Header Dark</h4>
+                        <div class="header-light-dark" id="header-light-dark">
+                            <input type="checkbox" class="toggle-switch header-dark-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Right Sidebar</h4>
+                        <div class="right-sidebar" id="right-sidebar">
+                            <input type="checkbox" class="toggle-switch right-sidebar-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Hide Sidebar</h4>
+                        <div class="icon-sidebar" id="icon-sidebar">
+                            <input type="checkbox" class="toggle-switch icon-sidebar-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Bordered Card</h4>
+                        <div class="card-border" id="card-border">
+                            <input type="checkbox" class="toggle-switch border-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Card Border Radius</h4>
+                        <div class="card-radius-square" id="card-radius-square">
+                            <input type="checkbox" class="toggle-switch border-radius-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <a href="#" class="btn btn-primary text-white">SMS</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <script src="assets/js/sidebar-menu.js"></script>
+        <script src="assets/js/quill.min.js"></script>
+        <script src="assets/js/data-table.js"></script>
+        <script src="assets/js/prism.js"></script>
+        <script src="assets/js/clipboard.min.js"></script>
+        <script src="assets/js/simplebar.min.js"></script>
+        <script src="assets/js/apexcharts.min.js"></script>
+        <script src="assets/js/echarts.min.js"></script>
+        <script src="assets/js/swiper-bundle.min.js"></script>
+        <script src="assets/js/fullcalendar.main.js"></script>
+        <script src="assets/js/jsvectormap.min.js"></script>
+        <script src="assets/js/world-merc.js"></script>
+        <script src="assets/js/custom/apexcharts.js"></script>
+        <script src="assets/js/custom/echarts.js"></script>
+        <script src="assets/js/custom/maps.js"></script>
+        <script src="assets/js/custom/custom.js"></script>
+        <script>
+        const params = new URLSearchParams(window.location.search);
+        const posId = params.get("id");
+        const form = document.getElementById("posForm");
+        const cancelBtn = document.getElementById("cancelBtn");
+
+        function toNumber(value) {
+            const parsed = Number(value);
+            return Number.isFinite(parsed) ? parsed : null;
+        }
+
+        async function loadPos() {
+            if (!posId) {
+                alert("Missing POS id.");
+                window.location.href = "pos-list.html";
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/pos/${encodeURIComponent(posId)}`, {
+                    credentials: "include"
+                });
+
+                if (!response.ok) {
+                    throw new Error("POS not found");
+                }
+
+                const pos = await response.json();
+                document.getElementById("posCode").value = pos.code || "";
+                document.getElementById("posAccount").value = pos.accountName || "";
+                document.getElementById("posAmount").value = pos.amount ?? "";
+            } catch (error) {
+                console.error(error);
+                alert(error.message || "Failed to load POS entry.");
+                window.location.href = "pos-list.html";
+            }
+        }
+
+        form.addEventListener("submit", async event => {
+            event.preventDefault();
+
+            const code = document.getElementById("posCode").value.trim();
+            const accountName = document.getElementById("posAccount").value.trim();
+            const amount = toNumber(document.getElementById("posAmount").value);
+
+            if (!code || !accountName || amount === null) {
+                alert("All fields are required and amount must be numeric.");
+                return;
+            }
+
+            if (code.length !== 4) {
+                alert("Code must be exactly 4 characters.");
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/pos/${encodeURIComponent(posId)}`, {
+                    method: "PUT",
+                    credentials: "include",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ code, accountName, amount })
+                });
+
+                const data = await response.json().catch(() => null);
+                if (!response.ok) {
+                    throw new Error(data?.error || "Failed to update POS");
+                }
+
+                window.location.href = "pos-list.html";
+            } catch (error) {
+                console.error(error);
+                alert(error.message || "Failed to update POS.");
+            }
+        });
+
+        cancelBtn.addEventListener("click", () => {
+            window.location.href = "pos-list.html";
+        });
+
+        document.addEventListener("DOMContentLoaded", loadPos);
+        </script>
+    </body>
+</html>

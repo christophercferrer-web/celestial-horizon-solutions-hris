@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="zxx">
+    <head>
+        <script src="assets/js/auth.js"></script>
+        <script src="assets/js/alert.js"></script>
+        <!-- Required meta tags -->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+        <!-- Links Of CSS File -->
+        <link rel="stylesheet" href="assets/css/sidebar-menu.css">
+        <link rel="stylesheet" href="assets/css/simplebar.css">
+        <link rel="stylesheet" href="assets/css/prism.css">
+        <link rel="stylesheet" href="assets/css/quill.snow.css">
+        <link rel="stylesheet" href="assets/css/remixicon.css">
+        <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+        <link rel="stylesheet" href="assets/css/jsvectormap.min.css">
+        <link rel="stylesheet" href="assets/css/style.css">
+
+        <!-- Favicon -->
+        <link rel="icon" type="image/png" href="assets/images/logo-icon3.png">
+
+        <!-- Title -->
+        <title>Pay Tuition - SMS</title>
+        <style>
+            /* ===== Enhanced tuition page styling ===== */
+            .payroll-page-heading { display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; padding:20px 24px; background:#fff; border:1px solid #fff; border-radius:10px; box-shadow:0 8px 24px rgba(30,58,95,.06); margin-top:4px; }
+            .payroll-page-heading-content { display:flex; align-items:center; gap:16px; min-width:0; }
+            .payroll-page-heading-icon { display:inline-flex; align-items:center; justify-content:center; width:54px; height:54px; flex-shrink:0; border-radius:10px; background:#e7f8f3; color:#0f9d8a; font-size:26px; }
+            .enroll-page-breadcrumb { flex-shrink:0; padding:10px 16px; border-radius:999px; background:#f4f7fb; }
+            .enroll-section-header { display:flex; align-items:center; gap:14px; }
+            .enroll-section-icon { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; flex-shrink:0; border-radius:12px; font-size:22px; color:#fff; }
+            .enroll-step-badge { margin-left:auto; flex-shrink:0; border-radius:999px; padding:6px 13px; font-size:11px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; }
+            .guide-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:14px; }
+            .guide-list li { display:flex; gap:12px; }
+            .guide-step { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; flex-shrink:0; border-radius:50%; font-size:12px; font-weight:700; color:#fff; background:linear-gradient(135deg,#2f8fe8,#1d6fd1); }
+            .doc-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px; }
+            .doc-list li { display:flex; align-items:center; gap:10px; }
+            .doc-icon { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:8px; flex-shrink:0; font-size:15px; background:rgba(15,118,110,.12); color:#0f766e; }
+            .submit-bar { border-top:1px dashed #e2e8f0; padding-top:18px; }
+            /* Payment month checkboxes: a responsive grid of the 12 months that keeps
+               the whole academic year visible without a dropdown.
+               Each option is a flex row so the box and its month name always sit
+               side by side and stay vertically centred. Bootstrap normally aligns
+               these with float + a negative margin, which breaks inside a grid
+               cell and makes the label drop onto the next line. */
+            .payment-month-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(98px,1fr)); gap:10px 12px; }
+            .payment-month-grid .month-check { display:flex; align-items:center; gap:8px; margin:0; padding-left:0; min-width:0; }
+            .payment-month-grid .month-check .form-check-input { float:none; margin:0; flex-shrink:0; }
+            .payment-month-grid .month-check .form-check-label { font-size:14px; color:#475569; cursor:pointer; white-space:nowrap; }
+            .payment-month-grid .month-check .form-check-input:checked + .form-check-label { color:#1d6fd1; font-weight:500; }
+            .payment-month-grid.is-disabled .month-check .form-check-input { pointer-events:none; opacity:.55; }
+            [data-theme="dark"] .payment-month-grid .month-check .form-check-label { color:#cbd5e1; }
+            [data-theme="dark"] .payment-month-grid .month-check .form-check-input:checked + .form-check-label { color:#7db4f5; }
+            [data-theme="dark"] .payroll-page-heading,
+            [data-theme="dark"] .payroll-page-heading .enroll-page-breadcrumb,
+            [data-theme="dark"] .card { background:#131920; border-color:#1f2937; }
+        </style>
+    </head>
+    <body class="bg-body-bg">
+<!-- Start Preloader Area -->
+        <div class="preloader" id="preloader">
+            <div class="preloader">
+                <div class="waviy position-relative">
+                    <span class="d-inline-block">S</span>
+                    <span class="d-inline-block">M</span>
+                    <span class="d-inline-block">S</span>
+                </div>
+            </div>
+        </div>
+        <!-- End Preloader Area -->
+
+        <!-- Start Sidebar Area -->
+        <div class="sidebar-area" id="sidebar-area">
+            <div class="logo position-relative d-flex align-items-center justify-content-between">
+                <a href="student-list.html" class="d-block text-decoration-none position-relative">
+                    <img src="assets/images/logo-icon.png" alt="logo-icon">
+                    <span class="logo-text text-secondary fw-semibold">SMS</span>
+                </a>
+                <button class="sidebar-burger-menu-close bg-transparent py-3 border-0 opacity-0 z-n1 position-absolute top-50 end-0 translate-middle-y" id="sidebar-burger-menu-close">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(45deg);"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(-45deg);"></span>
+                </button>
+                <button class="sidebar-burger-menu bg-transparent p-0 border-0" id="sidebar-burger-menu">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                </button>
+            </div>
+
+            <aside id="layout-menu" class="layout-menu menu-vertical menu active" data-simplebar>
+                <div class="menu-inner">
+                    <!-- your menu items here -->
+                </div>
+            </aside>
+        </div>
+        <!-- End Sidebar Area -->
+
+        <!-- Start Main Content Area -->
+        <div class="container-fluid">
+            <div class="main-content d-flex flex-column">
+                <!-- Start Header Area -->
+                <header class="header-area bg-white mb-4 rounded-10 border border-white" id="header-area">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="left-header-content">
+                                <ul class="d-flex align-items-center ps-0 mb-0 list-unstyled justify-content-center justify-content-md-start">
+                                    <li class="d-xl-none">
+                                        <button class="header-burger-menu bg-transparent p-0 border-0 position-relative top-3" id="header-burger-menu">
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <form class="src-form position-relative">
+                                            <!-- <input type="text" class="form-control" placeholder="Search here..."> -->
+                                            <div class="brand-lockup" aria-label="ST. CYR ACADEMY School Management System"><span class="brand-mark">SCA</span><span class="brand-copy"><strong>ST. CYR ACADEMY</strong><small>School Management System</small></span></div>
+                                            <div class="src-btn position-absolute top-50 start-0 translate-middle-y bg-transparent p-0 border-0">
+
+                                            </div>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6" id="navMenu">
+
+                        </div>
+                    </div>
+                </header>
+                <!-- End Header Area -->
+
+                <div class="main-content-container overflow-hidden">
+<div class="payroll-page-heading mb-4">
+                        <div class="payroll-page-heading-content">
+                            <div class="payroll-page-heading-icon"><i class="ri-wallet-3-line"></i></div>
+                            <div>
+                                <h3 class="mb-1 fw-semibold">Pay Tuition</h3>
+                                <p class="mb-0 fs-14">Record a tuition payment by completing the billing details below</p>
+                            </div>
+                        </div>
+                        <nav class="payroll-page-breadcrumb" style="flex-shrink:0;padding:10px 16px;border-radius:999px;background:#f4f7fb;" aria-label="breadcrumb">
+                            <ol class="breadcrumb align-items-center mb-0 lh-1">
+                                <li class="breadcrumb-item active" aria-current="page"><span>Billing</span></li>
+                                <li class="breadcrumb-item active" aria-current="page"><span class="text-secondary">Tuition</span></li>
+                                <li class="breadcrumb-item active" aria-current="page"><span class="text-secondary">Pay Tuition</span></li>
+                            </ol>
+                        </nav>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-lg-8">
+                            <form>
+
+                            <!-- ===== Student & Fee Information ===== -->
+                            <div class="card bg-white p-20 rounded-10 border border-white mb-4">
+                                <div class="enroll-section-header mb-4">
+                                    <div class="enroll-section-icon" style="background:linear-gradient(135deg,#0f766e,#0fb5a6);box-shadow:0 6px 18px rgba(15,118,110,.28);">
+                                        <i class="ri-user-star-line"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="fs-18 fw-semibold mb-1">Student &amp; Fee Information</h3>
+                                        <p class="fs-14 text-secondary mb-0">Identify the student and the applicable fee</p>
+                                    </div>
+                                    <span class="enroll-step-badge" style="background:rgba(15,118,110,.12);color:#0f766e;">Step 1</span>
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-lg-6">
+                                        <div><label class="label fs-15 mb-2">Student Name</label><div class="form-floating"><input type="text" class="form-control" id="studentName" placeholder="Enter student name" disabled><label for="studentName">Enter student name</label></div></div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div><label class="label fs-15 mb-2">LRN</label><div class="form-floating"><input type="text" class="form-control" id="lrn" placeholder="Enter LRN"><label for="lrn">Enter LRN</label></div></div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div><label class="label fs-15 mb-2">Fee Type</label><div class="form-floating"><select class="form-select form-control" id="feeType" aria-label="Floating label select example" disabled><option value="Tuition Fee">Tuition Fee</option></select><label for="feeType">Select</label></div></div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div><label class="label fs-15 mb-2">Level</label><div class="form-floating"><select class="form-select form-control" id="level" aria-label="Student level" disabled><option selected>Select Level</option><option value="Preschool">Preschool</option><option value="Kindergarten">Kindergarten</option><option value="Grade 1">Grade 1</option><option value="Grade 2">Grade 2</option><option value="Grade 3">Grade 3</option><option value="Grade 4">Grade 4</option><option value="Grade 5">Grade 5</option><option value="Grade 6">Grade 6</option></select><label for="level">Select</label></div></div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div><label class="label fs-15 mb-2">School Year</label><div class="form-floating"><input type="text" class="form-control" id="schoolYear" placeholder="School Year" readonly><label for="schoolYear">School Year</label></div></div>
+                                    </div>
+                                    <div class="col-lg-6 d-none" id="sectionField" hidden>
+                                        <div><label class="label fs-15 mb-2">Section</label><div class="form-floating"><select class="form-select form-control" id="section" aria-label="Student section" disabled><option value="">Select Section</option></select><label for="section">Select</label></div></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ===== Payment Schedule ===== -->
+                            <div class="card bg-white p-20 rounded-10 border border-white mb-4">
+                                <div class="enroll-section-header mb-4">
+                                    <div class="enroll-section-icon" style="background:linear-gradient(135deg,#2f8fe8,#1d6fd1);box-shadow:0 6px 18px rgba(47,143,232,.28);">
+                                        <i class="ri-calendar-check-line"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="fs-18 fw-semibold mb-1">Payment Schedule</h3>
+                                        <p class="fs-14 text-secondary mb-0">Set the frequency and billing period of the payment</p>
+                                    </div>
+                                    <span class="enroll-step-badge" style="background:rgba(47,143,232,.12);color:#1d6fd1;">Step 2</span>
+                                </div>
+                                <div class="row g-3">
+<div class="col-lg-6">
+                                        <div><label class="label fs-15 mb-2">Frequency</label><div class="form-floating"><select class="form-select form-control" id="frequency" aria-label="Floating label select example"><option value="" selected>Select frequency</option><option value="Annually">Annually</option><option value="Semi-Annually">Semi-Annually</option><option value="Quarterly">Quarterly</option><option value="Monthly">Monthly</option><option value="Cash-Basis">Cash-Basis</option></select><label for="frequency">Select</label></div></div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div><label class="label fs-15 mb-2">Order</label><div class="form-floating"><select class="form-select form-control" id="paymentOrder" aria-label="Floating label select example"><option value="RESERVATION">RESERVATION</option><option value="FIRST">FIRST</option><option value="SECOND">SECOND</option><option value="THIRD">THIRD</option><option value="FOURTH">FOURTH</option></select><label for="paymentOrder">Select</label></div></div>
+                                    </div>
+                                    <div class="col-lg-6" id="paymentMonthField">
+                                        <div><label class="label fs-15 mb-2" id="paymentMonthLabel">Payment Month</label>
+                                         <div class="payment-month-grid" id="paymentMonth" role="group" aria-labelledby="paymentMonthLabel">
+                                             <div class="form-check month-check"><input class="form-check-input" type="checkbox" name="paymentMonth" id="monthJun" value="Jun"><label class="form-check-label" for="monthJun">Jun</label></div>
+                                             <div class="form-check month-check"><input class="form-check-input" type="checkbox" name="paymentMonth" id="monthJul" value="Jul"><label class="form-check-label" for="monthJul">Jul</label></div>
+                                             <div class="form-check month-check"><input class="form-check-input" type="checkbox" name="paymentMonth" id="monthAug" value="Aug"><label class="form-check-label" for="monthAug">Aug</label></div>
+                                             <div class="form-check month-check"><input class="form-check-input" type="checkbox" name="paymentMonth" id="monthSep" value="Sep"><label class="form-check-label" for="monthSep">Sep</label></div>
+                                             <div class="form-check month-check"><input class="form-check-input" type="checkbox" name="paymentMonth" id="monthOct" value="Oct"><label class="form-check-label" for="monthOct">Oct</label></div>
+                                             <div class="form-check month-check"><input class="form-check-input" type="checkbox" name="paymentMonth" id="monthNov" value="Nov"><label class="form-check-label" for="monthNov">Nov</label></div>
+                                             <div class="form-check month-check"><input class="form-check-input" type="checkbox" name="paymentMonth" id="monthDec" value="Dec"><label class="form-check-label" for="monthDec">Dec</label></div>
+                                             <div class="form-check month-check"><input class="form-check-input" type="checkbox" name="paymentMonth" id="monthJan" value="Jan"><label class="form-check-label" for="monthJan">Jan</label></div>
+                                             <div class="form-check month-check"><input class="form-check-input" type="checkbox" name="paymentMonth" id="monthFeb" value="Feb"><label class="form-check-label" for="monthFeb">Feb</label></div>
+                                             <div class="form-check month-check"><input class="form-check-input" type="checkbox" name="paymentMonth" id="monthMar" value="Mar"><label class="form-check-label" for="monthMar">Mar</label></div>
+                                             <div class="form-check month-check"><input class="form-check-input" type="checkbox" name="paymentMonth" id="monthApr" value="Apr"><label class="form-check-label" for="monthApr">Apr</label></div>
+                                             <div class="form-check month-check"><input class="form-check-input" type="checkbox" name="paymentMonth" id="monthMay" value="May"><label class="form-check-label" for="monthMay">May</label></div>
+                                         </div>
+                                         <div class="form-text fs-14 text-secondary mt-2" id="paymentMonthHint">Select one or more months to pay.</div></div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div><label class="label fs-15 mb-2">Date of Payment</label><input type="date" class="form-control" id="paymentDate"></div>
+                                    </div>
+                                    <div class="col-lg-6" id="paymentYearField" style="display: none;">
+                                        <div><label class="label fs-15 mb-2">Payment Year</label><div class="form-floating"><select class="form-select form-control" id="paymentYear" aria-label="Payment year"><option value="2026" selected>2026</option><option value="2027">2027</option></select><label for="paymentYear">Select</label></div></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ===== Payment Details ===== -->
+                            <div class="card bg-white p-20 rounded-10 border border-white mb-4">
+                                <div class="enroll-section-header mb-4">
+                                    <div class="enroll-section-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706);box-shadow:0 6px 18px rgba(245,158,11,.28);">
+                                        <i class="ri-bank-card-line"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="fs-18 fw-semibold mb-1">Payment Details</h3>
+                                        <p class="fs-14 text-secondary mb-0">Select the method and enter the payment amounts</p>
+                                    </div>
+                                    <span class="enroll-step-badge" style="background:rgba(245,158,11,.12);color:#b45309;">Step 3</span>
+                                </div>
+                                <div class="row g-3">
+<div class="col-lg-6">
+                                        <div><label class="label fs-15 mb-2">Payment Method</label><div class="form-floating"><select class="form-select form-control" id="paymentMethod" aria-label="Floating label select example"><option selected>Select payment method</option><option value="Bank Transfer">Bank Transfer</option><option value="Cash">Cash</option><option value="Check">Check</option><option value="GCash">GCash</option></select><label for="paymentMethod">Select</label></div></div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div><label class="label fs-15 mb-2">Bank Issuer</label><div class="form-floating"><input type="text" class="form-control" id="bankIssuer" placeholder="Enter Bank Issuer"><label for="bankIssuer">Enter Bank Issuer</label></div></div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div><label class="label fs-15 mb-2">Check No.</label><div class="form-floating"><input type="text" class="form-control" id="checkNumber" placeholder="Enter Check No."><label for="checkNumber">Enter Check No.</label></div></div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div><label class="label fs-15 mb-2">Check Date</label><input type="date" class="form-control" id="checkDate"></div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div><label class="label fs-15 mb-2">Address</label><div class="form-floating"><input type="text" class="form-control" id="address" placeholder="Enter Address"><label for="address">Enter Address</label></div></div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div><label class="label fs-15 mb-2">Pay Amount</label><div class="form-floating"><input type="text" class="form-control" id="payableAmount" placeholder="Enter Pay Amount"><label for="payableAmount">Enter Pay Amount</label></div></div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div><label class="label fs-15 mb-2">Discount Amount</label><div class="form-floating"><input type="text" class="form-control" id="discountAmount" placeholder="Enter Discount Amount"><label for="discountAmount">Enter Discount Amount</label></div></div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div><label class="label fs-15 mb-2">Penalty Amount</label><div class="form-floating"><input type="text" class="form-control" id="penaltyAmount" placeholder="Enter Penalty Amount"><label for="penaltyAmount">Enter Penalty Amount</label></div></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ===== Review & Submit ===== -->
+                            <div class="card bg-white p-20 rounded-10 border border-white mb-4">
+                                <div class="enroll-section-header mb-4">
+                                    <div class="enroll-section-icon" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9);box-shadow:0 6px 18px rgba(139,92,246,.28);">
+                                        <i class="ri-check-double-line"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="fs-18 fw-semibold mb-1">Review &amp; Submit</h3>
+                                        <p class="fs-14 text-secondary mb-0">Confirm the billing details before processing the payment</p>
+                                    </div>
+                                    <span class="enroll-step-badge" style="background:rgba(139,92,246,.12);color:#6d28d9;">Pay</span>
+                                </div>
+                                <div class="submit-bar d-flex flex-wrap align-items-center gap-2">
+                                    <button id="payBtn" type="button" class="btn btn-primary fw-normal text-white px-4" onclick="openModal()">
+                                        <i class="ri-bank-card-2-line me-1"></i>
+                                        <span id="payText">Pay Tuition</span>
+                                        <span id="paySpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                                    </button>
+                                    <button type="button" class="btn btn-outline-danger fw-normal" onclick="window.location.href='student-list.html'">Cancel</button>
+                                </div>
+                            </div>
+
+                            </form>
+                        </div>
+
+                        <!-- ===== Right Sidebar ===== -->
+                        <div class="col-lg-4">
+
+                            <div class="card bg-white p-20 rounded-10 border border-white mb-4">
+                                <h6 class="fs-15 fw-semibold mb-3 d-flex align-items-center gap-2"><i class="ri-lightbulb-line text-warning fs-18"></i> Payment Guide</h6>
+                                <ul class="guide-list">
+                                    <li><span class="guide-step">1</span><span class="fs-14 text-body">Enter the student's LRN to auto-fill their name, or select from the URL.</span></li>
+                                    <li><span class="guide-step">2</span><span class="fs-14 text-body">Choose the frequency and payment period for the tuition fee.</span></li>
+                                    <li><span class="guide-step">3</span><span class="fs-14 text-body">Select your payment method and provide the required details.</span></li>
+                                    <li><span class="guide-step">4</span><span class="fs-14 text-body">Review the amounts and click Pay Tuition to process the payment.</span></li>
+                                </ul>
+                            </div>
+
+                            <div class="card bg-white p-20 rounded-10 border border-white mb-4">
+                                <h6 class="fs-15 fw-semibold mb-3 d-flex align-items-center gap-2"><i class="ri-receipt-2-line text-primary fs-18"></i> Payment Methods</h6>
+                                <ul class="doc-list">
+                                    <li><span class="doc-icon"><i class="ri-bank-line"></i></span><span class="fs-14 text-body">Bank Transfer</span></li>
+                                    <li><span class="doc-icon"><i class="ri-cash-line"></i></span><span class="fs-14 text-body">Cash</span></li>
+                                    <li><span class="doc-icon"><i class="ri-file-list-3-line"></i></span><span class="fs-14 text-body">Check</span></li>
+                                    <li><span class="doc-icon"><i class="ri-smartphone-line"></i></span><span class="fs-14 text-body">GCash</span></li>
+                                </ul>
+                            </div>
+
+                            <div class="card need-help-card p-20 rounded-10 mb-4" style="background:linear-gradient(135deg,#2f8fe8,#1d6fd1);border:none;">
+                                <div class="d-flex align-items-center gap-2 mb-2 text-white"><i class="ri-information-line fs-20"></i><h6 class="fs-15 fw-semibold mb-0">Need Help?</h6></div>
+                                <p class="fs-14 text-white mb-0" style="opacity:.8;">Contact the school cashier or billing office for assistance with tuition payments and billing records.</p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-grow-1"></div>
+
+                <!-- Start Footer Area -->
+                <footer class="footer-area bg-white text-center rounded-10 rounded-bottom-0">
+                    <p class="fs-16 text-body">© <span class="text-secondary">School Management System</span> is Owned by <a href="https://stcyracademy.cloud/" target="_blank" class="text-decoration-none text-primary">St. Cyr Academy</a></p>
+                </footer>
+                <!-- End Footer Area -->
+            </div>
+        </div>
+
+        <button class="btn btn-primary theme-settings-btn p-0 position-fixed z-2 text-center rounded-circle" style="bottom: 24px; right: 24px; width: 56px; height: 56px; line-height: 54px;" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling">
+            <i class="text-white ri-settings-3-fill fs-28" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Click On Theme Settings"></i>
+        </button>
+
+        <!-- Start Theme Setting Area -->
+        <div class="offcanvas offcanvas-end bg-white border-0" data-bs-scroll="true" data-bs-backdrop="true" tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel" style="box-shadow: 0 4px 20px #2f8fe812 !important; max-width: 300px;">
+            <div class="offcanvas-header bg-light p-20">
+                <h5 class="offcanvas-title fs-18 fw-medium" id="offcanvasScrollingLabel">Configuration Panel</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body p-0 overflow-hidden">
+                <div class="last-child-none" style="max-height: 858px;" data-simplebar>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">RTL Mode</h4>
+                        <div class="rtl-btn">
+                            <label id="switch">
+                                <input type="checkbox" onchange="toggleTheme()" class="toggle-switch rtl-switch" id="slider">
+                            </label>
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Only Sidebar Dark</h4>
+                        <div class="sidebar-light-dark" id="sidebar-light-dark">
+                            <input type="checkbox" class="toggle-switch sidebar-dark-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Only Header Dark</h4>
+                        <div class="header-light-dark" id="header-light-dark">
+                            <input type="checkbox" class="toggle-switch header-dark-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Right Sidebar</h4>
+                        <div class="right-sidebar" id="right-sidebar">
+                            <input type="checkbox" class="toggle-switch right-sidebar-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Hide Sidebar</h4>
+                        <div class="icon-sidebar" id="icon-sidebar">
+                            <input type="checkbox" class="toggle-switch icon-sidebar-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Bordered Card</h4>
+                        <div class="card-border" id="card-border">
+                            <input type="checkbox" class="toggle-switch border-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Card Border Radius</h4>
+                        <div class="card-radius-square" id="card-radius-square">
+                            <input type="checkbox" class="toggle-switch border-radius-switch">
+                        </div>
+                    </div>
+
+                    <div class="p-20 border-bottom child">
+                        <a href="#" class="btn btn-primary text-white">
+                            SMS
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Theme Setting Area -->
+
+        <div id="loader" style="display:none;">
+            <div class="spinner"></div>
+        </div>
+
+        <style>
+            .spinner {
+                border: 6px solid #f3f3f3;
+                border-top: 6px solid #3498db;
+                border-radius: 50%;
+                width: 40px;
+                height: 40px;
+                animation: spin 1s linear infinite;
+                margin: auto;
+            }
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+        </style>
+
+        <!-- Link Of JS File -->
+        <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <script src="assets/js/sidebar-menu.js"></script>
+        <script src="assets/js/quill.min.js"></script>
+        <script src="assets/js/data-table.js"></script>
+        <script src="assets/js/prism.js"></script>
+        <script src="assets/js/clipboard.min.js"></script>
+        <script src="assets/js/simplebar.min.js"></script>
+        <script src="assets/js/apexcharts.min.js"></script>
+        <script src="assets/js/echarts.min.js"></script>
+        <script src="assets/js/swiper-bundle.min.js"></script>
+        <script src="assets/js/fullcalendar.main.js"></script>
+        <script src="assets/js/jsvectormap.min.js"></script>
+        <script src="assets/js/world-merc.js"></script>
+        <script src="assets/js/custom/apexcharts.js"></script>
+        <script src="assets/js/custom/echarts.js"></script>
+        <script src="assets/js/custom/maps.js"></script>
+        <script src="assets/js/custom/custom.js"></script>
+<script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const levelSelect = document.getElementById("level");
+            const frequencySelect = document.getElementById("frequency");
+
+            levelSelect.addEventListener("change", function() {
+                const selectedLevel = levelSelect.value;
+                // Find the Monthly option
+                const monthlyOption = Array.from(frequencySelect.options)
+                    .find(opt => opt.value === "Monthly");
+
+                if (selectedLevel === "Preschool" || selectedLevel === "Kindergarten") {
+                    // Disable Monthly
+                    monthlyOption.disabled = true;
+
+                    // If Monthly was already selected, reset to default
+                    if (frequencySelect.value === "Monthly") {
+                        frequencySelect.value = "Select frequency";
+                    }
+                } else {
+                    // Re-enable Monthly for other levels
+                    monthlyOption.disabled = false;
+                }
+            });
+        });
+        </script>
+        <script>
+        function configureLrnAccess() {
+            const role = String(window.currentUser?.role || "").toUpperCase().replace(/^ROLE_/, "");
+            const lrnInput = document.getElementById("lrn");
+            if (lrnInput) lrnInput.disabled = !["ADMIN", "REGISTRAR", "CASHIER"].includes(role);
+        }
+        document.addEventListener("DOMContentLoaded", configureLrnAccess);
+        document.addEventListener("userReady", configureLrnAccess);
+        </script>
+        <script>
+            const lrnInput = document.getElementById("lrn");
+            const studentNameInput = document.getElementById("studentName");
+            const levelSelect = document.getElementById("level");
+            const sectionSelect = document.getElementById("section");
+
+            const sectionsByLevel = {
+                "Preschool": ["RAINBOW", "SKY"],
+                "Kindergarten": ["SUN", "MOON"],
+                "Grade 1": ["GOLD", "SILVER"],
+                "Grade 2": ["CARNATION", "TULIPS"],
+                "Grade 3": ["COLLINS", "PASCAL"],
+                "Grade 4": ["CASSIOPEIA", "PERSEUS"],
+                "Grade 5": ["JEREMIAH", "ISAIAH"],
+                "Grade 6": ["JUPITER", "SATURN"]
+            };
+
+            function updateSectionOptions(selectedSection = "") {
+                const sections = sectionsByLevel[levelSelect.value] || [];
+                sectionSelect.innerHTML = '<option value="">Select Section</option>';
+                sections.forEach(section => {
+                    const option = document.createElement("option");
+                    option.value = section;
+                    option.textContent = section.charAt(0) + section.slice(1).toLowerCase();
+                    sectionSelect.appendChild(option);
+                });
+                sectionSelect.value = sections.includes(selectedSection) ? selectedSection : "";
+            }
+
+            function clearStudentDetails(name = "") {
+                studentNameInput.value = name;
+                levelSelect.value = "Select Level";
+                updateSectionOptions();
+                levelSelect.dispatchEvent(new Event("change"));
+            }
+
+            lrnInput.addEventListener("change", async () => {
+                const lrn = lrnInput.value.trim();
+                if (!lrn) {
+                    clearStudentDetails();
+                    return;
+                }
+
+                try {
+                    const response = await fetch(`/api/students/lrn/${encodeURIComponent(lrn)}/details`, {
+                        method: 'GET',
+                        credentials: 'include'
+                    });
+
+                    if (!response.ok) {
+                        clearStudentDetails("Student not found");
+                        return;
+                    }
+
+                    const student = await response.json();
+                    if (!student.name || !student.name.trim()) {
+                        clearStudentDetails("Student not found");
+                    } else {
+                        studentNameInput.value = student.name;
+                        levelSelect.value = student.level || "Select Level";
+                        levelSelect.dispatchEvent(new Event("change"));
+                        updateSectionOptions(student.section || "");
+                    }
+                } catch (error) {
+                    console.error("Error fetching student details:", error);
+                    clearStudentDetails("Student not found");
+                }
+            });
+        </script>
+        <script>
+        function updateSectionVisibility() {
+            const allowedRoles = ["ADMIN", "REGISTRAR", "CASHIER", "FINANCE", "ACCOUNTANT"];
+            const role = String(window.currentUser?.role || "").toUpperCase();
+            document.getElementById("sectionField")?.classList.toggle("d-none", !allowedRoles.includes(role));
+        }
+
+        document.addEventListener("userReady", updateSectionVisibility);
+        document.addEventListener("DOMContentLoaded", updateSectionVisibility);
+        </script>
+<script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const params = new URLSearchParams(window.location.search);
+
+            const studentName = params.get("student_name") || "";
+            const lrn = params.get("lrn") || "";
+
+            document.getElementById("studentName").value = studentName;
+            document.getElementById("lrn").value = lrn;
+            if (lrn) {
+                document.getElementById("lrn").dispatchEvent(new Event("change"));
+            }
+
+        });
+        </script>
+        <script>
+        async function openModal() {
+            let level = document.getElementById('level').value;
+            let date = document.getElementById('paymentDate').value; // consistent ID
+            let frequency = document.getElementById('frequency').value;
+            let payment = document.getElementById('paymentMethod').value;
+            let address = document.getElementById('address').value;
+
+            // Extra fields for check payments
+            let checkNumber = document.getElementById('checkNumber')?.value;
+            let checkDate = document.getElementById('checkDate')?.value;
+            let bankIssuer = document.getElementById('bankIssuer')?.value;
+
+            // Base validation
+            if (
+                level === "Select Level" ||
+                !date ||
+                frequency === "Select frequency" ||
+                payment === "Select payment method"
+            ) {
+                alert("Please fill out all required fields!");
+                return;
+            }
+
+            // Monthly billing now uses a checkbox grid, so at least one month must
+            // be ticked before the payment can be submitted.
+            const selectedMonths = getSelectedPaymentMonths();
+            if (frequency === "Monthly" && selectedMonths.length === 0) {
+                alert("Please select at least one payment month!");
+                return;
+            }
+
+            // Additional validation if payment method is Check
+            if (payment === "Check") {
+                if (!checkNumber || !checkDate || !bankIssuer) {
+                    alert("Please provide Check Number, Check Date, and Bank Issuer for check payments!");
+                    return;
+                }
+            }
+
+            if (!(await window.smsConfirm("Are you sure you want to proceed?"))) {
+                return;
+            }
+
+            submitForm();
+        }
+
+        // The months ticked in the Payment Month checkbox grid, in school-year
+        // order (Jun -> May) so a multi-month payment is always recorded in the
+        // correct sequence regardless of the order they were clicked.
+        const schoolYearPromise = fetch("/api/configuration/1", { credentials: "include" })
+            .then(res => {
+                if (!res.ok) throw new Error("Unable to load configured school year");
+                return res.json();
+            })
+            .then(config => {
+                const schoolYear = String(config?.schoolYear ?? "").trim();
+                if (!schoolYear) throw new Error("No school year is set in system configuration");
+                document.getElementById("schoolYear").value = schoolYear;
+                return schoolYear;
+            })
+            .catch(error => {
+                console.warn("Unable to load configured school year:", error);
+                return null;
+            });
+
+        const PAYMENT_MONTH_ORDER = ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May"];
+
+        function getSelectedPaymentMonths() {
+            const checked = Array.from(
+                document.querySelectorAll('#paymentMonth input[name="paymentMonth"]:checked')
+            ).map(input => input.value);
+
+            return PAYMENT_MONTH_ORDER.filter(month => checked.includes(month));
+        }
+
+        async function submitForm() {
+            const payBtn = document.getElementById("payBtn");
+            const payText = document.getElementById("payText");
+            const paySpinner = document.getElementById("paySpinner");
+
+            const schoolYear = await schoolYearPromise;
+            if (!schoolYear) {
+                alert("Unable to load the school year from system configuration.");
+                return;
+            }
+
+            function sanitizeAmountInput(value) {
+                if (value == null) return value;
+                return String(value).replace(/,/g, "").trim();
+            }
+
+            // Show loader inside button
+            paySpinner.classList.remove("d-none");
+            payText.textContent = "Processing...";
+            payBtn.disabled = true;
+
+            const studentName = document.getElementById('studentName').value;
+            const lrn = document.getElementById('lrn').value;
+            const frequency = document.getElementById('frequency').value;
+            const isMonthly = frequency === "Monthly";
+
+            // The ticked months, in school-year order.
+            const months = isMonthly ? getSelectedPaymentMonths() : [];
+
+            const baseData = {
+                lrn: lrn,
+                studentName: studentName,
+                feeType: document.getElementById('feeType').value,
+                level: document.getElementById('level').value,
+                section: document.getElementById('section').value,
+                schoolYear: schoolYear,
+                date: document.getElementById('paymentDate').value,
+                frequency: frequency,
+                // Only sent for monthly billing; the field is hidden otherwise.
+                paymentYear: isMonthly
+                    ? document.getElementById('paymentYear').value
+                    : null,
+                paymentOrder: document.getElementById('paymentOrder').value,
+                paymentMethod: document.getElementById('paymentMethod').value,
+                payableAmount: sanitizeAmountInput(document.getElementById('payableAmount').value),
+                discountAmount: sanitizeAmountInput(document.getElementById('discountAmount').value),
+                penaltyAmount: sanitizeAmountInput(document.getElementById('penaltyAmount').value),
+                address: document.getElementById('address').value,
+                checkNumber: document.getElementById('checkNumber')?.value || null,
+                checkDate: document.getElementById('checkDate')?.value || null,
+                bankIssuer: document.getElementById('bankIssuer')?.value || null
+            };
+
+            // The ticked months are sent as one comma-delimited value, e.g.
+            // "Oct,Nov", and stored on the statement as-is. The server validates
+            // each month and records them in school-year order.
+            const data = { ...baseData, paymentMonth: isMonthly ? months.join(",") : null };
+
+            fetch('/api/fees', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+                .then(async res => {
+                    if (!res.ok) {
+                        const text = await res.text();
+                        throw new Error(text);
+                    }
+                    return res.json();
+                })
+                .then(() => {
+                    window.location.href = "billing-statement-list.html";
+                })
+                .catch(err => {
+                    console.error(err);
+                    alert("❌ Failed: " + err.message);
+                })
+                .finally(() => {
+                    // Hide loader
+                    paySpinner.classList.add("d-none");
+                    payText.textContent = "Pay Tuition";
+                    payBtn.disabled = false;
+                });
+        }
+        </script>
+<script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const paymentSelect = document.getElementById("paymentMethod");
+            const bankIssuerField = document.getElementById("bankIssuer").closest(".col-lg-6");
+            const checkNumberField = document.getElementById("checkNumber").closest(".col-lg-6");
+            const checkDateField = document.getElementById("checkDate").closest(".col-lg-6");
+
+            // Hide initially
+            bankIssuerField.style.display = "none";
+            checkNumberField.style.display = "none";
+            checkDateField.style.display = "none";
+
+            paymentSelect.addEventListener("change", function () {
+                if (paymentSelect.value === "Check") {
+                    bankIssuerField.style.display = "block";
+                    checkNumberField.style.display = "block";
+                    checkDateField.style.display = "block";
+                } else {
+                    // Hide fields
+                    bankIssuerField.style.display = "none";
+                    checkNumberField.style.display = "none";
+                    checkDateField.style.display = "none";
+
+                    // Clear values
+                    document.getElementById("bankIssuer").value = "";
+                    document.getElementById("checkNumber").value = "";
+                    document.getElementById("checkDate").value = "";
+                }
+            });
+        });
+        </script>
+        <script>
+        document.addEventListener("userReady", function () {
+            const frequencyField = document.getElementById("frequency");
+            const paymentOrder = document.getElementById("paymentOrder");
+            const paymentMonth = document.getElementById("paymentMonth");
+            const paymentMonthInputs = Array.from(
+                document.querySelectorAll('#paymentMonth input[name="paymentMonth"]')
+            );
+
+            // Safely get containers
+            const paymentOrderContainer = paymentOrder?.closest(".col-lg-6");
+            const paymentMonthContainer = document.getElementById("paymentMonthField");
+            const paymentYearContainer = document.getElementById("paymentYearField");
+            const payableAmountContainer = document.getElementById("payableAmount")?.closest(".col-lg-6");
+            const discountAmountContainer = document.getElementById("discountAmount")?.closest(".col-lg-6");
+            const penaltyAmountContainer = document.getElementById("penaltyAmount")?.closest(".col-lg-6");
+
+            function toggleByFrequency() {
+                const freq = frequencyField?.value || "";
+                const role = String(window.currentUser?.role || "").toUpperCase().replace(/^ROLE_/, "");
+                const isAdmin = role === "ADMIN";
+                const isRegistrar = role === "REGISTRAR" || role === "CASHIER";
+
+                console.log("Selected role:", role);
+
+                // Default hide
+                if (paymentOrderContainer) paymentOrderContainer.style.display = "none";
+                if (paymentMonthContainer) paymentMonthContainer.style.display = "none";
+                if (paymentYearContainer) paymentYearContainer.style.display = "none";
+
+                if (freq === "Monthly") {
+                    if (paymentMonthContainer) paymentMonthContainer.style.display = "flex";
+                    // Payment Year is only meaningful for monthly billing.
+                    if (paymentYearContainer) paymentYearContainer.style.display = "flex";
+                    // Only ADMIN/REGISTRAR may choose the months; everyone else sees
+                    // the month grid but cannot tick a box.
+                    const canPickMonths = isAdmin || isRegistrar;
+                    paymentMonthInputs.forEach(input => {
+                        input.disabled = !canPickMonths;
+                    });
+                    paymentMonth?.classList.toggle("is-disabled", !canPickMonths);
+                } else if (freq === "Quarterly" || freq === "Semi-Annually") {
+                    if (paymentOrderContainer) paymentOrderContainer.style.display = "flex";
+                    if (!isAdmin && !isRegistrar) {
+                        paymentOrder?.setAttribute("disabled", "true");
+                    } else {
+                        paymentOrder?.removeAttribute("disabled");
+                    }
+                } else {
+                    // Any other frequency has no month selection, so clear the ticks
+                    // to avoid paying a month that is not being billed.
+                    paymentMonthInputs.forEach(input => { input.checked = false; });
+                }
+
+                // Hide Payable/Discount/Penalty for non ADMIN/REGISTRAR
+                if (!isAdmin && !isRegistrar) {
+                    if (payableAmountContainer) payableAmountContainer.style.display = "none";
+                    if (discountAmountContainer) discountAmountContainer.style.display = "none";
+                    if (penaltyAmountContainer) penaltyAmountContainer.style.display = "none";
+                } else {
+                    if (payableAmountContainer) payableAmountContainer.style.display = "block";
+                    if (discountAmountContainer) discountAmountContainer.style.display = "block";
+                    if (penaltyAmountContainer) penaltyAmountContainer.style.display = "block";
+                }
+            }
+
+            // Run once when user data is ready
+            toggleByFrequency();
+
+            // Run whenever frequency changes
+            frequencyField?.addEventListener("change", toggleByFrequency);
+        });
+        </script>
+    </body>
+</html>

@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="zxx">
+    <head>
+        <script src="assets/js/auth.js"></script>
+        <script src="assets/js/alert.js"></script>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+        <link rel="stylesheet" href="assets/css/sidebar-menu.css">
+        <link rel="stylesheet" href="assets/css/simplebar.css">
+        <link rel="stylesheet" href="assets/css/prism.css">
+        <link rel="stylesheet" href="assets/css/quill.snow.css">
+        <link rel="stylesheet" href="assets/css/remixicon.css">
+        <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+        <link rel="stylesheet" href="assets/css/jsvectormap.min.css">
+        <link rel="stylesheet" href="assets/css/style.css">
+
+        <style>
+            .employee-picker-shell {
+                border: 1px solid #d8e2f1;
+                border-radius: 14px;
+                background:
+                    radial-gradient(circle at 2% 2%, rgba(34, 197, 94, 0.12), rgba(34, 197, 94, 0) 38%),
+                    radial-gradient(circle at 98% 98%, rgba(59, 130, 246, 0.12), rgba(59, 130, 246, 0) 40%),
+                    #f8fbff;
+                padding: 12px;
+            }
+
+            .employee-picker-topbar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                margin-bottom: 10px;
+                flex-wrap: wrap;
+            }
+
+            .employee-picker-count {
+                font-size: 13px;
+                color: #334155;
+                background: #ffffff;
+                border: 1px solid #d8e2f1;
+                border-radius: 999px;
+                padding: 6px 10px;
+                font-weight: 600;
+            }
+
+            .employee-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                gap: 12px;
+                max-height: 340px;
+                overflow-y: auto;
+                padding: 2px;
+            }
+
+            .employee-card {
+                position: relative;
+                display: block;
+                border: 1px solid #dbe7f5;
+                border-radius: 14px;
+                background: #ffffff;
+                padding: 12px;
+                transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+                cursor: pointer;
+            }
+
+            .employee-card:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+                border-color: #96b5df;
+            }
+
+            .employee-card.is-selected {
+                border-color: #2f8fe8;
+                box-shadow: 0 0 0 2px rgba(47, 143, 232, 0.15);
+            }
+
+            .employee-card-head {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 10px;
+            }
+
+            .employee-id-badge {
+                font-size: 12px;
+                color: #475569;
+                background: #f1f5f9;
+                border-radius: 999px;
+                padding: 3px 10px;
+                white-space: nowrap;
+            }
+
+            .employee-name {
+                margin: 0;
+                color: #0f172a;
+                font-size: 15px;
+                font-weight: 700;
+                line-height: 1.2;
+            }
+
+            .employee-role {
+                display: inline-block;
+                margin-top: 5px;
+                font-size: 12px;
+                font-weight: 600;
+                color: #1d4ed8;
+                background: #dbeafe;
+                border-radius: 999px;
+                padding: 3px 9px;
+            }
+
+            .employee-money-row {
+                margin-top: 10px;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+
+            .employee-money-chip {
+                background: #f8fafc;
+                border: 1px solid #e2e8f0;
+                border-radius: 10px;
+                padding: 8px;
+            }
+
+            .employee-money-label {
+                display: block;
+                font-size: 11px;
+                color: #64748b;
+                margin-bottom: 2px;
+            }
+
+            .employee-money-value {
+                font-size: 13px;
+                font-weight: 700;
+                color: #0f172a;
+            }
+
+            .employee-checkbox-wrap {
+                display: flex;
+                justify-content: flex-end;
+                margin-top: 10px;
+            }
+
+            .employee-checkbox-wrap .form-check-input {
+                width: 1.1rem;
+                height: 1.1rem;
+                border-width: 2px;
+                cursor: pointer;
+            }
+/* ===== Payroll Records List Enhancements (mirrors billing-statement-list) ===== */
+            .stat-card {
+                background: #fff;
+                border: 1px solid #eef1f6;
+                box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+                transition: transform .2s ease, box-shadow .2s ease;
+            }
+            .stat-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+            .stat-icon { width: 46px; height: 46px; color: #fff; flex-shrink: 0; }
+            .stat-icon i { font-size: 22px; }
+            .stat-icon-blue   { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+            .stat-icon-green  { background: linear-gradient(135deg, #22c55e, #16a34a); }
+            .stat-icon-red    { background: linear-gradient(135deg, #f97316, #ea580c); }
+            .stat-icon-purple { background: linear-gradient(135deg, #a855f7, #9333ea); }
+            .stat-label { font-size: 13px; color: #64748b; display: block; }
+            .stat-value { font-size: 20px; font-weight: 700; color: #1e293b; }
+
+            /* Search toolbar */
+            .table-src-form-enhanced .search-prefix {
+                position: absolute; top: 50%; left: 14px; transform: translateY(-50%);
+                color: #94a3b8; font-size: 20px; z-index: 2;
+            }
+            .table-src-form-enhanced input:focus { border-color: #3b5bfd; box-shadow: 0 0 0 .2rem rgba(59, 91, 253, .12); }
+
+            /* Table shell */
+            .billing-table thead th {
+                background: #f8fafc; color: #475569; text-transform: uppercase;
+                font-size: 12px; letter-spacing: .3px; padding-top: 14px; padding-bottom: 14px; white-space: nowrap;
+            }
+            .billing-row { transition: background .15s ease; }
+            .billing-row:hover { background: #f8faff; }
+
+            /* Salary-type badge */
+            .payroll-type-badge {
+                display: inline-flex; align-items: center; gap: 5px;
+                font-size: 12.5px; font-weight: 600; padding: 5px 11px;
+                border-radius: 30px; white-space: nowrap;
+            }
+            .payroll-type-badge i { font-size: 14px; }
+            .badge-pay-primary { background: #dbeafe; color: #1d4ed8; }
+            .badge-pay-info    { background: #cffafe; color: #0e7490; }
+            .badge-pay-purple  { background: #ede9fe; color: #7c3aed; }
+            .badge-pay-success { background: #dcfce7; color: #15803d; }
+            .badge-pay-default { background: #f1f5f9; color: #475569; }
+
+            /* Status badge */
+            .status-badge {
+                display: inline-flex; align-items: center; gap: 5px;
+                font-size: 12.5px; font-weight: 600; padding: 4px 9px;
+                border-radius: 6px; white-space: nowrap;
+            }
+            .status-badge .status-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+            .status-badge-set     { background: #dcfce7; color: #15803d; }
+            .status-badge-pending { background: #fef3c7; color: #b45309; }
+
+            /* Count chip + amounts + pay period */
+            .freq-chip { background: #f1f5f9; color: #475569; font-size: 12.5px; font-weight: 500; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+            .amount-pr { font-weight: 700; color: #0f172a; font-size: 15px; white-space: nowrap; }
+            .pay-period-text { color: #64748b; font-size: 12.5px; line-height: 1.35; max-width: 180px; }
+        /* Action buttons */
+            .action-btn {
+                border: none; background: #f1f5f9; width: 32px; height: 32px;
+                display: inline-flex; align-items: center; justify-content: center;
+                border-radius: 8px; color: #64748b; transition: all .15s ease;
+            }
+            .action-btn i { font-size: 16px; }
+            .action-btn:hover { color: #fff; }
+            .action-view:hover   { background: #3b5bfd; }
+            .action-delete:hover { background: #dc2626; }
+
+            /* Empty state */
+            .empty-state i { font-size: 52px; color: #cbd5e1; }
+
+            /* Pagination */
+            .custom-pagination .pagination { flex-wrap: wrap; }
+            .custom-pagination .page-link {
+                height: 34px; min-width: 34px; padding: 0 10px;
+                display: inline-flex; align-items: center; justify-content: center;
+                border: 1px solid #e2e8f0; color: #475569; background: #fff;
+                border-radius: 8px; margin: 0 2px; font-size: 13px;
+            }
+            .custom-pagination .page-link.icon { width: 34px; padding: 0; }
+            .custom-pagination .page-link:hover { border-color: #0f172a; background: #0f172a; color: #fff; }
+            .payroll-pagination-bar .page-item.is-disabled .page-link {
+                opacity: .45;
+                cursor: not-allowed;
+                pointer-events: none;
+            }
+            .payroll-records-toolbar {
+                min-height: 76px;
+                padding: 18px 20px;
+                gap: 18px;
+            }
+            .payroll-records-toolbar .table-src-form-enhanced {
+                display: flex;
+                align-items: center;
+                flex: 1 1 360px;
+                min-width: 0;
+                gap: 12px;
+                margin-left: 0;
+            }
+            .payroll-records-toolbar .table-src-form-enhanced input {
+                flex: 1 1 240px;
+                width: auto;
+                max-width: 420px;
+            }
+            .payroll-records-toolbar .table-src-form-enhanced label { margin-left: 0 !important; white-space: nowrap; }
+            .payroll-records-toolbar .table-src-form-enhanced input,
+            #generateSalaryType, #generatePaymentDate { height:55px; min-height:55px; box-sizing:border-box; font-size:16px; }
+            #payrollRecordsYearFilter { height: 55px; min-height: 55px; box-sizing: border-box; width: 120px; min-width: 120px; }
+            .generate-payroll-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+            .pay-period-heading-value { padding:9px 14px; border-radius:9px; background:#eaf5ff; color:#1d6fd1; font-size:15px; font-weight:600; }
+            .pay-period-heading-value[hidden] { display:none !important; }
+            body[data-theme="dark"] .pay-period-heading-value { background:#263241; color:#93c5fd; }
+            .payroll-records-toolbar h4 { flex: 0 0 auto; }
+            .employee-picker-heading > label { display:inline-flex; align-items:center; min-height:40px; }
+            .employee-picker-actions > * { height:40px; min-height:40px; box-sizing:border-box; display:inline-flex; align-items:center; }
+            #generatePayrollBtn, #publishPayslipBtn { height:40px; min-height:40px; box-sizing:border-box; display:inline-flex; align-items:center; }
+            .employee-picker-count { min-height:40px; display:inline-flex; align-items:center; box-sizing:border-box; }
+            .payroll-records-card { margin-top: 18px; }
+            .payroll-pagination-bar {
+                padding: 16px 20px;
+                gap: 14px;
+                background: #f8fafc;
+            }
+            .payroll-pagination-bar .custom-pagination .pagination { align-items: center; gap: 8px; }
+            .payroll-pagination-bar .custom-pagination .page-link { margin: 0; }
+            .payroll-pagination-bar .custom-pagination .page-item { display: flex; align-items: center; }
+            .payroll-pagination-bar .custom-pagination .page-link.icon {
+                width: 36px;
+                min-width: 36px;
+                height: 36px;
+                border-radius: 8px;
+            }
+            .payroll-pagination-bar .custom-pagination .page-link:disabled {
+                opacity: .45;
+                cursor: not-allowed;
+                background: #f1f5f9;
+                color: #64748b;
+            }
+            .payroll-page-indicator {
+                min-width: 78px;
+                height: 36px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0 10px;
+                color: #475569;
+                font-size: 13px;
+                font-weight: 500;
+                white-space: nowrap;
+            }
+
+            /* Dark theme */
+            body[data-theme="dark"] .stat-card { background: #1b232d; border-color: rgba(255,255,255,.12); }
+            body[data-theme="dark"] .payroll-heading-card { background: #1b232d !important; border-color: rgba(255,255,255,.12) !important; }
+            body[data-theme="dark"] .payroll-heading-title { color: #f8fafc; }
+            body[data-theme="dark"] .payroll-heading-subtitle { color: #cbd5e1 !important; }
+            body[data-theme="dark"] .payroll-heading-breadcrumb { background:#263241 !important; border-color:rgba(255,255,255,.14) !important; }
+            body[data-theme="dark"] .payroll-heading-breadcrumb .breadcrumb-item a,
+            body[data-theme="dark"] .payroll-heading-breadcrumb .breadcrumb-item span { color:#dbe5ef !important; }
+            body[data-theme="dark"] .stat-label { color: #b8c8d8; }
+            body[data-theme="dark"] .stat-value { color: #f8fafc; }
+            body[data-theme="dark"] #payslipResult .alert-success {
+                background: #173a2a !important;
+                border-color: #256044 !important;
+                color: #d1fae5 !important;
+            }
+            body[data-theme="dark"] .billing-table thead th { background: #131920; color: #f8fafc; border-color: rgba(255,255,255,.12); }
+            body[data-theme="dark"] .billing-table tbody td { background: #1b232d !important; color: #e2e8f0 !important; border-color: rgba(255,255,255,.08); }
+            body[data-theme="dark"] .billing-table tbody tr:hover td { background: #293746 !important; }
+            body[data-theme="dark"] .billing-table tbody .amount-pr, body[data-theme="dark"] .billing-table tbody .pay-period-text { color: #f8fafc !important; }
+            body[data-theme="dark"] #pendingDrafts .table thead th { background: #131920; color: #f8fafc; border-color: rgba(255,255,255,.12); }
+            body[data-theme="dark"] #pendingDrafts .table tbody td { background: #1b232d !important; color: #e2e8f0 !important; border-color: rgba(255,255,255,.08); }
+            body[data-theme="dark"] #pendingDrafts .table tbody tr:hover td { background: #293746 !important; }
+            body[data-theme="dark"] .badge-pay-primary { background: #1d3a6d; color: #7db3ff; }
+            body[data-theme="dark"] .badge-pay-info    { background: #164e63; color: #6ee7ff; }
+            body[data-theme="dark"] .badge-pay-purple  { background: #3b2f6d; color: #c4b5fd; }
+            body[data-theme="dark"] .badge-pay-default { background: #263241; color: #cbd5e1; }
+            body[data-theme="dark"] .freq-chip { background: #263241; color: #dbeafe; }
+            body[data-theme="dark"] .status-badge-set     { background: #173a2a; color: #4ade80; }
+            body[data-theme="dark"] .status-badge-pending { background: #3a2f14; color: #fbbf24; }
+            body[data-theme="dark"] .action-btn { background: #263241; color: #cbd5e1; }
+            body[data-theme="dark"] .custom-pagination .page-link { border-color: rgba(255,255,255,.12); background: #1b232d !important; color: #cbd5e1; }
+            body[data-theme="dark"] .payroll-pagination-bar { background: #131920 !important; border-color: rgba(255,255,255,.12) !important; }
+            body[data-theme="dark"] .payroll-pagination-bar .custom-pagination .page-link:disabled { background: #263241 !important; color: #94a3b8; }
+            body[data-theme="dark"] .payroll-page-indicator { color: #cbd5e1; }
+            body[data-theme="dark"] .employee-picker-shell {
+                border-color: #344355;
+                background:
+                    radial-gradient(circle at 2% 2%, rgba(34, 197, 94, .08), rgba(34, 197, 94, 0) 38%),
+                    radial-gradient(circle at 98% 98%, rgba(59, 130, 246, .1), rgba(59, 130, 246, 0) 40%),
+                    #151c24;
+            }
+            body[data-theme="dark"] .employee-picker-topbar p,
+            body[data-theme="dark"] .employee-picker-shell + p { color: #aebdcd !important; }
+            body[data-theme="dark"] .employee-picker-count {
+                border-color: #3b4a5c;
+                background: #202a35;
+                color: #dbe5ef;
+            }
+            body[data-theme="dark"] .employee-card {
+                border-color: #344355;
+                background: #1b232d;
+            }
+            body[data-theme="dark"] .employee-card:hover {
+                border-color: #4f79ad;
+                background: #202a35;
+                box-shadow: 0 10px 24px rgba(0, 0, 0, .24);
+            }
+            body[data-theme="dark"] .employee-card.is-selected {
+                border-color: #60a5fa;
+                background: #1d2b3a;
+                box-shadow: 0 0 0 2px rgba(96, 165, 250, .18);
+            }
+            body[data-theme="dark"] .employee-name { color: #f8fafc !important; }
+            body[data-theme="dark"] .employee-id-badge {
+                background: #293544;
+                color: #cbd5e1;
+            }
+            body[data-theme="dark"] .employee-role {
+                background: rgba(59, 130, 246, .18);
+                color: #93c5fd;
+            }
+            body[data-theme="dark"] .employee-money-chip {
+                border-color: #3a4859;
+                background: #151c24;
+            }
+            body[data-theme="dark"] .employee-money-label { color: #9fb0c2; }
+            body[data-theme="dark"] .employee-money-value { color: #f8fafc; }
+            body[data-theme="dark"] .employee-checkbox-wrap .form-check-input {
+                border-color: #64748b;
+                background-color: #151c24;
+            }
+            body[data-theme="dark"] .employee-checkbox-wrap .form-check-input:checked {
+                border-color: #3b82f6;
+                background-color: #3b82f6;
+            }
+            body[data-theme="dark"] .employee-grid { scrollbar-color: #64748b #202a35; }
+            body[data-theme="dark"] .employee-grid::-webkit-scrollbar-track { background: #202a35; }
+            body[data-theme="dark"] .employee-grid::-webkit-scrollbar-thumb {
+                border: 2px solid #202a35;
+                border-radius: 999px;
+                background: #64748b;
+            }
+            @media (max-width: 575px) {
+                .payroll-records-toolbar,
+                .payroll-pagination-bar { align-items: stretch !important; }
+                .payroll-records-toolbar h4 { text-align: left; }
+                .payroll-records-toolbar .table-src-form-enhanced { flex-wrap: wrap; }
+                .payroll-records-toolbar .table-src-form-enhanced input { flex-basis: 100%; max-width: none; }
+                .payroll-pagination-bar { flex-direction: column; }
+            }
+            body[data-theme="dark"] .payroll-page-breadcrumb,
+            body[sidebar-dark-light-data-theme="sidebar-dark"] .payroll-page-breadcrumb {
+                background: #263241 !important;
+                border: 0 !important;
+                box-shadow: none !important;
+            }
+            body[data-theme="dark"] .payroll-page-breadcrumb .breadcrumb-item,
+            body[data-theme="dark"] .payroll-page-breadcrumb .breadcrumb-item span,
+            body[data-theme="dark"] .payroll-page-breadcrumb .breadcrumb-item a,
+            body[sidebar-dark-light-data-theme="sidebar-dark"] .payroll-page-breadcrumb .breadcrumb-item,
+            body[sidebar-dark-light-data-theme="sidebar-dark"] .payroll-page-breadcrumb .breadcrumb-item span,
+            body[sidebar-dark-light-data-theme="sidebar-dark"] .payroll-page-breadcrumb .breadcrumb-item a {
+                color: #0f9d8a !important;
+            }
+            body[data-theme="dark"] .payroll-page-breadcrumb .breadcrumb-item + .breadcrumb-item::before,
+            body[sidebar-dark-light-data-theme="sidebar-dark"] .payroll-page-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+                color: #8fa0b2 !important;
+            }
+        </style>
+
+        <link rel="icon" type="image/png" href="assets/images/logo-icon3.png">
+        <title>St. Cyr Academy - Student Management System</title>
+    </head>
+    <body class="bg-body-bg">
+
+        <div class="preloader" id="preloader">
+            <div class="preloader">
+                <div class="waviy position-relative">
+                    <span class="d-inline-block">S</span>
+                    <span class="d-inline-block">M</span>
+                    <span class="d-inline-block">S</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar-area" id="sidebar-area">
+            <div class="logo position-relative d-flex align-items-center justify-content-between">
+                <a href="student-list.html" class="d-block text-decoration-none position-relative">
+                    <img src="assets/images/logo-icon.png" alt="logo-icon">
+                    <span class="logo-text text-secondary fw-semibold">SMS</span>
+                </a>
+                <button class="sidebar-burger-menu-close bg-transparent py-3 border-0 opacity-0 z-n1 position-absolute top-50 end-0 translate-middle-y" id="sidebar-burger-menu-close">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(45deg);"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(-45deg);"></span>
+                </button>
+                <button class="sidebar-burger-menu bg-transparent p-0 border-0" id="sidebar-burger-menu">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                </button>
+            </div>
+
+            <aside id="layout-menu" class="layout-menu menu-vertical menu active" data-simplebar>
+                <div class="menu-inner"></div>
+            </aside>
+        </div>
+
+        <div class="container-fluid">
+            <div class="main-content d-flex flex-column">
+                <header class="header-area bg-white mb-4 rounded-10 border border-white" id="header-area">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="left-header-content">
+                                <ul class="d-flex align-items-center ps-0 mb-0 list-unstyled justify-content-center justify-content-md-start">
+                                    <li class="d-xl-none">
+                                        <button class="header-burger-menu bg-transparent p-0 border-0 position-relative top-3" id="header-burger-menu">
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <form class="src-form position-relative">
+                                            <div class="brand-lockup" aria-label="ST. CYR ACADEMY School Management System"><span class="brand-mark">SCA</span><span class="brand-copy"><strong>ST. CYR ACADEMY</strong><small>School Management System</small></span></div>
+                                            <div class="src-btn position-absolute top-50 start-0 translate-middle-y bg-transparent p-0 border-0"></div>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6" id="navMenu"></div>
+                    </div>
+                </header>
+
+                <div class="main-content-container overflow-hidden">
+                    <div class="card bg-white rounded-10 border border-white mb-4 overflow-hidden payroll-heading-card">
+                        <div class="card-body p-20 d-flex flex-wrap align-items-center justify-content-between gap-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="d-flex align-items-center justify-content-center rounded-10 flex-shrink-0" style="width:54px;height:54px;background:rgba(47,143,232,.12);">
+                                    <i class="ri-wallet-3-line fs-24 text-primary"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fs-18 fw-semibold mb-1 payroll-heading-title">Payroll</h5>
+                                    <span class="fs-14 text-secondary payroll-heading-subtitle">Manage and generate payroll records</span>
+                                </div>
+                            </div>
+
+                            <nav class="payroll-page-breadcrumb payroll-heading-breadcrumb" style="flex-shrink:0;padding:10px 16px;border-radius:999px;background:#f4f7fb;" aria-label="breadcrumb">
+                                <ol class="breadcrumb align-items-center mb-0 lh-1">
+                                    <li class="breadcrumb-item active" aria-current="page">
+                                        <a href="payroll.html" class="text-decoration-none text-primary">Payroll</a>
+                                    </li>
+                                    <li class="breadcrumb-item active" aria-current="page">
+                                        <span class="text-secondary">Payroll</span>
+                                    </li>
+                                </ol>
+                            </nav>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="card bg-white p-20 rounded-10 border border-white mb-4">
+                                <div class="generate-payroll-heading mb-3">
+                                    <h4 class="fs-18 fw-medium mb-0">Generate Payroll (Payslip)</h4>
+                                    <span id="payPeriodLabel" class="pay-period-heading-value" hidden></span>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="label fs-16 mb-2" for="generateSalaryType">Salary Type</label>
+                                            <select class="form-select form-control" id="generateSalaryType">
+                                                <option value="Bi-Weekly" selected>Bi-Weekly</option>
+                                                <option value="Monthly">Monthly</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="label fs-16 mb-2" for="generatePaymentDate">Payment Date</label>
+                                            <input type="date" class="form-control" id="generatePaymentDate">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center mb-2 employee-picker-heading">
+                                    <label class="label fs-16 mb-0">Employees</label>
+                                    <div class="d-flex gap-2 employee-picker-actions">
+                                        <span class="badge bg-info align-self-center">Employee Only</span>
+                                        <a href="payroll-employees.html" class="btn btn-sm btn-outline-secondary">Manage Compensation</a>
+                                        <a href="payroll-credit-debit.html" class="btn btn-sm btn-outline-secondary">Manage Credit/Debit</a>
+                                        <button type="button" class="btn btn-sm btn-outline-primary" id="toggleSelectAllEmployees">Select All</button>
+                                    </div>
+                                </div>
+                                <div class="employee-picker-shell">
+                                    <div class="employee-picker-topbar">
+                                        <p class="text-muted fs-13 mb-0">Tap cards to include employees in this payroll run.</p>
+                                        <span class="employee-picker-count" id="selectedEmployeesCount">0 selected</span>
+                                    </div>
+                                    <div class="employee-grid" id="employeeList">
+                                        <p class="text-muted mb-0">Loading employees...</p>
+                                    </div>
+                                </div>
+                                <p class="text-muted fs-13 mt-2 mb-0">Only active users with <strong>isEmployee = true</strong> are shown here.</p>
+
+                                <div class="mt-3 d-flex gap-2 flex-wrap align-items-center">
+                                    <button type="button" class="btn btn-primary text-white" id="generatePayrollBtn">Create Payroll</button>
+                                    <button type="button" class="btn btn-success text-white" id="publishPayslipBtn" disabled>Generate Payslip</button>
+                                    <span id="generateStatus" class="align-self-center fs-14 text-muted"></span>
+                                </div>
+                                <p class="text-muted fs-13 mt-2 mb-0">
+                                    <strong>Create Payroll</strong> computes and stores the run as a draft that employees cannot see yet.
+                                    <strong>Generate Payslip</strong> releases the drafted payslips so employees can view them.
+                                </p>
+
+                                <div class="mt-3">
+                                    <h6 class="mb-2">Pending Drafts</h6>
+                                    <p class="text-muted fs-13 mb-2">
+                                        Drafts waiting to be released. You can publish any of these at any time,
+                                        even if they were created in an earlier session.
+                                    </p>
+                                    <div id="pendingDrafts">
+                                        <p class="text-muted fs-13 mb-0">Loading pending drafts...</p>
+                                    </div>
+                                </div>
+
+                                <div class="mt-3" id="payslipResult"></div>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-sm-6 col-xl-3">
+                                    <div class="stat-card rounded-3 p-3 d-flex align-items-center gap-3">
+                                        <div class="stat-icon stat-icon-blue rounded-3 d-flex align-items-center justify-content-center">
+                                            <i class="ri-stack-line"></i>
+                                        </div>
+                                        <div>
+                                            <span class="stat-label">Payroll Records</span>
+                                            <h4 class="stat-value mb-0" id="statTotal">0</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 col-xl-3">
+                                    <div class="stat-card rounded-3 p-3 d-flex align-items-center gap-3">
+                                        <div class="stat-icon stat-icon-green rounded-3 d-flex align-items-center justify-content-center">
+                                            <i class="ri-money-dollar-circle-line"></i>
+                                        </div>
+                                        <div>
+                                            <span class="stat-label">Total Gross Pay</span>
+                                            <h4 class="stat-value mb-0" id="statGross">$0.00</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 col-xl-3">
+                                    <div class="stat-card rounded-3 p-3 d-flex align-items-center gap-3">
+                                        <div class="stat-icon stat-icon-purple rounded-3 d-flex align-items-center justify-content-center">
+                                            <i class="ri-wallet-3-line"></i>
+                                        </div>
+                                        <div>
+                                            <span class="stat-label">Total Net Pay</span>
+                                            <h4 class="stat-value mb-0" id="statNet">$0.00</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 col-xl-3">
+                                    <div class="stat-card rounded-3 p-3 d-flex align-items-center gap-3">
+                                        <div class="stat-icon stat-icon-red rounded-3 d-flex align-items-center justify-content-center">
+                                            <i class="ri-file-list-3-line"></i>
+                                        </div>
+                                        <div>
+                                            <span class="stat-label">Total Deductions</span>
+                                            <h4 class="stat-value mb-0" id="statDeduct">$0.00</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card bg-white rounded-10 border border-white mb-4 shadow-sm payroll-records-card">
+                                <div class="d-flex justify-content-between align-items-center flex-wrap border-bottom payroll-records-toolbar">
+                                    <form class="table-src-form position-relative m-0 table-src-form-enhanced" onsubmit="return false;">
+                                        <i class="ri-search-line search-prefix"></i>
+                                        <input type="text" id="searchInput" class="form-control w-350 ps-5" placeholder="Search salary type, date, or pay period...">
+                                        <label for="payrollRecordsYearFilter" class="mb-0 ms-3 fw-medium text-secondary">Year</label>
+                                        <select id="payrollRecordsYearFilter" class="form-select" aria-label="Filter by year">
+                                            <option value="2026" selected>2026</option>
+                                            <option value="2027">2027</option>
+                                            <option value="2028">2028</option>
+                                        </select>
+                                    </form>
+                                    <h4 class="fs-18 fw-medium mb-0">Payroll Records</h4>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table align-middle mb-0 billing-table">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col" class="fw-medium">Salary Type</th>
+                                                <th scope="col" class="fw-medium">Payment Date</th>
+                                                <th scope="col" class="fw-medium">Pay Period</th>
+                                                <th scope="col" class="fw-medium text-center">Employees</th>
+                                                <th scope="col" class="fw-medium text-end">Total Gross Pay</th>
+                                                <th scope="col" class="fw-medium text-end">Total Net Pay</th>
+                                                <th scope="col" class="fw-medium text-center">Status</th>
+                                                <th scope="col" class="fw-medium text-end">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="payrollTableBody">
+                                            <tr>
+                                                <td colspan="8" class="text-center p-20 text-muted">Loading payroll records...</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="d-flex justify-content-center justify-content-sm-between align-items-center text-center flex-wrap payroll-pagination-bar border-top">
+                                    <span class="fs-15 text-secondary" id="paginationInfo">Showing 0 entries</span>
+                                    <nav class="custom-pagination" aria-label="Payroll records pages">
+                                        <ul class="pagination mb-0 justify-content-center" id="payrollPaginationPages"></ul>
+                                    </nav>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-grow-1"></div>
+
+                <footer class="footer-area bg-white text-center rounded-10 rounded-bottom-0">
+                    <p class="fs-16 text-body">© <span class="text-secondary">School Management System</span> is Owned by <a href="https://stcyracademy.cloud/" target="_blank" class="text-decoration-none text-primary">St. Cyr Academy</a></p>
+                </footer>
+            </div>
+        </div>
+
+        <button class="btn btn-primary theme-settings-btn p-0 position-fixed z-2 text-center rounded-circle" style="bottom: 24px; right: 24px; width: 56px; height: 56px; line-height: 54px;" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling">
+            <i class="text-white ri-settings-3-fill fs-28" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Click On Theme Settings"></i>
+        </button>
+
+        <div class="offcanvas offcanvas-end bg-white border-0" data-bs-scroll="true" data-bs-backdrop="true" tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel" style="box-shadow: 0 4px 20px #2f8fe812 !important; max-width: 300px;">
+            <div class="offcanvas-header bg-light p-20">
+                <h5 class="offcanvas-title fs-18 fw-medium" id="offcanvasScrollingLabel">Configuration Panel</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body p-0 overflow-hidden">
+                <div class="last-child-none" style="max-height: 858px;" data-simplebar>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">RTL Mode</h4>
+                        <div class="rtl-btn">
+                            <label id="switch">
+                                <input type="checkbox" onchange="toggleTheme()" class="toggle-switch rtl-switch" id="slider">
+                            </label>
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Only Sidebar Dark</h4>
+                        <div class="sidebar-light-dark" id="sidebar-light-dark">
+                            <input type="checkbox" class="toggle-switch sidebar-dark-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Only Header Dark</h4>
+                        <div class="header-light-dark" id="header-light-dark">
+                            <input type="checkbox" class="toggle-switch header-dark-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Right Sidebar</h4>
+                        <div class="right-sidebar" id="right-sidebar">
+                            <input type="checkbox" class="toggle-switch right-sidebar-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Hide Sidebar</h4>
+                        <div class="icon-sidebar" id="icon-sidebar">
+                            <input type="checkbox" class="toggle-switch icon-sidebar-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Bordered Card</h4>
+                        <div class="card-border" id="card-border">
+                            <input type="checkbox" class="toggle-switch border-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Card Border Radius</h4>
+                        <div class="card-radius-square" id="card-radius-square">
+                            <input type="checkbox" class="toggle-switch border-radius-switch">
+                        </div>
+                    </div>
+
+                    <div class="p-20 border-bottom child">
+                        <a href="#" class="btn btn-primary text-white">SMS</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drift Options Modal: shown when a publish is blocked because the
+             figures changed after drafting. Offers force-publish, re-draft, or
+             leave untouched in a single dialog (smsConfirm is binary only). -->
+        <div class="modal fade" id="publishDriftModal" tabindex="-1" aria-labelledby="publishDriftModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" style="max-width: 560px;">
+                <div class="modal-content bg-white rounded-10">
+                    <div class="modal-header border-border-color-40 p-20">
+                        <h5 class="modal-title fs-16 fw-semibold" id="publishDriftModalLabel">Figures Changed</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-20">
+                        <p class="fs-14 mb-2">
+                            These figures no longer match the current salary data, so releasing them
+                            would show employees amounts different from the draft you reviewed:
+                        </p>
+                        <p class="fs-14 fw-medium text-danger mb-3" id="driftEmployeeNames"></p>
+                        <ul class="fs-13 text-muted mb-0 ps-4">
+                            <li class="mb-1"><strong>Force Publish</strong> releases the drafted amounts exactly as they are, even though they no longer match current data.</li>
+                            <li class="mb-1"><strong>Re-create Draft</strong> discards this release and runs Create Payroll again with current data. (The old drafts are not removed automatically.)</li>
+                            <li><strong>Leave Untouched</strong> closes this dialog and keeps the drafts as they are.</li>
+                        </ul>
+                    </div>
+                    <div class="modal-footer border-border-color-40 p-20 d-flex flex-wrap gap-2">
+                        <button type="button" class="btn btn-outline-secondary fs-14" data-bs-dismiss="modal">Leave Untouched</button>
+                        <button type="button" class="btn btn-primary text-white fs-14" id="driftRedraftBtn">Re-create Draft</button>
+                        <button type="button" class="btn btn-danger text-white fs-14" id="driftForceBtn">Force Publish</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <script src="assets/js/sidebar-menu.js"></script>
+        <script src="assets/js/quill.min.js"></script>
+        <script src="assets/js/data-table.js"></script>
+        <script src="assets/js/prism.js"></script>
+        <script src="assets/js/clipboard.min.js"></script>
+        <script src="assets/js/simplebar.min.js"></script>
+        <script src="assets/js/apexcharts.min.js"></script>
+        <script src="assets/js/echarts.min.js"></script>
+        <script src="assets/js/swiper-bundle.min.js"></script>
+        <script src="assets/js/fullcalendar.main.js"></script>
+        <script src="assets/js/jsvectormap.min.js"></script>
+        <script src="assets/js/world-merc.js"></script>
+        <script src="assets/js/custom/apexcharts.js"></script>
+        <script src="assets/js/custom/echarts.js"></script>
+        <script src="assets/js/custom/maps.js"></script>
+        <script src="assets/js/custom/custom.js"></script>
+        <script>
+            let currentPage = 0;
+            let totalPages = 0;
+            const pageSize = 10;
+            let searchDebounce;
+
+            const searchInput = document.getElementById("searchInput");
+            const payrollRecordsYearFilter = document.getElementById("payrollRecordsYearFilter");
+            const tableBody = document.getElementById("payrollTableBody");
+            const paginationInfo = document.getElementById("paginationInfo");
+            const payrollPaginationPages = document.getElementById("payrollPaginationPages");
+            const statTotal = document.getElementById("statTotal");
+            const statGross = document.getElementById("statGross");
+            const statNet = document.getElementById("statNet");
+            const statDeduct = document.getElementById("statDeduct");
+            const employeeList = document.getElementById("employeeList");
+            const toggleSelectAllEmployeesBtn = document.getElementById("toggleSelectAllEmployees");
+            const selectedEmployeesCount = document.getElementById("selectedEmployeesCount");
+            const generatePayrollBtn = document.getElementById("generatePayrollBtn");
+            const publishPayslipBtn = document.getElementById("publishPayslipBtn");
+            const generateStatus = document.getElementById("generateStatus");
+            const payslipResult = document.getElementById("payslipResult");
+            const generateSalaryType = document.getElementById("generateSalaryType");
+            const generatePaymentDate = document.getElementById("generatePaymentDate");
+            const payPeriodLabel = document.getElementById("payPeriodLabel");
+            const pendingDrafts = document.getElementById("pendingDrafts");
+
+            let employees = [];
+            let employeesSelectAll = false;
+            let autoPayrollDeduction = true;
+
+            document.addEventListener("userReady", async () => {
+                const today = new Date().toISOString().split("T")[0];
+                generateSalaryType.value = "Bi-Weekly";
+                if (!generatePaymentDate.value) {
+                    generatePaymentDate.value = today;
+                }
+
+                updatePayPeriodLabel();
+
+                await loadConfig();
+                loadEmployees();
+                loadPayroll(0);
+                loadPendingDrafts();
+            });
+
+            generateSalaryType.addEventListener("change", () => {
+                updatePayPeriodLabel();
+            });
+
+            generatePaymentDate.addEventListener("change", () => {
+                updatePayPeriodLabel();
+            });
+
+            searchInput.addEventListener("input", () => {
+                clearTimeout(searchDebounce);
+                searchDebounce = setTimeout(() => {
+                    loadPayroll(0);
+                }, 300);
+            });
+
+            payrollRecordsYearFilter.addEventListener("change", () => {
+                clearTimeout(searchDebounce);
+                searchDebounce = setTimeout(() => {
+                    loadPayroll(0);
+                }, 300);
+            });
+
+            toggleSelectAllEmployeesBtn.addEventListener("click", () => {
+                employeesSelectAll = !employeesSelectAll;
+                document.querySelectorAll(".employee-select").forEach((checkbox) => {
+                    checkbox.checked = employeesSelectAll;
+                    const card = checkbox.closest(".employee-card");
+                    if (card) {
+                        card.classList.toggle("is-selected", checkbox.checked);
+                    }
+                });
+                toggleSelectAllEmployeesBtn.textContent = employeesSelectAll ? "Clear All" : "Select All";
+                updateSelectedEmployeesCount();
+            });
+
+            employeeList.addEventListener("change", (event) => {
+                const target = event.target;
+                if (!target.classList.contains("employee-select")) {
+                    return;
+                }
+
+                const card = target.closest(".employee-card");
+                if (card) {
+                    card.classList.toggle("is-selected", target.checked);
+                }
+
+                const total = document.querySelectorAll(".employee-select").length;
+                const checked = document.querySelectorAll(".employee-select:checked").length;
+                employeesSelectAll = total > 0 && checked === total;
+                toggleSelectAllEmployeesBtn.textContent = employeesSelectAll ? "Clear All" : "Select All";
+                updateSelectedEmployeesCount();
+            });
+
+            generatePayrollBtn.addEventListener("click", async () => {
+                const employeeIds = getSelectedEmployeeIds();
+
+                const payload = {
+                    employeeIds,
+                    salaryType: generateSalaryType.value,
+                    paymentDate: generatePaymentDate.value,
+                    payPeriodLabel: payPeriodLabel.textContent,
+                    weekNumber: extractWeekNumber(payPeriodLabel.textContent),
+                    autoPayrollDeduction
+                };
+
+                if (!payload.paymentDate) {
+                    await window.smsAlert.warning("Please complete payment date.");
+                    return;
+                }
+
+                generateStatus.textContent = "Generating...";
+                generatePayrollBtn.disabled = true;
+
+                try {
+                    const response = await fetch("/api/payroll/generate", {
+                        method: "POST",
+                        credentials: "include",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        const text = await response.text();
+                        throw new Error(text || "Failed to generate payroll");
+                    }
+
+                    const result = await response.json();
+                    // The endpoint returns { payslips, skippedEmployees }; older
+                    // builds returned a bare array, so tolerate both shapes.
+                    const payslips = Array.isArray(result) ? result : (result.payslips || []);
+                    const skipped = Array.isArray(result) ? [] : (result.skippedEmployees || []);
+
+                    renderGeneratedPayslips(payslips);
+
+                    if (skipped.length > 0) {
+                        const names = skipped.join("; ");
+                        generateStatus.textContent = `Drafted ${payslips.length}, skipped ${skipped.length} with incomplete compensation.`;
+                        generateStatus.className = "align-self-center fs-14 text-danger";
+                        await window.smsAlert.warning(
+                            `${names}. Their payslips were NOT created. Set the missing Basic Salary / ` +
+                            "Productivity Incentive on the Payroll Employees page, then run Create Payroll again."
+                        );
+                    } else {
+                        generateStatus.textContent = `Drafted ${payslips.length} payroll record(s). Review, then click Generate Payslip to release.`;
+                        generateStatus.className = "align-self-center fs-14 text-muted";
+                    }
+
+                    publishPayslipBtn.disabled = payslips.length === 0;
+
+                    loadPayroll(0);
+                    loadPendingDrafts();
+                } catch (error) {
+                    console.error(error);
+                    generateStatus.textContent = "Draft failed.";
+                    generateStatus.className = "align-self-center fs-14 text-danger";
+                    // Surface the server's reason instead of a generic message, so a
+                    // failed draft can be diagnosed without opening devtools.
+                    await window.smsAlert.error(
+                        "Failed to create payroll draft. " + (error?.message || "No further detail available.")
+                    );
+                } finally {
+                    generatePayrollBtn.disabled = false;
+                }
+            });
+
+            publishPayslipBtn.addEventListener("click", async () => {
+                const paymentDate = generatePaymentDate.value;
+                if (!paymentDate) {
+                    await window.smsAlert.warning("Please complete payment date.");
+                    return;
+                }
+
+                const confirmed = await window.smsConfirm(
+                    `Release the drafted payslips for ${paymentDate} to employees?`,
+                    { tone: "warning", title: "Publish Payslips", confirmText: "Publish" }
+                );
+                if (!confirmed) {
+                    return;
+                }
+
+                generateStatus.textContent = "Releasing payslips...";
+                publishPayslipBtn.disabled = true;
+
+                await runPublish(paymentDate, generateSalaryType.value, false);
+            });
+
+            // Lists drafted runs that have not been released yet, so any of them can
+            // be published later without re-creating the payroll.
+            async function loadPendingDrafts() {
+                try {
+                    const response = await fetch("/api/payroll/drafts", {
+                        credentials: "include"
+                    });
+                    if (!response.ok) {
+                        throw new Error("Failed to load drafts");
+                    }
+
+                    const drafts = await response.json();
+
+                    if (!Array.isArray(drafts) || drafts.length === 0) {
+                        pendingDrafts.innerHTML = '<p class="text-muted fs-13 mb-0">No pending drafts. Everything drafted has been released.</p>';
+                        return;
+                    }
+
+                    const rows = drafts.map(d => `
+                        <tr>
+                            <td>${escapeHtml(d.paymentDate || "-")}</td>
+                            <td>${escapeHtml(d.salaryType || "-")}</td>
+                            <td>${d.draftCount}</td>
+                            <td>${escapeHtml(formatCurrency(d.totalNetPay))}</td>
+                            <td class="text-end">
+                                <button type="button"
+                                        class="btn btn-sm btn-success text-white"
+                                        data-date="${escapeHtml(d.paymentDate || "")}"
+                                        data-salary-type="${escapeHtml(d.salaryType || "")}">
+                                    Publish
+                                </button>
+                            </td>
+                        </tr>
+                    `).join("");
+
+                    pendingDrafts.innerHTML = `
+                        <div class="table-responsive">
+                            <table class="table table-sm align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Payment Date</th>
+                                        <th>Salary Type</th>
+                                        <th>Employees</th>
+                                        <th>Total Net Pay</th>
+                                        <th class="text-end">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${rows}</tbody>
+                            </table>
+                        </div>
+                    `;
+
+                    pendingDrafts.querySelectorAll("button[data-date]").forEach(btn => {
+                        btn.addEventListener("click", () => {
+                            publishBatch(btn.dataset.date, btn.dataset.salaryType, btn);
+                        });
+                    });
+                } catch (error) {
+                    console.error(error);
+                    pendingDrafts.innerHTML = '<p class="text-danger fs-13 mb-0">Could not load pending drafts.</p>';
+                }
+            }
+
+            // Publishes a specific drafted batch. Kept separate from the create-flow
+            // handler so releasing is possible at any time.
+            async function publishBatch(paymentDate, salaryType, triggerBtn) {
+                const label = `${paymentDate} (${salaryType})`;
+                const confirmed = await window.smsConfirm(
+                    `Release the drafted payslips for ${label} to employees?`,
+                    { tone: "warning", title: "Publish Payslips", confirmText: "Publish" }
+                );
+                if (!confirmed) {
+                    return;
+                }
+
+                if (triggerBtn) {
+                    triggerBtn.disabled = true;
+                }
+                generateStatus.textContent = `Releasing ${label}...`;
+                generateStatus.className = "align-self-center fs-14 text-muted";
+
+                await runPublish(paymentDate, salaryType, false);
+            }
+
+            // Publishes the batch, and on a drift refusal opens the three-way
+            // options modal (Force Publish / Re-create Draft / Leave Untouched).
+            async function runPublish(paymentDate, salaryType, force) {
+                try {
+                    const params = new URLSearchParams({
+                        paymentDate,
+                        salaryType,
+                        force: String(force)
+                    });
+                    const response = await fetch(`/api/payroll/publish?${params}`, {
+                        method: "POST",
+                        credentials: "include"
+                    });
+
+                    if (!response.ok) {
+                        const text = await response.text();
+                        throw new Error(text || "Failed to release payslips");
+                    }
+
+                    const result = await response.json();
+                    const drifted = result.driftedEmployees || [];
+
+                    if (result.requiresForce) {
+                        // Three-way choice (Force Publish / Re-create Draft /
+                        // Leave Untouched) needs more than smsConfirm's two
+                        // buttons, so a dedicated modal is opened instead.
+                        generateStatus.textContent = "Release blocked - figures changed since drafting.";
+                        generateStatus.className = "align-self-center fs-14 text-danger";
+                        loadPayroll(0);
+                        loadPendingDrafts();
+                        showDriftOptionsModal(paymentDate, salaryType, drifted);
+                        return;
+                    }
+
+                    generateStatus.textContent = `Released ${result.published} payslip(s) to employees.`;
+                    generateStatus.className = "align-self-center fs-14 text-muted";
+                    publishPayslipBtn.disabled = result.drafts === 0;
+                    loadPayroll(0);
+                    loadPendingDrafts();
+                    await window.smsAlert.success(
+                        `Released ${result.published} payslip(s) to employees.`
+                    );
+                } catch (error) {
+                    console.error(error);
+                    generateStatus.textContent = "Release failed.";
+                    generateStatus.className = "align-self-center fs-14 text-danger";
+                    publishPayslipBtn.disabled = false;
+                    loadPendingDrafts();
+                    await window.smsAlert.error(
+                        "Failed to release payslips. " + (error?.message || "")
+                    );
+                }
+            }
+
+            // ----- Drift options modal -------------------------------------------------
+            // Shown when a publish is refused because figures changed after drafting.
+            // Force Publish releases the stored drafts as-is (force=true skips the
+            // backend drift check); Re-create Draft runs Create Payroll again; both
+            // keep the old behaviour, with Leave Untouched handled by dismissal.
+            let driftPublishContext = null;
+            let driftActionTaken = false;
+
+            function driftModalElement() {
+                return document.getElementById("publishDriftModal");
+            }
+
+            function hideDriftModal() {
+                const instance = bootstrap.Modal.getInstance(driftModalElement());
+                if (instance) instance.hide();
+            }
+
+            function showDriftOptionsModal(paymentDate, salaryType, driftedEmployees) {
+                driftPublishContext = { paymentDate, salaryType };
+                driftActionTaken = false;
+                document.getElementById("driftEmployeeNames").textContent =
+                    (driftedEmployees || []).join("; ");
+                bootstrap.Modal.getOrCreateInstance(driftModalElement()).show();
+            }
+
+            document.getElementById("driftForceBtn").addEventListener("click", async () => {
+                if (!driftPublishContext) return;
+                driftActionTaken = true;
+                hideDriftModal();
+                const { paymentDate, salaryType } = driftPublishContext;
+                driftPublishContext = null;
+                const label = `${paymentDate} (${salaryType})`;
+                generateStatus.textContent = `Force releasing ${label}...`;
+                generateStatus.className = "align-self-center fs-14 text-muted";
+                await runPublish(paymentDate, salaryType, true);
+            });
+
+            document.getElementById("driftRedraftBtn").addEventListener("click", () => {
+                driftActionTaken = true;
+                hideDriftModal();
+                driftPublishContext = null;
+                // Re-runs Create Payroll with the form's current values; nothing
+                // is released by this path.
+                generatePayrollBtn.click();
+            });
+
+            driftModalElement().addEventListener("hidden.bs.modal", () => {
+                // Dismissing the dialog (Escape / backdrop / Leave Untouched / X)
+                // keeps the drafts exactly as they were, so just restore the button.
+                if (!driftActionTaken) {
+                    publishPayslipBtn.disabled = false;
+                }
+            });
+
+            function updatePayPeriodLabel() {
+                const salaryType = (generateSalaryType.value || "").toUpperCase();
+                const paymentDateValue = generatePaymentDate.value;
+
+                if (salaryType !== "BI-WEEKLY") {
+                    payPeriodLabel.hidden = true;
+                    payPeriodLabel.textContent = "";
+                    return;
+                }
+
+                if (!paymentDateValue) {
+                    payPeriodLabel.hidden = true;
+                    payPeriodLabel.textContent = "";
+                    return;
+                }
+
+                const date = new Date(paymentDateValue + "T00:00:00");
+                const day = date.getDate();
+                const halfLabel = day <= 15 ? "First Half of the Month" : "Second Half of the Month";
+                const isoWeek = getIsoWeekNumber(date);
+                payPeriodLabel.textContent = `${halfLabel}, Week ${isoWeek}`;
+                payPeriodLabel.hidden = false;
+            }
+
+            function getIsoWeekNumber(date) {
+                const utcDate = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+                const dayNum = utcDate.getUTCDay() || 7;
+                utcDate.setUTCDate(utcDate.getUTCDate() + 4 - dayNum);
+                const yearStart = new Date(Date.UTC(utcDate.getUTCFullYear(), 0, 1));
+                return Math.ceil((((utcDate - yearStart) / 86400000) + 1) / 7);
+            }
+
+            function extractWeekNumber(label) {
+                const match = /Week\s+(\d+)/i.exec(label || "");
+                return match ? Number(match[1]) : null;
+            }
+
+            async function loadConfig() {
+                // Reads the system-wide auto payroll deduction flag so the create
+                // payroll run can apply (or skip) automatic late/substitution
+                // deduction and addition. Defaults to true if the config is missing.
+                try {
+                    const response = await fetch("/api/configuration/1", {
+                        credentials: "include",
+                        headers: { Accept: "application/json" }
+                    });
+                    if (response.ok) {
+                        const config = await response.json();
+                        autoPayrollDeduction = config.autoPayrollDeduction ?? true;
+                    } else {
+                        autoPayrollDeduction = true;
+                    }
+                } catch (error) {
+                    console.warn("Could not load payroll auto-deduction config; defaulting to true", error);
+                    autoPayrollDeduction = true;
+                }
+            }
+
+            async function loadEmployees() {
+                try {
+                    const response = await fetch("/api/payroll/employees", { credentials: "include" });
+                    if (!response.ok) {
+                        throw new Error("Failed to fetch employees");
+                    }
+
+                    employees = await response.json();
+                    renderEmployeeList();
+                } catch (error) {
+                    console.error(error);
+                    employeeList.innerHTML = '<p class="text-danger mb-0">Failed to load employees.</p>';
+                }
+            }
+
+            function renderEmployeeList() {
+                if (!employees.length) {
+                    employeeList.innerHTML = '<p class="text-muted mb-0">No active employees found.</p>';
+                    updateSelectedEmployeesCount();
+                    return;
+                }
+
+                const sortedEmployees = [...employees].sort((first, second) => {
+                    const firstName = getEmployeeNameParts(first.employeeName);
+                    const secondName = getEmployeeNameParts(second.employeeName);
+                    return firstName.last.localeCompare(secondName.last, undefined, { sensitivity: "base" })
+                        || firstName.first.localeCompare(secondName.first, undefined, { sensitivity: "base" });
+                });
+
+                employeeList.innerHTML = sortedEmployees.map((employee) => `
+                    <label class="employee-card">
+                        <div class="employee-card-head">
+                            <div>
+                                <h6 class="employee-name">${escapeHtml(employee.employeeName || "")}</h6>
+                                <span class="employee-role">${escapeHtml(employee.role || "No Role")}</span>
+                            </div>
+                            <span class="employee-id-badge">${escapeHtml(employee.employeeNumber || "No Number")}</span>
+                        </div>
+                        <div class="employee-money-row">
+                            <div class="employee-money-chip">
+                                <span class="employee-money-label">Basic Salary</span>
+                                <span class="employee-money-value">${formatCurrency(employee.basicSalary)}</span>
+                            </div>
+                            <div class="employee-money-chip">
+                                <span class="employee-money-label">Productivity Incentive</span>
+                                <span class="employee-money-value">${formatCurrency(employee.allowance)}</span>
+                            </div>
+                        </div>
+                        <div class="employee-checkbox-wrap">
+                            <input class="form-check-input employee-select" type="checkbox" value="${employee.userId}" aria-label="Select ${escapeHtml(employee.employeeName || "employee")}">
+                        </div>
+                    </label>
+                `).join("");
+
+                employeesSelectAll = false;
+                toggleSelectAllEmployeesBtn.textContent = "Select All";
+                updateSelectedEmployeesCount();
+            }
+
+            function getEmployeeNameParts(value) {
+                const name = String(value || "").trim();
+                if (!name) return { first: "", last: "" };
+                if (name.includes(",")) {
+                    const [last, ...firstParts] = name.split(",");
+                    return { first: firstParts.join(",").trim(), last: last.trim() };
+                }
+                const parts = name.split(/\s+/);
+                return { first: parts.slice(0, -1).join(" "), last: parts.at(-1) || "" };
+            }
+
+            function updateSelectedEmployeesCount() {
+                const checkedCount = document.querySelectorAll(".employee-select:checked").length;
+                selectedEmployeesCount.textContent = `${checkedCount} selected`;
+            }
+
+            function getSelectedEmployeeIds() {
+                const selectedIds = [];
+                document.querySelectorAll(".employee-select:checked").forEach((checkbox) => {
+                    selectedIds.push(Number(checkbox.value));
+                });
+                return selectedIds;
+            }
+
+            async function loadPayroll(page) {
+                const query = searchInput.value.trim();
+                const year = payrollRecordsYearFilter.value;
+                const params = new URLSearchParams({ page: String(page), size: String(pageSize) });
+                if (query) params.set("search", query);
+                if (year) params.set("year", year);
+                const url = `/api/payroll/summaries?${params.toString()}`;
+
+                try {
+                    const response = await fetch(url, { credentials: "include" });
+                    if (!response.ok) {
+                        throw new Error("Failed to fetch payroll records");
+                    }
+
+                    const data = await response.json();
+                    currentPage = data.number ?? data.page?.number ?? page;
+                    totalPages = data.totalPages ?? data.page?.totalPages ?? 0;
+
+                    renderTable(data.content || []);
+
+                    const totalElements = data.totalElements ?? data.page?.totalElements ?? 0;
+                    renderPayrollPagination(totalElements);
+                } catch (error) {
+                    console.error(error);
+                    tableBody.innerHTML = '<tr><td colspan="8" class="text-center p-20">Failed to load payroll records.</td></tr>';
+                    paginationInfo.textContent = "Showing 0 entries";
+                    payrollPaginationPages.innerHTML = "";
+                }
+            }
+
+            function renderPayrollPagination(total) {
+                const pageCount = Math.max(0, Number(totalPages) || 0);
+                const pageIndex = Math.min(currentPage, Math.max(pageCount - 1, 0));
+                const start = pageCount ? pageIndex * pageSize + 1 : 0;
+                const end = pageCount ? Math.min((pageIndex + 1) * pageSize, total) : 0;
+                paginationInfo.textContent = `Showing ${start} to ${end} of ${total} entries`;
+                payrollPaginationPages.innerHTML = "";
+
+                const maxVisible = 10;
+                let startPage = Math.max(0, pageIndex - Math.floor(maxVisible / 2));
+                let endPage = Math.min(pageCount, startPage + maxVisible);
+                if (endPage - startPage < maxVisible) startPage = Math.max(0, endPage - maxVisible);
+
+                const addPage = (page, label, state = "", ariaLabel = "") => {
+                    const li = document.createElement("li");
+                    li.className = `page-item ${state === "disabled" ? "disabled" : ""}`.trim();
+                    const button = document.createElement("button");
+                    button.type = "button";
+                    button.className = `page-link ${state === "active" ? "active" : ""} ${label === "west" || label === "east" ? "icon" : ""}`.trim();
+                    if (state === "active") button.setAttribute("aria-current", "page");
+                    if (state === "disabled") button.disabled = true;
+                    if (ariaLabel) button.setAttribute("aria-label", ariaLabel);
+                    if (label === "west" || label === "east") button.innerHTML = `<i class="material-symbols-outlined">${label}</i>`;
+                    else button.textContent = label;
+                    if (page !== null) button.addEventListener("click", () => loadPayroll(page));
+                    li.appendChild(button);
+                    payrollPaginationPages.appendChild(li);
+                };
+
+                if (pageIndex > 0) addPage(pageIndex - 1, "west", "", "Previous");
+                if (startPage > 0) addPage(null, "…", "disabled");
+                for (let page = startPage; page < endPage; page++) addPage(page, String(page + 1), page === pageIndex ? "active" : "");
+                if (endPage < pageCount) addPage(null, "…", "disabled");
+                if (pageIndex < pageCount - 1) addPage(pageIndex + 1, "east", "", "Next");
+            }
+
+            function updateStats(records) {
+                const list = Array.isArray(records) ? records : [];
+                let gross = 0, net = 0, deduct = 0;
+                list.forEach(r => {
+                    gross += Number(r.totalGrossPay || 0);
+                    net += Number(r.totalNetPay || 0);
+                    deduct += Number(r.totalTaxAmount || 0);
+                });
+                if (statTotal) statTotal.textContent = list.length;
+                if (statGross) statGross.textContent = formatCurrency(gross);
+                if (statNet) statNet.textContent = formatCurrency(net);
+                if (statDeduct) statDeduct.textContent = formatCurrency(deduct);
+            }
+
+            function salaryTypeBadge(salaryType) {
+                const type = String(salaryType || "").trim().toLowerCase();
+                const cls = type.includes("month") ? "badge-pay-primary"
+                    : type.includes("weekly") ? "badge-pay-info"
+                    : type.includes("semi") ? "badge-pay-purple"
+                    : "badge-pay-default";
+                return `<span class="payroll-type-badge ${cls}"><i class="ri-hashtag"></i>${escapeHtml(salaryType || "")}</span>`;
+            }
+
+            function statusBadge(status) {
+                const s = String(status || "").trim().toLowerCase();
+                const isGenerated = !s || s === "generated" || s === "posted" || s === "released";
+                const cls = isGenerated ? "status-badge-set" : "status-badge-pending";
+                const label = s || "Pending";
+                return `<span class="status-badge ${cls}"><span class="status-dot"></span>${escapeHtml(label)}</span>`;
+            }
+
+            function renderTable(records) {
+                const list = Array.isArray(records) ? records : [];
+                updateStats(list);
+
+                if (!list.length) {
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td colspan="8" class="text-center py-5">
+                                <div class="empty-state">
+                                    <i class="ri-file-search-line"></i>
+                                    <h5 class="mt-3 mb-1">No payroll records found</h5>
+                                    <p class="text-muted mb-0">Try adjusting your search or generate a new payroll.</p>
+                                </div>
+                            </td>
+                        </tr>`;
+                    return;
+                }
+
+                tableBody.innerHTML = list.map(item => `
+                    <tr class="billing-row">
+                        <td>${salaryTypeBadge(item.salaryType)}</td>
+                        <td>${escapeHtml(item.paymentDate || "")}</td>
+                        <td><div class="pay-period-text">${escapeHtml(item.payPeriodLabel || "")}</div></td>
+                        <td class="text-center"><span class="freq-chip">${item.employeeCount ?? 0} employees</span></td>
+                        <td class="text-end"><span class="amount-pr">${formatCurrency(item.totalGrossPay)}</span></td>
+                        <td class="text-end"><span class="amount-pr">${formatCurrency(item.totalNetPay)}</span></td>
+                        <td class="text-center">${statusBadge(item.status)}</td>
+                        <td class="text-end">
+                            <div class="d-inline-flex gap-1">
+                                <button type="button" class="action-btn action-view" title="View Employees" onclick="openBatch('${escapeHtml(item.paymentDate)}', '${escapeHtml(item.salaryType)}')">
+                                    <i class="ri-group-line"></i>
+                                </button>
+                                <button type="button" class="action-btn action-delete" title="Delete Payroll" onclick="deleteBatch('${escapeHtml(item.paymentDate)}', '${escapeHtml(item.salaryType)}')">
+                                    <i class="ri-delete-bin-6-line"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join("");
+            }
+
+            function renderGeneratedPayslips(payslips) {
+                if (!Array.isArray(payslips) || payslips.length === 0) {
+                    payslipResult.innerHTML = '<div class="alert alert-warning mb-0">No payroll generated. Check selected employees.</div>';
+                    return;
+                }
+
+                const generatedLinks = payslips
+                    .slice(0, 5)
+                    .map((p) => `<a class="btn btn-sm btn-outline-success" href="payroll-details.html?payrollId=${p.payrollId}">${escapeHtml(p.employeeName || "Employee")}</a>`)
+                    .join(" ");
+
+                const moreCount = payslips.length > 5 ? `<span class="text-muted fs-13">and ${payslips.length - 5} more...</span>` : "";
+
+                payslipResult.innerHTML = `
+                    <div class="alert alert-success mb-0 d-flex flex-column gap-2">
+                        <span>Payroll created successfully. View details in <strong>Payroll Records</strong> or open individual payslips below.</span>
+                        <div class="d-flex flex-wrap gap-2">${generatedLinks} ${moreCount}</div>
+                    </div>
+                `;
+            }
+
+            function openBatch(paymentDate, salaryType) {
+                window.location.href = `payroll-batch.html?paymentDate=${encodeURIComponent(paymentDate)}&salaryType=${encodeURIComponent(salaryType)}`;
+            }
+
+            async function deleteBatch(paymentDate, salaryType) {
+                // Name the batch explicitly: this removes every employee's payslip
+                // for that date, so the cost of a mis-click is high.
+                const confirmed = await window.smsConfirm(
+                    `Delete the ${salaryType} payroll for ${paymentDate}? This removes the payslip ` +
+                    "for every employee in this batch and cannot be undone.",
+                    {
+                        tone: "error",
+                        title: "Delete Payroll Batch",
+                        confirmText: "Delete",
+                        cancelText: "Cancel"
+                    }
+                );
+                if (!confirmed) {
+                    return;
+                }
+
+                try {
+                    const response = await fetch(`/api/payroll/batch?paymentDate=${encodeURIComponent(paymentDate)}&salaryType=${encodeURIComponent(salaryType)}`, {
+                        method: "DELETE",
+                        credentials: "include"
+                    });
+
+                    if (!response.ok) {
+                        throw new Error("Failed to delete payroll record");
+                    }
+                    loadPayroll(currentPage);
+                    loadPendingDrafts();
+                    await window.smsAlert.success(
+                        `Deleted the ${salaryType} payroll for ${paymentDate}.`
+                    );
+                } catch (error) {
+                    console.error(error);
+                    await window.smsAlert.error("Failed to delete payroll record.");
+                }
+            }
+
+            function formatCurrency(value) {
+                const number = Number(value || 0);
+                return new Intl.NumberFormat("en-PH", {
+                    style: "currency",
+                    currency: "PHP",
+                    minimumFractionDigits: 2
+                }).format(number);
+            }
+
+            function escapeHtml(value) {
+                return String(value)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/\"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+            }
+
+            window.deleteBatch = deleteBatch;
+            window.openBatch = openBatch;
+        </script>
+    </body>
+</html>

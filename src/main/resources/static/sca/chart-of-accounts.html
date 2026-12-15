@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zxx">
+    <head>
+		<script src="assets/js/auth.js"></script>
+		<script src="assets/js/alert.js"></script>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<link rel="stylesheet" href="assets/css/sidebar-menu.css">
+		<link rel="stylesheet" href="assets/css/simplebar.css">
+		<link rel="stylesheet" href="assets/css/remixicon.css">
+		<link rel="stylesheet" href="assets/css/style.css">
+		<link rel="icon" type="image/png" href="assets/images/logo-icon3.png">
+		<title>Chart of Accounts - St. Cyr Academy</title>
+		<style>
+			.table-src-form .search-prefix { position:absolute; top:50%; left:15px; transform:translateY(-50%); color:#64748b; font-size:20px; pointer-events:none; }
+			.w-350 { max-width:350px; width:100%; }
+			.p-20 { padding:20px; }
+			.fs-14 { font-size:14px; }
+			#entriesCount, #addAccountButton { height:40px; min-height:40px; box-sizing:border-box; }
+            #accountType { height:56px; }
+			#entriesCount { display:inline-flex; align-items:center; }
+			.card > .d-flex:first-child input.form-control:not([type="hidden"]), .card > .d-flex:first-child select.form-select, .card > .d-flex:first-child button:not(.btn-sm), .card > .d-flex:first-child .badge { height:40px; min-height:40px; box-sizing:border-box; }
+			.card > .d-flex:first-child button:not(.btn-sm), .card > .d-flex:first-child .badge { display:inline-flex; align-items:center; }
+			.type-badge { display:inline-block; padding:4px 10px; border-radius:6px; font-size:12px; font-weight:600; }
+			.type-ASSET { background:#dbeafe; color:#1d4ed8; }
+			.type-LIABILITY { background:#fef3c7; color:#b45309; }
+			.type-EQUITY { background:#ede9fe; color:#7c3aed; }
+			.type-REVENUE { background:#dcfce7; color:#15803d; }
+			.type-EXPENSE { background:#fee2e2; color:#b91c1c; }
+			body[data-theme="dark"] .table tbody td,
+			body[sidebar-dark-light-data-theme="sidebar-dark"] .table tbody td { color:#e2e8f0 !important; }
+			body[data-theme="dark"] .table tbody td strong,
+			body[sidebar-dark-light-data-theme="sidebar-dark"] .table tbody td strong { color:#fff; }
+			body[data-theme="dark"] .type-badge,
+			body[sidebar-dark-light-data-theme="sidebar-dark"] .type-badge { color:#f8fafc; }
+			body[data-theme="dark"] .type-badge,
+			body[sidebar-dark-light-data-theme="sidebar-dark"] .type-badge { background:#334155; }
+			body[data-theme="dark"] #entriesCount,
+			body[sidebar-dark-light-data-theme="sidebar-dark"] #entriesCount {
+				background-color:#334155 !important;
+				color:#f8fafc !important;
+				border-color:rgba(255,255,255,.18) !important;
+			}
+			body[data-theme="dark"] #typeFilter,
+			body[data-theme="dark"] #accountType,
+			body[sidebar-dark-light-data-theme="sidebar-dark"] #typeFilter,
+			body[sidebar-dark-light-data-theme="sidebar-dark"] #accountType {
+				background-color:#1b232d !important;
+				color:#f8fafc !important;
+				border-color:rgba(255,255,255,.18) !important;
+			}
+			body[data-theme="dark"] #typeFilter option,
+			body[data-theme="dark"] #accountType option,
+			body[sidebar-dark-light-data-theme="sidebar-dark"] #typeFilter option,
+			body[sidebar-dark-light-data-theme="sidebar-dark"] #accountType option {
+				background-color:#1b232d;
+				color:#f8fafc;
+			}
+		</style>
+    </head>
+    <body class="bg-body-bg">
+        <div class="preloader" id="preloader"><div class="preloader"><div class="waviy position-relative"><span class="d-inline-block">S</span><span class="d-inline-block">M</span><span class="d-inline-block">S</span></div></div></div>
+        <div class="sidebar-area" id="sidebar-area">
+            <div class="logo position-relative d-flex align-items-center justify-content-between">
+                <a href="student-list.html" class="d-block text-decoration-none position-relative"><img src="assets/images/logo-icon.png" alt="logo-icon"><span class="logo-text text-secondary fw-semibold">SMS</span></a>
+                <button class="sidebar-burger-menu-close bg-transparent py-3 border-0 opacity-0 z-n1 position-absolute top-50 end-0 translate-middle-y" id="sidebar-burger-menu-close"><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;transform:rotate(45deg);"></span><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;transform:rotate(-45deg);"></span></button>
+                <button class="sidebar-burger-menu bg-transparent p-0 border-0" id="sidebar-burger-menu"><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;"></span><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;margin:6px 0;"></span><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;"></span></button>
+            </div>
+            <aside id="layout-menu" class="layout-menu menu-vertical menu active" data-simplebar><div class="menu-inner"></div></aside>
+        </div>
+        <div class="container-fluid">
+            <div class="main-content d-flex flex-column">
+                <header class="header-area bg-white mb-4 rounded-10 border border-white" id="header-area">
+                    <div class="row align-items-center">
+                        <div class="col-md-6"><div class="left-header-content"><ul class="d-flex align-items-center ps-0 mb-0 list-unstyled justify-content-center justify-content-md-start"><li class="d-xl-none"><button class="header-burger-menu bg-transparent p-0 border-0 position-relative top-3" id="header-burger-menu"><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;"></span><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;margin:6px 0;"></span><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;"></span></button></li><li><form class="src-form position-relative"><div class="brand-lockup" aria-label="ST. CYR ACADEMY"><span class="brand-mark">SCA</span><span class="brand-copy"><strong>ST. CYR ACADEMY</strong><small>School Management System</small></span></div></form></li></ul></div></div>
+                        <div class="col-md-6" id="navMenu"></div>
+                    </div>
+                </header>
+                <div class="main-content-container overflow-hidden">
+                    <div class="payroll-page-heading mb-4 mt-1" style="display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 24px;background:#fff;border:1px solid #fff;border-radius:10px;box-shadow:0 8px 24px rgba(30,58,95,.06);">
+                        <div class="payroll-page-heading-content" style="display:flex;align-items:center;gap:16px;min-width:0;">
+                            <div class="payroll-page-heading-icon" style="display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;flex-shrink:0;border-radius:10px;background:#eef2ff;color:#6f3ff5;font-size:26px;"><i class="material-symbols-outlined">account_balance</i></div>
+                            <div><h3 class="mb-1 fw-semibold">Chart of Accounts</h3><p class="mb-0 fs-14">Manage the accounts used for double-entry bookkeeping</p></div>
+                        </div>
+                        <nav class="payroll-page-breadcrumb" style="flex-shrink:0;padding:10px 16px;border-radius:999px;background:#f4f7fb;" aria-label="breadcrumb"><ol class="breadcrumb align-items-center mb-0 lh-1"><li class="breadcrumb-item active" aria-current="page"><a href="journal-entries.html" class="text-decoration-none text-primary">Accounting</a></li><li class="breadcrumb-item active" aria-current="page"><span class="text-secondary">Chart of Accounts</span></li></ol></nav>
+                    </div>
+                    <div class="card bg-white rounded-10 border border-white mb-4 shadow-sm">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 p-20 border-bottom">
+                            <form class="table-src-form position-relative m-0" onsubmit="return false;"><span class="material-symbols-outlined search-prefix">search</span><input type="text" id="accountSearch" class="form-control w-350 ps-5" placeholder="Search code, name..."></form>
+                            <div class="d-flex gap-2 flex-wrap align-items-center">
+                                <select id="typeFilter" class="form-select w-auto" style="min-width:140px;"><option value="">All Types</option><option value="ASSET">Asset</option><option value="LIABILITY">Liability</option><option value="EQUITY">Equity</option><option value="REVENUE">Revenue</option><option value="EXPENSE">Expense</option></select>
+                                <button type="button" class="btn btn-outline-secondary fw-medium px-3 py-2 rounded-3 d-inline-flex align-items-center gap-2" onclick="resetFilters()"><i class="material-symbols-outlined fs-5">refresh</i>Reset</button>
+                                <span class="badge rounded-pill text-bg-light border px-3 py-2 fw-medium" id="entriesCount">0 entries</span>
+                                <button type="button" id="addAccountButton" class="btn btn-primary text-white fw-medium px-3 py-2 rounded-3 d-inline-flex align-items-center gap-2" onclick="openAccountModal()"><i class="material-symbols-outlined fs-5">add</i>Add Account</button>
+                            </div>
+                        </div>
+                        <div class="default-table-area mx-minus-1"><div class="table-responsive"><table class="table align-middle"><thead><tr><th class="fw-medium">Code</th><th class="fw-medium">Name</th><th class="fw-medium">Type</th><th class="fw-medium">Parent</th><th class="fw-medium">Status</th><th class="fw-medium text-end" style="width:130px;">Action</th></tr></thead><tbody id="accountTableBody"></tbody></table></div></div>
+                    </div>
+                    <div class="text-center py-5" id="emptyState" style="display:none;"><i class="material-symbols-outlined text-secondary" style="font-size:48px;opacity:.5;">account_balance</i><p class="text-secondary mt-2 mb-0">No accounts found.</p></div>
+                    </div>
+                    <div class="flex-grow-1"></div>
+                    <footer class="footer-area bg-white text-center rounded-10 rounded-bottom-0"><p class="fs-16 text-body">© <span class="text-secondary">School Management System</span> is Owned by <a href="https://stcyracademy.cloud/" target="_blank" class="text-decoration-none text-primary">St. Cyr Academy</a></p></footer>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add/Edit Account Modal -->
+        <div class="modal fade" id="accountModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <form id="accountForm">
+                        <div class="modal-header">
+                            <h5 class="modal-title fw-semibold" id="accountModalTitle">Add Account</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <input type="hidden" id="accountId">
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label class="form-label fw-medium">Code <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="accountCode" placeholder="e.g. 1000" maxlength="20" required>
+                                </div>
+                                <div class="col-md-8">
+                                    <label class="form-label fw-medium">Name <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="accountName" placeholder="e.g. Cash on Hand" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-medium">Type <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="accountType" required>
+                                        <option value="">-- select type --</option>
+                                        <option value="ASSET">Asset</option>
+                                        <option value="LIABILITY">Liability</option>
+                                        <option value="EQUITY">Equity</option>
+                                        <option value="REVENUE">Revenue</option>
+                                        <option value="EXPENSE">Expense</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-medium">Parent Code</label>
+                                    <input type="text" class="form-control" id="accountParent" placeholder="e.g. 1000" maxlength="20">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-medium">Description</label>
+                                    <textarea class="form-control" id="accountDescription" rows="2" placeholder="Notes about this account"></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="accountActive" checked>
+                                        <label class="form-check-label fw-medium" for="accountActive">Active</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-primary" id="accountSaveBtn">Save Account</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delete Confirmation Modal -->
+        <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <form id="deleteForm">
+                        <div class="modal-header">
+                            <h5 class="modal-title fw-semibold">Delete Account</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p class="mb-0">Are you sure you want to delete this account? This cannot be undone.</p>
+                            <input type="hidden" id="deleteAccountId">
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <script src="assets/js/sidebar-menu.js"></script>
+        <script src="assets/js/custom/custom.js"></script>
+        <script>
+            let allAccounts = [];
+            let editingId = null;
+
+            document.addEventListener("DOMContentLoaded", () => {
+                document.getElementById('accountForm').addEventListener('submit', saveAccount);
+                document.getElementById('deleteForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    deleteAccount(document.getElementById('deleteAccountId').value);
+                    bootstrap.Modal.getOrCreateInstance(document.getElementById('deleteModal')).hide();
+                });
+                document.getElementById('accountSearch').addEventListener('input', renderTable);
+                document.getElementById('typeFilter').addEventListener('change', renderTable);
+                loadAccounts();
+                document.addEventListener("userReady", () => loadAccounts());
+            });
+
+            async function api(path, opts = {}) {
+                const res = await fetch(path, { headers: { "Content-Type": "application/json", ...opts.headers }, ...opts });
+                if (res.status === 403) throw new Error("Access denied. ADMIN, ACCOUNTANT or FINANCE role required.");
+                if (res.status === 401) throw new Error("Session expired. Please log in again.");
+                if (!res.ok) { const t = await res.text().catch(() => ""); throw new Error(t || `Request failed (${res.status})`); }
+                const ct = res.headers.get("content-type") || "";
+                return ct.includes("application/json") ? res.json() : res.text();
+            }
+
+            async function loadAccounts() {
+                try { allAccounts = await api("/api/accounting/accounts"); renderTable(); }
+                catch (err) { console.error(err); alert("Error loading accounts: " + err.message); }
+            }
+
+            function renderTable() {
+                const search = document.getElementById('accountSearch').value.trim().toLowerCase();
+                const type = document.getElementById('typeFilter').value;
+                const filtered = allAccounts.filter(a => {
+                    const matchSearch = !search || String(a.code ?? '').toLowerCase().includes(search) || String(a.name ?? '').toLowerCase().includes(search);
+                    const matchType = !type || a.accountType === type;
+                    return matchSearch && matchType;
+                });
+                document.getElementById('entriesCount').textContent = filtered.length + ' entries';
+                const tbody = document.getElementById('accountTableBody');
+                const empty = document.getElementById('emptyState');
+                if (filtered.length === 0) { tbody.innerHTML = ''; empty.style.display = ''; return; }
+                empty.style.display = 'none';
+                tbody.innerHTML = filtered.map(a => `
+                    <tr>
+                        <td><strong>${a.code}</strong></td>
+                        <td>${a.name}</td>
+                        <td><span class="type-badge type-${a.accountType}">${a.accountType}</span></td>
+                        <td>${a.parentCode || '-'}</td>
+                        <td><span class="badge ${a.isActive ? 'text-bg-success' : 'text-bg-secondary'}">${a.isActive ? 'Active' : 'Inactive'}</span></td>
+                        <td class="text-end">
+                            <button type="button" class="bg-transparent p-0 border-0 hover-text-success me-2" onclick="openAccountModal(${a.id})" title="Edit"><i class="material-symbols-outlined fs-16 fw-normal text-body">edit</i></button>
+                            <button type="button" class="bg-transparent p-0 border-0 hover-text-danger" onclick="confirmDelete(${a.id})" title="Delete"><i class="material-symbols-outlined fs-16 fw-normal text-body">delete</i></button>
+                        </td>
+                    </tr>`).join('');
+            }
+
+            function resetFilters() {
+                document.getElementById('accountSearch').value = '';
+                document.getElementById('typeFilter').value = '';
+                renderTable();
+            }
+
+            function openAccountModal(id = null) {
+                editingId = id;
+                document.getElementById('accountForm').reset();
+                document.getElementById('accountId').value = '';
+                if (id) {
+                    const a = allAccounts.find(x => x.id === id);
+                    if (!a) return;
+                    document.getElementById('accountModalTitle').textContent = 'Edit Account';
+                    document.getElementById('accountId').value = a.id;
+                    document.getElementById('accountCode').value = a.code || '';
+                    document.getElementById('accountName').value = a.name || '';
+                    document.getElementById('accountType').value = a.accountType || '';
+                    document.getElementById('accountParent').value = a.parentCode || '';
+                    document.getElementById('accountDescription').value = a.description || '';
+                    document.getElementById('accountActive').checked = a.isActive !== false;
+                } else {
+                    document.getElementById('accountModalTitle').textContent = 'Add Account';
+                    document.getElementById('accountActive').checked = true;
+                }
+                bootstrap.Modal.getOrCreateInstance(document.getElementById('accountModal')).show();
+            }
+
+            async function saveAccount(e) {
+                e.preventDefault();
+                const id = document.getElementById('accountId').value;
+                const payload = {
+                    code: document.getElementById('accountCode').value.trim(),
+                    name: document.getElementById('accountName').value.trim(),
+                    accountType: document.getElementById('accountType').value,
+                    parentCode: document.getElementById('accountParent').value.trim() || null,
+                    description: document.getElementById('accountDescription').value.trim() || null,
+                    isActive: document.getElementById('accountActive').checked
+                };
+                try {
+                    await api(`/api/accounting/accounts${id ? '/' + id : ''}`, { method: id ? 'PUT' : 'POST', body: JSON.stringify(payload) });
+                    bootstrap.Modal.getOrCreateInstance(document.getElementById('accountModal')).hide();
+                    loadAccounts();
+                    alert(id ? "Account updated successfully" : "Account created successfully");
+                } catch (err) { alert("Error saving account: " + err.message); }
+            }
+
+            function confirmDelete(id) {
+                document.getElementById('deleteAccountId').value = id;
+                bootstrap.Modal.getOrCreateInstance(document.getElementById('deleteModal')).show();
+            }
+
+            async function deleteAccount(id) {
+                try {
+                    await api(`/api/accounting/accounts/${id}`, { method: 'DELETE' });
+                    loadAccounts();
+                    alert("Account deleted successfully");
+                } catch (err) { alert("Error deleting account: " + err.message); }
+            }
+        </script>
+    </body>
+</html>

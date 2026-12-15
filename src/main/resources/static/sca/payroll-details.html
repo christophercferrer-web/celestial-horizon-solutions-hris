@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zxx">
+    <head>
+        <script src="assets/js/auth.js"></script>
+        <script src="assets/js/alert.js"></script>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+        <link rel="stylesheet" href="assets/css/sidebar-menu.css">
+        <link rel="stylesheet" href="assets/css/simplebar.css">
+        <link rel="stylesheet" href="assets/css/prism.css">
+        <link rel="stylesheet" href="assets/css/quill.snow.css">
+        <link rel="stylesheet" href="assets/css/remixicon.css">
+        <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+        <link rel="stylesheet" href="assets/css/jsvectormap.min.css">
+        <link rel="stylesheet" href="assets/css/style.css">
+
+        <style>
+            .payroll-details-card {
+                overflow: hidden;
+                box-shadow: 0 14px 34px rgba(30, 58, 95, .08);
+            }
+            .payroll-details-header {
+                padding-bottom: 18px;
+                border-bottom: 1px solid #e8edf3;
+            }
+            .payroll-back-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 9px 14px;
+                border-color: #d9e2ec;
+                color: #34445c;
+                font-weight: 600;
+            }
+            .payroll-back-btn:hover {
+                border-color: #0f9d8a;
+                background: #0f9d8a;
+                color: #fff;
+            }
+            .employee-profile-panel {
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                height: 100%;
+                padding: 22px;
+                border: 1px solid #dcefe9;
+                border-radius: 8px;
+                background: linear-gradient(135deg, #f0fbf8 0%, #f8fbfd 100%);
+            }
+            .employee-profile-avatar {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 62px;
+                height: 62px;
+                flex: 0 0 62px;
+                border-radius: 50%;
+                background: #0f9d8a;
+                color: #fff;
+                font-size: 21px;
+                font-weight: 700;
+                box-shadow: 0 8px 18px rgba(15, 157, 138, .22);
+            }
+            .employee-profile-label,
+            .payroll-detail-label {
+                display: block;
+                margin-bottom: 5px;
+                color: #8290a3;
+                font-size: 12px;
+                font-weight: 600;
+                text-transform: uppercase;
+            }
+            .employee-profile-name {
+                margin-bottom: 3px;
+                color: #24344d;
+                font-size: 21px;
+            }
+            .employee-profile-position {
+                color: #65748a;
+                font-size: 14px;
+            }
+            .payroll-detail-tile {
+                display: flex;
+                align-items: center;
+                gap: 13px;
+                height: 100%;
+                min-height: 82px;
+                padding: 16px;
+                border: 1px solid #e5eaf0;
+                border-radius: 8px;
+                background: #fff;
+                transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+            }
+            .payroll-detail-tile:hover {
+                transform: translateY(-2px);
+                border-color: #b7ded6;
+                box-shadow: 0 8px 20px rgba(30, 58, 95, .08);
+            }
+            .payroll-detail-icon {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 42px;
+                height: 42px;
+                flex: 0 0 42px;
+                border-radius: 8px;
+                background: #eef8f5;
+                color: #0f9d8a;
+                font-size: 20px;
+            }
+            .payroll-detail-value {
+                color: #2c3e57;
+                font-size: 15px;
+                font-weight: 700;
+            }
+            .payroll-status-pill {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 5px 10px;
+                border-radius: 999px;
+                background: #e7f8f3;
+                color: #087c6d;
+                font-size: 12px;
+                font-weight: 700;
+            }
+            .payroll-status-pill::before {
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: currentColor;
+                content: "";
+            }
+            .payroll-financial-summary {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 14px;
+                margin-top: 20px;
+            }
+            .payroll-financial-item {
+                position: relative;
+                overflow: hidden;
+                padding: 19px 20px;
+                border: 1px solid #e4eaf0;
+                border-radius: 8px;
+                background: #f8fafc;
+            }
+            .payroll-financial-item i {
+                position: absolute;
+                top: 16px;
+                right: 17px;
+                color: #9aa7b8;
+                font-size: 22px;
+            }
+            .payroll-financial-label {
+                display: block;
+                margin-bottom: 5px;
+                color: #738196;
+                font-size: 12px;
+                font-weight: 600;
+                text-transform: uppercase;
+            }
+            .payroll-financial-value {
+                color: #273850;
+                font-size: 22px;
+                font-weight: 700;
+            }
+            .payroll-financial-item.tax {
+                border-color: #f1dfbd;
+                background: #fffaf0;
+            }
+            .payroll-financial-item.tax i,
+            .payroll-financial-item.tax .payroll-financial-value {
+                color: #b7791f;
+            }
+            .payroll-financial-item.net {
+                border-color: #0f9d8a;
+                background: #0f9d8a;
+                box-shadow: 0 10px 22px rgba(15, 157, 138, .18);
+            }
+            .payroll-financial-item.net i,
+            .payroll-financial-item.net .payroll-financial-label,
+            .payroll-financial-item.net .payroll-financial-value {
+                color: #fff;
+            }
+            body[data-theme="dark"] .payroll-details-card,
+            body[data-theme="dark"] .payroll-detail-tile {
+                border-color: #2b3745 !important;
+                background: #1b232d !important;
+            }
+            body[data-theme="dark"] .payroll-details-header {
+                border-color: #2b3745;
+            }
+            body[data-theme="dark"] .employee-profile-panel {
+                border-color: #275149;
+                background: linear-gradient(135deg, #18342f 0%, #1b232d 100%);
+            }
+            body[data-theme="dark"] .employee-profile-name,
+            body[data-theme="dark"] .payroll-detail-value,
+            body[data-theme="dark"] .payroll-financial-value {
+                color: #f1f5f9;
+            }
+            body[data-theme="dark"] .employee-profile-position,
+            body[data-theme="dark"] .employee-profile-label,
+            body[data-theme="dark"] .payroll-detail-label,
+            body[data-theme="dark"] .payroll-financial-label {
+                color: #9ba9ba;
+            }
+            body[data-theme="dark"] .payroll-detail-icon {
+                background: #193b35;
+            }
+            body[data-theme="dark"] .payroll-financial-item {
+                border-color: #2b3745;
+                background: #151c24;
+            }
+            body[data-theme="dark"] .payroll-financial-item.tax {
+                border-color: #574727;
+                background: #292418;
+            }
+            body[data-theme="dark"] .payroll-financial-item.net {
+                border-color: #0f9d8a;
+                background: #0f9d8a;
+            }
+            body[data-theme="dark"] .payroll-back-btn {
+                border-color: #405065;
+                color: #dbe4ee;
+            }
+            .payroll-line-items-card {
+                overflow: hidden;
+                box-shadow: 0 12px 28px rgba(30, 58, 95, .06);
+            }
+            .payroll-line-items-table tbody tr {
+                transition: background-color .2s ease;
+            }
+            body[data-theme="dark"] .payroll-line-items-card {
+                border-color: rgba(255, 255, 255, .12) !important;
+                background: #1b232d !important;
+                box-shadow: 0 12px 28px rgba(0, 0, 0, .18);
+            }
+            body[data-theme="dark"] .payroll-line-items-card > .border-bottom {
+                border-color: rgba(255, 255, 255, .1) !important;
+            }
+            body[data-theme="dark"] .payroll-line-items-table {
+                --bs-table-bg: #1b232d;
+                --bs-table-color: #e2e8f0;
+                --bs-table-striped-bg: #202a35;
+                --bs-table-hover-bg: #263443;
+                color: #e2e8f0;
+            }
+            body[data-theme="dark"] .payroll-line-items-table thead th {
+                border-color: rgba(255, 255, 255, .12) !important;
+                background: #131920 !important;
+                color: #cbd5e1 !important;
+                box-shadow: none !important;
+            }
+            body[data-theme="dark"] .payroll-line-items-table tbody td {
+                border-color: rgba(255, 255, 255, .08) !important;
+                background: #1b232d !important;
+                color: #e2e8f0 !important;
+                box-shadow: none !important;
+            }
+            body[data-theme="dark"] .payroll-line-items-table tbody tr:nth-child(even) td {
+                background: #202a35 !important;
+            }
+            body[data-theme="dark"] .payroll-line-items-table tbody tr:hover td {
+                background: #263443 !important;
+            }
+            body[data-theme="dark"] .payroll-line-items-table .badge.bg-success {
+                background: rgba(74, 222, 128, .16) !important;
+                color: #4ade80 !important;
+            }
+            body[data-theme="dark"] .payroll-line-items-table .badge.bg-danger {
+                background: rgba(248, 113, 113, .16) !important;
+                color: #f87171 !important;
+            }
+            @media (max-width: 767.98px) {
+                .payroll-financial-summary {
+                    grid-template-columns: 1fr;
+                }
+                .payroll-details-header {
+                    align-items: flex-start !important;
+                }
+                .employee-profile-panel {
+                    padding: 18px;
+                }
+            }
+        </style>
+
+        <link rel="icon" type="image/png" href="assets/images/logo-icon3.png">
+        <title>St. Cyr Academy - Student Management System</title>
+    </head>
+    <body class="bg-body-bg">
+
+        <div class="preloader" id="preloader">
+            <div class="preloader">
+                <div class="waviy position-relative">
+                    <span class="d-inline-block">S</span>
+                    <span class="d-inline-block">M</span>
+                    <span class="d-inline-block">S</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar-area" id="sidebar-area">
+            <div class="logo position-relative d-flex align-items-center justify-content-between">
+                <a href="student-list.html" class="d-block text-decoration-none position-relative">
+                    <img src="assets/images/logo-icon.png" alt="logo-icon">
+                    <span class="logo-text text-secondary fw-semibold">SMS</span>
+                </a>
+                <button class="sidebar-burger-menu-close bg-transparent py-3 border-0 opacity-0 z-n1 position-absolute top-50 end-0 translate-middle-y" id="sidebar-burger-menu-close">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(45deg);"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(-45deg);"></span>
+                </button>
+                <button class="sidebar-burger-menu bg-transparent p-0 border-0" id="sidebar-burger-menu">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                </button>
+            </div>
+
+            <aside id="layout-menu" class="layout-menu menu-vertical menu active" data-simplebar>
+                <div class="menu-inner"></div>
+            </aside>
+        </div>
+
+        <div class="container-fluid">
+            <div class="main-content d-flex flex-column">
+                <header class="header-area bg-white mb-4 rounded-10 border border-white" id="header-area">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="left-header-content">
+                                <ul class="d-flex align-items-center ps-0 mb-0 list-unstyled justify-content-center justify-content-md-start">
+                                    <li class="d-xl-none">
+                                        <button class="header-burger-menu bg-transparent p-0 border-0 position-relative top-3" id="header-burger-menu">
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <form class="src-form position-relative">
+                                            <div class="brand-lockup" aria-label="ST. CYR ACADEMY School Management System"><span class="brand-mark">SCA</span><span class="brand-copy"><strong>ST. CYR ACADEMY</strong><small>School Management System</small></span></div>
+                                            <div class="src-btn position-absolute top-50 start-0 translate-middle-y bg-transparent p-0 border-0"></div>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6" id="navMenu"></div>
+                    </div>
+                </header>
+
+                <div class="main-content-container overflow-hidden">
+                    <div class="payroll-page-heading mb-4 mt-1" style="display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 24px;background:#fff;border:1px solid #fff;border-radius:10px;box-shadow:0 8px 24px rgba(30,58,95,.06);">
+                        <div class="payroll-page-heading-content" style="display:flex;align-items:center;gap:16px;min-width:0;">
+                            <div class="payroll-page-heading-icon" style="display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;flex-shrink:0;border-radius:10px;background:#e7f8f3;color:#0f9d8a;font-size:26px;"><i class="ri-file-list-3-line"></i></div>
+                            <div>
+                                <h3 class="mb-1 fw-semibold">Payroll Summary</h3>
+                                <p class="mb-0 fs-14">View payroll record details and individual pays</p>
+                            </div>
+                        </div>
+
+                        <nav class="payroll-page-breadcrumb" style="flex-shrink:0;padding:10px 16px;border-radius:999px;background:#f4f7fb;" aria-label="breadcrumb">
+                            <ol class="breadcrumb align-items-center mb-0 lh-1">
+                                <li class="breadcrumb-item">
+                                    <a href="payroll.html" class="text-decoration-none">Payroll</a>
+                                </li>
+                                <li class="breadcrumb-item active" aria-current="page">
+                                    <span>Summary</span>
+                                </li>
+                            </ol>
+                        </nav>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="card bg-white p-20 rounded-10 border border-white mb-4 payroll-details-card" id="summaryCard">
+                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4 payroll-details-header">
+                                    <div>
+                                        <h4 class="fs-18 fw-semibold mb-1">Payroll Record Details</h4>
+                                        <p class="text-muted fs-13 mb-0">Employee information and payment overview</p>
+                                    </div>
+                                    <a href="payroll.html" class="btn btn-outline-secondary btn-sm payroll-back-btn"><i class="ri-arrow-left-line"></i> Back to Payroll Records</a>
+                                </div>
+                                <div id="summaryContent" class="text-muted">Loading payroll summary...</div>
+                            </div>
+
+                            <div class="card bg-white rounded-10 border border-white mb-4 payroll-line-items-card">
+                                <div class="p-20 border-bottom">
+                                    <h4 class="fs-18 fw-medium mb-0">Payslip Line Items</h4>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table align-middle mb-0 payroll-line-items-table">
+                                        <thead>
+                                            <tr>
+                                                <th class="fw-medium">Item</th>
+                                                <th class="fw-medium">Entry</th>
+                                                <th class="fw-medium text-end">Amount</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="lineItemsBody">
+                                            <tr><td colspan="3" class="text-center p-20">Loading payslip details...</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-grow-1"></div>
+
+                <footer class="footer-area bg-white text-center rounded-10 rounded-bottom-0">
+                    <p class="fs-16 text-body">© <span class="text-secondary">School Management System</span> is Owned by <a href="https://stcyracademy.cloud/" target="_blank" class="text-decoration-none text-primary">St. Cyr Academy</a></p>
+                </footer>
+            </div>
+        </div>
+
+        <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <script src="assets/js/sidebar-menu.js"></script>
+        <script src="assets/js/quill.min.js"></script>
+        <script src="assets/js/data-table.js"></script>
+        <script src="assets/js/prism.js"></script>
+        <script src="assets/js/clipboard.min.js"></script>
+        <script src="assets/js/simplebar.min.js"></script>
+        <script src="assets/js/apexcharts.min.js"></script>
+        <script src="assets/js/echarts.min.js"></script>
+        <script src="assets/js/swiper-bundle.min.js"></script>
+        <script src="assets/js/fullcalendar.main.js"></script>
+        <script src="assets/js/jsvectormap.min.js"></script>
+        <script src="assets/js/world-merc.js"></script>
+        <script src="assets/js/custom/apexcharts.js"></script>
+        <script src="assets/js/custom/echarts.js"></script>
+        <script src="assets/js/custom/maps.js"></script>
+        <script src="assets/js/custom/custom.js"></script>
+        <script>
+            const summaryContent = document.getElementById("summaryContent");
+            const lineItemsBody = document.getElementById("lineItemsBody");
+
+            document.addEventListener("userReady", () => {
+                const params = new URLSearchParams(window.location.search);
+                const payrollId = params.get("payrollId");
+
+                if (!payrollId) {
+                    summaryContent.innerHTML = '<div class="alert alert-warning mb-0">No payroll record selected.</div>';
+                    lineItemsBody.innerHTML = '<tr><td colspan="3" class="text-center p-20">No payslip details to display.</td></tr>';
+                    return;
+                }
+
+                loadPayslip(payrollId);
+            });
+
+            async function loadPayslip(payrollId) {
+                try {
+                    const response = await fetch(`/api/payroll/${payrollId}/payslip`, { credentials: "include" });
+                    if (!response.ok) {
+                        const text = await response.text();
+                        throw new Error(text || "Failed to fetch payslip details");
+                    }
+
+                    const payslip = await response.json();
+                    renderSummary(payslip);
+                    renderLineItems(payslip.lineItems || []);
+                } catch (error) {
+                    console.error(error);
+                    summaryContent.innerHTML = '<div class="alert alert-danger mb-0">Failed to load payroll summary.</div>';
+                    lineItemsBody.innerHTML = '<tr><td colspan="3" class="text-center p-20 text-danger">Failed to load payslip details.</td></tr>';
+                }
+            }
+
+            function renderSummary(payslip) {
+                const employeeName = payslip.employeeName || "Not available";
+                const initials = employeeName
+                    .split(/\s+/)
+                    .filter(Boolean)
+                    .slice(0, 2)
+                    .map((part) => part.charAt(0))
+                    .join("")
+                    .toUpperCase() || "--";
+
+                summaryContent.innerHTML = `
+                    <div class="row g-3">
+                        <div class="col-lg-5">
+                            <div class="employee-profile-panel">
+                                <div class="employee-profile-avatar">${escapeHtml(initials)}</div>
+                                <div class="min-w-0">
+                                    <span class="employee-profile-label">Employee</span>
+                                    <h5 class="employee-profile-name">${escapeHtml(employeeName)}</h5>
+                                    <span class="employee-profile-position">${escapeHtml(payslip.position || "Position not specified")}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-7">
+                            <div class="row g-3 h-100">
+                                <div class="col-sm-6">
+                                    <div class="payroll-detail-tile">
+                                        <span class="payroll-detail-icon"><i class="ri-id-card-line"></i></span>
+                                        <div><span class="payroll-detail-label">Employee Number</span><span class="payroll-detail-value">${escapeHtml(payslip.employeeNumber || "Not assigned")}</span></div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="payroll-detail-tile">
+                                        <span class="payroll-detail-icon"><i class="ri-calendar-check-line"></i></span>
+                                        <div><span class="payroll-detail-label">Payment Date</span><span class="payroll-detail-value">${escapeHtml(payslip.paymentDate || "Not specified")}</span></div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="payroll-detail-tile">
+                                        <span class="payroll-detail-icon"><i class="ri-time-line"></i></span>
+                                        <div><span class="payroll-detail-label">Salary Type</span><span class="payroll-detail-value">${escapeHtml(payslip.salaryType || "Not specified")}</span></div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="payroll-detail-tile">
+                                        <span class="payroll-detail-icon"><i class="ri-file-list-3-line"></i></span>
+                                        <div><span class="payroll-detail-label">Payroll ID</span><span class="payroll-detail-value">#${escapeHtml(String(payslip.payrollId || "--"))}</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mt-3">
+                        <span class="payroll-detail-label mb-0">Processing Status</span>
+                        <span class="payroll-status-pill">${escapeHtml(payslip.status || "Generated")}</span>
+                    </div>
+                    <div class="payroll-financial-summary">
+                        <div class="payroll-financial-item">
+                            <i class="ri-wallet-3-line"></i>
+                            <span class="payroll-financial-label">Gross Pay</span>
+                            <span class="payroll-financial-value">${formatCurrency(payslip.grossPay)}</span>
+                        </div>
+                        <div class="payroll-financial-item tax">
+                            <i class="ri-percent-line"></i>
+                            <span class="payroll-financial-label">Tax Deduction</span>
+                            <span class="payroll-financial-value">${formatCurrency(payslip.taxAmount)}</span>
+                        </div>
+                        <div class="payroll-financial-item net">
+                            <i class="ri-money-dollar-circle-line"></i>
+                            <span class="payroll-financial-label">Net Pay</span>
+                            <span class="payroll-financial-value">${formatCurrency(payslip.netPay)}</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            function renderLineItems(lineItems) {
+                if (!lineItems.length) {
+                    lineItemsBody.innerHTML = '<tr><td colspan="3" class="text-center p-20">No line items found for this payroll record.</td></tr>';
+                    return;
+                }
+
+                lineItemsBody.innerHTML = lineItems.map((line) => `
+                    <tr>
+                        <td>${escapeHtml(line.itemName || "")}</td>
+                        <td><span class="badge ${line.entryType === "DEBIT" ? "bg-danger" : "bg-success"}">${escapeHtml(line.entryType || "")}</span></td>
+                        <td class="text-end">${formatCurrency(line.amount)}</td>
+                    </tr>
+                `).join("");
+            }
+
+            function formatCurrency(value) {
+                const number = Number(value || 0);
+                return new Intl.NumberFormat("en-PH", {
+                    style: "currency",
+                    currency: "PHP",
+                    minimumFractionDigits: 2
+                }).format(number);
+            }
+
+            function escapeHtml(value) {
+                return String(value)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/\"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+            }
+        </script>
+    </body>
+</html>

@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="zxx">
+    <head>
+		<script src="assets/js/auth.js"></script>
+		<script src="assets/js/alert.js"></script>
+		<!-- Required meta tags -->
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+		<!-- Links Of CSS File -->
+		<link rel="stylesheet" href="assets/css/sidebar-menu.css">
+		<link rel="stylesheet" href="assets/css/simplebar.css">
+		<link rel="stylesheet" href="assets/css/prism.css">
+        <link rel="stylesheet" href="assets/css/quill.snow.css">
+        <link rel="stylesheet" href="assets/css/remixicon.css">
+        <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+        <link rel="stylesheet" href="assets/css/jsvectormap.min.css">
+		<link rel="stylesheet" href="assets/css/style.css">
+		
+		<!-- Favicon -->
+		<link rel="icon" type="image/png" href="assets/images/logo-icon3.png">
+        
+		<!-- Title -->
+		<title>St. Cyr Academy - Student Management System</title>
+    </head>
+    <body class="bg-body-bg">
+        
+        <!-- Start Preloader Area -->
+        <div class="preloader" id="preloader">
+            <div class="preloader">
+                <div class="waviy position-relative">
+                    <span class="d-inline-block">S</span>
+                    <span class="d-inline-block">M</span>
+                    <span class="d-inline-block">S</span>
+                </div>
+            </div>
+        </div>
+        <!-- End Preloader Area -->
+
+        <!-- Start Sidebar Area -->
+        <div class="sidebar-area" id="sidebar-area">
+            <div class="logo position-relative d-flex align-items-center justify-content-between">
+                <a href="student-list.html" class="d-block text-decoration-none position-relative">
+                    <img src="assets/images/logo-icon.png" alt="logo-icon">
+                    <span class="logo-text text-secondary fw-semibold">SMS</span>
+                </a> 
+                <button class="sidebar-burger-menu-close bg-transparent py-3 border-0 opacity-0 z-n1 position-absolute top-50 end-0 translate-middle-y" id="sidebar-burger-menu-close">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(45deg);"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(-45deg);"></span>
+                </button>
+                <button class="sidebar-burger-menu bg-transparent p-0 border-0" id="sidebar-burger-menu">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                </button>
+            </div>
+
+            <aside id="layout-menu" class="layout-menu menu-vertical menu active" data-simplebar>
+                <div class="menu-inner">
+                    <!-- your menu items here -->
+                </div>
+            </aside>
+        </div>
+        <!-- End Sidebar Area -->
+
+        <!-- Start Main Content Area -->
+        <div class="container-fluid">
+            <div class="main-content d-flex flex-column">
+                <!-- Start Header Area -->
+                <header class="header-area bg-white mb-4 rounded-10 border border-white" id="header-area">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="left-header-content">
+                                <ul class="d-flex align-items-center ps-0 mb-0 list-unstyled justify-content-center justify-content-md-start">
+                                    <li class="d-xl-none">
+                                        <button class="header-burger-menu bg-transparent p-0 border-0 position-relative top-3" id="header-burger-menu">
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <form class="src-form position-relative">
+                                            <!-- <input type="text" class="form-control" placeholder="Search here..."> -->
+                                             <div class="brand-lockup" aria-label="ST. CYR ACADEMY School Management System"><span class="brand-mark">SCA</span><span class="brand-copy"><strong>ST. CYR ACADEMY</strong><small>School Management System</small></span></div>
+                                            <div class="src-btn position-absolute top-50 start-0 translate-middle-y bg-transparent p-0 border-0">
+                                                
+                                            </div>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6" id="navMenu">
+                            
+                        </div>
+                    </div>
+                </header>
+                <!-- End Header Area -->
+
+                <div class="main-content-container overflow-hidden">
+                    <div class="payroll-page-heading mb-4 mt-1" style="display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 24px;background:#fff;border:1px solid #fff;border-radius:10px;box-shadow:0 8px 24px rgba(30,58,95,.06);">
+                        <div class="payroll-page-heading-content" style="display:flex;align-items:center;gap:16px;min-width:0;">
+                            <div class="payroll-page-heading-icon" style="display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;flex-shrink:0;border-radius:10px;background:#eef2ff;color:#6f3ff5;font-size:26px;"><i class="ri-contacts-line"></i></div>
+                            <div>
+                                <h3 class="mb-1 fw-semibold">Employees List</h3>
+                                <p class="mb-0 fs-14">Record HR details for staff: government IDs, employment, personal and records information</p>
+                            </div>
+                        </div>
+
+                        <nav class="payroll-page-breadcrumb" style="flex-shrink:0;padding:10px 16px;border-radius:999px;background:#f4f7fb;" aria-label="breadcrumb">
+                            <ol class="breadcrumb align-items-center mb-0 lh-1">
+                                <li class="breadcrumb-item active" aria-current="page">
+                                    <a href="user-list.html" class="text-decoration-none text-primary">Employment</a>
+                                </li>
+                                <li class="breadcrumb-item active" aria-current="page">
+                                    <span class="text-secondary">Employees List</span>
+                                </li>
+                            </ol>
+                        </nav>
+                    </div>
+                    
+                    <div class="row g-3 mb-4">
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="stat-card rounded-4 p-3 d-flex align-items-center gap-3">
+                                <div class="stat-icon stat-icon-blue rounded-3 d-flex align-items-center justify-content-center">
+                                    <i class="material-symbols-outlined">group</i>
+                                </div>
+                                <div>
+                                    <span class="stat-label">Total Employees</span>
+                                    <h4 class="stat-value mb-0" id="statTotal">0</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="stat-card rounded-3 p-3 d-flex align-items-center gap-3">
+                                <div class="stat-icon stat-icon-green rounded-3 d-flex align-items-center justify-content-center">
+                                    <i class="material-symbols-outlined">badge</i>
+                                </div>
+                                <div>
+                                    <span class="stat-label">Active</span>
+                                    <h4 class="stat-value mb-0" id="statActive">0</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="stat-card rounded-3 p-3 d-flex align-items-center gap-3">
+                                <div class="stat-icon stat-icon-red rounded-3 d-flex align-items-center justify-content-center">
+                                    <i class="material-symbols-outlined">person_off</i>
+                                </div>
+                                <div>
+                                    <span class="stat-label">Inactive / Separated</span>
+                                    <h4 class="stat-value mb-0" id="statInactive">0</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="stat-card rounded-3 p-3 d-flex align-items-center gap-3">
+                                <div class="stat-icon stat-icon-purple rounded-3 d-flex align-items-center justify-content-center">
+                                    <i class="material-symbols-outlined">apartment</i>
+                                </div>
+                                <div>
+                                    <span class="stat-label">Departments</span>
+                                    <h4 class="stat-value mb-0" id="statDepartments">0</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card bg-white rounded-10 border border-white mb-4 shadow-sm">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 p-20 border-bottom">
+                            <form class="table-src-form position-relative m-0 table-src-form-enhanced">
+                                <span class="material-symbols-outlined search-prefix">search</span>
+                                <input type="text" id="searchInput" class="form-control w-350 ps-5 academic-toolbar-control" placeholder="Search name, employee no., department, SSS...">
+                            </form>
+
+                            <div class="d-flex gap-2 flex-wrap">
+                                <button type="button" class="btn btn-primary text-white fw-medium px-3 py-2 rounded-3 d-inline-flex align-items-center gap-2 academic-toolbar-control add-user-btn" onclick="openAddEmployeeModal()">
+                                    <i class="material-symbols-outlined fs-5">person_add</i>Add Employee
+                                </button>
+                                <a href="user-list.html" class="btn btn-outline-primary fw-medium px-3 py-2 rounded-3 d-inline-flex align-items-center gap-2 academic-toolbar-control add-user-btn">
+                                    <i class="material-symbols-outlined fs-5">group</i>Back to Users
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="default-table-area mx-minus-1 table-contact-list">
+                            <div class="table-responsive">
+                                <table class="table align-middle billing-table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col" class="fw-medium pe-0 rtl-pe sticky-col sticky-col-1">Employee No.</th>
+                                            <th scope="col" class="fw-medium sticky-col sticky-col-2">Name</th>
+                                            <th scope="col" class="fw-medium">Position</th>
+                                            <th scope="col" class="fw-medium">Department</th>
+                                            <th scope="col" class="fw-medium text-center">Employment Status</th>
+                                            <th scope="col" class="fw-medium">Date Hired</th>
+                                            <th scope="col" class="fw-medium">SSS No.</th>
+                                            <th scope="col" class="fw-medium">TIN</th>
+                                            <th scope="col" class="fw-medium">PhilHealth No.</th>
+                                            <th scope="col" class="fw-medium">Pag-IBIG MID</th>
+                                            <th scope="col" class="fw-medium text-end">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="employeeTableBody">
+                                        
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="d-flex justify-content-center justify-content-sm-between align-items-center text-center flex-wrap gap-2 showing-wrap pt-15 p-20">
+                                <span class="fs-15">Showing 1 to 10 of 0 entries</span>
+                                <nav class="custom-pagination" aria-label="Page navigation">
+                                    <ul class="pagination mb-0 justify-content-center"></ul>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-grow-1"></div>
+
+				<!-- Start Footer Area -->
+				<footer class="footer-area bg-white text-center rounded-10 rounded-bottom-0">
+				    <p class="fs-16 text-body">© <span class="text-secondary">School Management System</span> is Owned by <a href="https://stcyracademy.cloud/" target="_blank" class="text-decoration-none text-primary">St. Cyr Academy</a></p>
+				</footer>
+                <!-- End Footer Area -->
+            </div>
+        </div>
+        <!-- Start Add Employee Modal -->
+        <div class="modal fade" id="addEmployeeModal" tabindex="-1" aria-labelledby="addEmployeeModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-semibold" id="addEmployeeModalLabel">Add Employee</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="fs-13 text-muted mb-3">
+                            Select from the active employee accounts below (users flagged as employees with an
+                            ACTIVE status). Their details from the Users table are carried over; every other
+                            field starts blank until you edit them.
+                        </p>
+                        <input type="text" id="addableSearch" class="form-control form-control-sm mb-3" placeholder="Search name, email, employee no., role...">
+                        <div id="addableList" style="max-height: 320px; overflow-y: auto;">
+                            <div class="text-center py-4 text-muted fs-14">Loading employees...</div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <span class="fs-13 text-muted me-auto" id="addableCount">0 selected</span>
+                        <button type="button" class="btn btn-outline-secondary btn-sm px-3 py-2 rounded-3" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-primary btn-sm px-3 py-2 rounded-3" id="addEmployeeConfirmBtn" onclick="confirmAddEmployees()" disabled>Add Selected</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Add Employee Modal -->
+
+        <!-- Start Employee Details Modal -->
+        <div class="modal fade" id="employeeModal" tabindex="-1" aria-labelledby="employeeModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-semibold" id="employeeModalLabel">Employee Details</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="fs-13 text-muted mb-3" id="employeeModalSubtitle"></p>
+                        <ul class="nav nav-pills mb-4 gap-1 flex-wrap" id="empTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-gov" type="button">Government &amp; Compliance IDs</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-employment" type="button">Employment Details</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-personal" type="button">Personal Information</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-hr" type="button">HR &amp; Records</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-security" type="button">Security &amp; Access</button>
+                            </li>
+                        </ul>
+                        <div class="tab-content">
+                            <div class="tab-pane fade show active" id="tab-gov" role="tabpanel">
+                                <div class="row g-3">
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label fs-13 mb-1" for="f_sssNumber">SSS Number</label>
+                                        <input type="text" class="form-control form-control-sm" id="f_sssNumber" placeholder="e.g. 34-1234567-8">
+                                    </div>
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label fs-13 mb-1" for="f_tinNumber">TIN (Tax Identification Number)</label>
+                                        <input type="text" class="form-control form-control-sm" id="f_tinNumber" placeholder="e.g. 123-456-789-000">
+                                    </div>
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label fs-13 mb-1" for="f_philhealthNumber">PhilHealth Number</label>
+                                        <input type="text" class="form-control form-control-sm" id="f_philhealthNumber" placeholder="e.g. 12-345678901-2">
+                                    </div>
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label fs-13 mb-1" for="f_pagibigMidNumber">Pag-IBIG MID Number</label>
+                                        <input type="text" class="form-control form-control-sm" id="f_pagibigMidNumber" placeholder="e.g. 1234-5678-9012">
+                                    </div>
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label fs-13 mb-1" for="f_gsisNumber">GSIS Number <span class="text-muted">(if government employee)</span></label>
+                                        <input type="text" class="form-control form-control-sm" id="f_gsisNumber" placeholder="GSIS ID / PN number">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="tab-employment" role="tabpanel">
+                                <div class="row g-3">
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label fs-13 mb-1" for="f_employeeNumber">Employee Number (internal unique ID)</label>
+                                        <input type="text" class="form-control form-control-sm" id="f_employeeNumber">
+                                    </div>
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label fs-13 mb-1" for="f_employmentStatus">Employment Status</label>
+                                        <select class="form-select form-select-sm" id="f_employmentStatus">
+                                            <option value="">Not set</option>
+                                            <option value="Probationary">Probationary</option>
+                                            <option value="Regular">Regular</option>
+                                            <option value="Contractual">Contractual</option>
+                                            <option value="Resigned">Resigned</option>
+                                            <option value="Retired">Retired</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label fs-13 mb-1" for="f_dateHired">Date Hired</label>
+                                        <input type="date" class="form-control form-control-sm" id="f_dateHired">
+                                    </div>
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label fs-13 mb-1" for="f_jobTitle">Job Title / Position</label>
+                                        <input type="text" class="form-control form-control-sm" id="f_jobTitle" placeholder="e.g. Grade 5 Teacher">
+                                    </div>
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label fs-13 mb-1" for="f_department">Department / Unit</label>
+                                        <input type="text" class="form-control form-control-sm" id="f_department" placeholder="e.g. Elementary Department">
+                                    </div>
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label fs-13 mb-1" for="f_employmentType">Employment Type</label>
+                                        <select class="form-select form-select-sm" id="f_employmentType">
+                                            <option value="">Not set</option>
+                                            <option value="Full-time">Full-time</option>
+                                            <option value="Part-time">Part-time</option>
+                                            <option value="Casual">Casual</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label fs-13 mb-1" for="f_workSchedule">Work Schedule / Shift</label>
+                                        <input type="text" class="form-control form-control-sm" id="f_workSchedule" placeholder="e.g. Mon-Fri 7:00 AM - 4:00 PM">
+                                    </div>
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label fs-13 mb-1" for="f_salaryGrade">Salary Grade</label>
+                                        <input type="text" class="form-control form-control-sm" id="f_salaryGrade" placeholder="e.g. SG-12">
+                                    </div>
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label fs-13 mb-1" for="f_payrollFrequency">Payroll Frequency</label>
+                                        <select class="form-select form-select-sm" id="f_payrollFrequency">
+                                            <option value="">Not set</option>
+                                            <option value="Monthly">Monthly</option>
+                                            <option value="Semi-monthly">Semi-monthly</option>
+                                            <option value="Weekly">Weekly</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label fs-13 mb-1" for="f_basicSalary">Basic Salary <span class="text-muted">(amount)</span></label>
+                                        <input type="text" class="form-control form-control-sm" id="f_basicSalary" readonly style="background:#f8fafc;">
+                                        <div class="fs-12 text-muted mt-1">Managed in Payroll &rarr; Employees.</div>
+                                    </div>
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label fs-13 mb-1" for="f_allowance">Allowances <span class="text-muted">(amount)</span></label>
+                                        <input type="text" class="form-control form-control-sm" id="f_allowance" readonly style="background:#f8fafc;">
+                                        <div class="fs-12 text-muted mt-1">Managed in Payroll &rarr; Employees.</div>
+                                    </div>
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label fs-13 mb-1" for="f_allowanceDetails">Allowance Details (transport, meal, etc.)</label>
+                                        <input type="text" class="form-control form-control-sm" id="f_allowanceDetails" placeholder="e.g. Transport 1,500, Meal 1,000">
+                                    </div>
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label fs-13 mb-1" for="f_accountNumber">Payroll Bank Account Number</label>
+                                        <input type="text" class="form-control form-control-sm" id="f_accountNumber" placeholder="Bank account / ATM number">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="tab-personal" role="tabpanel">
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label fs-13 mb-1" for="f_lastName">Last Name</label>
+                                        <input type="text" class="form-control form-control-sm" id="f_lastName">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fs-13 mb-1" for="f_firstName">First Name</label>
+                                        <input type="text" class="form-control form-control-sm" id="f_firstName">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fs-13 mb-1" for="f_middleName">Middle Name</label>
+                                        <input type="text" class="form-control form-control-sm" id="f_middleName">
+                                    </div>
+                                    <div class="col-md-6 col-lg-3">
+                                        <label class="form-label fs-13 mb-1" for="f_dateOfBirth">Date of Birth</label>
+                                        <input type="date" class="form-control form-control-sm" id="f_dateOfBirth">
+                                    </div>
+                                    <div class="col-md-6 col-lg-3">
+                                        <label class="form-label fs-13 mb-1" for="f_gender">Gender</label>
+                                        <select class="form-select form-select-sm" id="f_gender">
+                                            <option value="">Not set</option>
+                                            <option value="Male">Male</option>
+                                            <option value="Female">Female</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 col-lg-3">
+                                        <label class="form-label fs-13 mb-1" for="f_civilStatus">Civil Status</label>
+                                        <select class="form-select form-select-sm" id="f_civilStatus">
+                                            <option value="">Not set</option>
+                                            <option value="Single">Single</option>
+                                            <option value="Married">Married</option>
+                                            <option value="Widowed">Widowed</option>
+                                            <option value="Separated">Separated</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 col-lg-3">
+                                        <label class="form-label fs-13 mb-1" for="f_nationality">Nationality</label>
+                                        <input type="text" class="form-control form-control-sm" id="f_nationality" placeholder="e.g. Filipino">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fs-13 mb-1" for="f_address">Home Address</label>
+                                        <textarea class="form-control form-control-sm" id="f_address" rows="2"></textarea>
+                                    </div>
+                                    <div class="col-md-6 col-lg-3">
+                                        <label class="form-label fs-13 mb-1" for="f_phone">Contact Number</label>
+                                        <input type="text" class="form-control form-control-sm" id="f_phone" placeholder="09XX XXX XXXX">
+                                    </div>
+                                    <div class="col-md-6 col-lg-3">
+                                        <label class="form-label fs-13 mb-1" for="f_email">Email Address</label>
+                                        <input type="email" class="form-control form-control-sm" id="f_email" readonly style="background:#f8fafc;">
+                                    </div>
+                                    <div class="col-md-6 col-lg-3">
+                                        <label class="form-label fs-13 mb-1" for="f_emergencyContactName">Emergency Contact Name</label>
+                                        <input type="text" class="form-control form-control-sm" id="f_emergencyContactName">
+                                    </div>
+                                    <div class="col-md-6 col-lg-3">
+                                        <label class="form-label fs-13 mb-1" for="f_emergencyContactNumber">Emergency Contact Number</label>
+                                        <input type="text" class="form-control form-control-sm" id="f_emergencyContactNumber" placeholder="09XX XXX XXXX">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label fs-13 mb-1" for="f_dependents">Dependents (for PhilHealth / benefits)</label>
+                                        <textarea class="form-control form-control-sm" id="f_dependents" rows="2" placeholder="Names, relationship, date of birth"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="tab-hr" role="tabpanel">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fs-13 mb-1" for="f_educationalBackground">Educational Background (highest degree, school)</label>
+                                        <textarea class="form-control form-control-sm" id="f_educationalBackground" rows="2" placeholder="e.g. BSED - St. Cyr Academy, 2015"></textarea>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fs-13 mb-1" for="f_licensesCertifications">Licenses / Certifications (PRC, teaching license, etc.)</label>
+                                        <textarea class="form-control form-control-sm" id="f_licensesCertifications" rows="2" placeholder="e.g. PRC License No. 0123456"></textarea>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fs-13 mb-1" for="f_performanceEvaluations">Performance Evaluations</label>
+                                        <textarea class="form-control form-control-sm" id="f_performanceEvaluations" rows="2" placeholder="Summary of ratings / remarks"></textarea>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fs-13 mb-1" for="f_leaveCredits">Leave Credits (vacation, sick, special leave)</label>
+                <textarea class="form-control form-control-sm" id="f_leaveCredits" rows="2" placeholder="e.g. VL: 5 days, SL: 3 days"></textarea>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fs-13 mb-1" for="f_trainingRecords">Training Records</label>
+                                        <textarea class="form-control form-control-sm" id="f_trainingRecords" rows="2" placeholder="Seminars, trainings attended"></textarea>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fs-13 mb-1" for="f_disciplinaryRecords">Disciplinary Records</label>
+                                        <textarea class="form-control form-control-sm" id="f_disciplinaryRecords" rows="2" placeholder="None"></textarea>
+                                    </div>
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label fs-13 mb-1" for="f_separationDate">Resignation / Termination Date</label>
+                                        <input type="date" class="form-control form-control-sm" id="f_separationDate">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="tab-security" role="tabpanel">
+                                <div class="row g-3">
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label fs-13 mb-1" for="f_username">System Login / Username</label>
+                                        <input type="text" class="form-control form-control-sm" id="f_username" readonly style="background:#f8fafc;">
+                                        <div class="fs-12 text-muted mt-1">Login credentials are managed in Users.</div>
+                                    </div>
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label fs-13 mb-1" for="f_role">Role / Access Level</label>
+                                        <input type="text" class="form-control form-control-sm" id="f_role" readonly style="background:#f8fafc;">
+                                        <div class="fs-12 text-muted mt-1">Changed via Users &rarr; Edit.</div>
+                                    </div>
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label fs-13 mb-1" for="f_biometricId">Biometric ID / RFID Card Number</label>
+                                        <input type="text" class="form-control form-control-sm" id="f_biometricId" placeholder="If used for attendance">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <span class="fs-13 text-muted me-auto">Salary and allowance amounts are managed in Payroll &rarr; Employees.</span>
+                        <button type="button" class="btn btn-outline-secondary btn-sm px-3 py-2 rounded-3" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-primary btn-sm px-3 py-2 rounded-3" id="saveEmployeeBtn" onclick="saveEmployeeDetails()">Save Changes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Employee Details Modal -->
+
+        <!-- Start Main Content Area -->
+
+        <button class="btn btn-primary theme-settings-btn p-0 position-fixed z-2 text-center rounded-circle" style="bottom: 24px; right: 24px; width: 56px; height: 56px; line-height: 54px;" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling">
+            <i class="text-white ri-settings-3-fill fs-28" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Click On Theme Settings"></i>
+        </button>
+
+        <!-- Start Theme Setting Area -->
+        <div class="offcanvas offcanvas-end bg-white border-0" data-bs-scroll="true" data-bs-backdrop="true" tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel" style="box-shadow: 0 4px 20px #2f8fe812 !important; max-width: 300px;">
+            <div class="offcanvas-header bg-light p-20">
+                <h5 class="offcanvas-title fs-18 fw-medium" id="offcanvasScrollingLabel">Configuration Panel</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body p-0 overflow-hidden">
+                <div class="last-child-none" style="max-height: 858px;" data-simplebar>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">RTL Mode</h4>
+                        <div class="rtl-btn">
+                            <label id="switch">
+                                <input type="checkbox" onchange="toggleTheme()" class="toggle-switch rtl-switch" id="slider">
+                            </label>
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Only Sidebar Dark</h4>
+                        <div class="sidebar-light-dark" id="sidebar-light-dark">
+                            <input type="checkbox" class="toggle-switch sidebar-dark-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Only Header Dark</h4>
+                        <div class="header-light-dark" id="header-light-dark">
+                            <input type="checkbox" class="toggle-switch header-dark-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Right Sidebar</h4>
+                        <div class="right-sidebar" id="right-sidebar">
+                            <input type="checkbox" class="toggle-switch right-sidebar-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Hide Sidebar</h4>
+                        <div class="icon-sidebar" id="icon-sidebar">
+                            <input type="checkbox" class="toggle-switch icon-sidebar-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Bordered Card</h4>
+                        <div class="card-border" id="card-border">
+                            <input type="checkbox" class="toggle-switch border-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Card Border Radius</h4>
+                        <div class="card-radius-square" id="card-radius-square">
+                            <input type="checkbox" class="toggle-switch border-radius-switch">
+                        </div>
+                    </div>
+                    
+                    <div class="p-20 border-bottom child">
+                        <a href="#" class="btn btn-primary text-white">
+                            SMS
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Theme Setting Area -->
+     
+        <style>
+                /* ===== User List - redesigned to mirror billing-statement-list ===== */
+                .fs-14 { font-size: 14px; }
+
+                /* Stat cards */
+                .stat-card {
+                    background: #fff;
+                    border: 1px solid #eef1f6;
+                    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+                    transition: transform .2s ease, box-shadow .2s ease;
+                }
+                .stat-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+                .stat-icon { width: 46px; height: 46px; color: #fff; flex-shrink: 0; }
+                .stat-icon .material-symbols-outlined { font-size: 22px; }
+                .stat-icon-blue   { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+                .stat-icon-green  { background: linear-gradient(135deg, #22c55e, #16a34a); }
+                .stat-icon-red    { background: linear-gradient(135deg, #f97316, #ea580c); }
+                .stat-icon-purple { background: linear-gradient(135deg, #a855f7, #9333ea); }
+                .stat-label { font-size: 13px; color: #64748b; display: block; }
+                .stat-value { font-size: 20px; font-weight: 700; color: #1e293b; }
+
+                /* Search toolbar */
+                .table-src-form-enhanced .search-prefix {
+                    position: absolute; top: 50%; left: 14px; transform: translateY(-50%);
+                    color: #94a3b8; font-size: 20px; z-index: 2;
+                }
+                .table-src-form-enhanced input:focus { border-color: #3b5bfd; box-shadow: 0 0 0 .2rem rgba(59,91,253,.12); }
+                .academic-toolbar-control {
+                    height: 46px;
+                    min-height: 46px;
+                }
+                .add-user-btn:hover,
+                .add-user-btn:focus,
+                .add-user-btn:active {
+                    color: #fff !important;
+                }
+
+                /* Table shell */
+                .billing-table thead th {
+                    background: #f8fafc; color: #475569; text-transform: uppercase;
+                    font-size: 12px; letter-spacing: .3px; padding-top: 14px; padding-bottom: 14px;
+                }
+                .billing-row { transition: background .15s ease; }
+                .billing-row:hover { background: #f8faff; }
+
+                /* Sticky identity columns */
+                .default-table-area .table-responsive .billing-table th.sticky-col,
+                .default-table-area .table-responsive .billing-table td.sticky-col {
+                    position: sticky;
+                    z-index: 2;
+                }
+                .default-table-area .table-responsive .billing-table thead th.sticky-col {
+                    z-index: 3;
+                }
+                .default-table-area .table-responsive .billing-table th.sticky-col-1,
+                .default-table-area .table-responsive .billing-table td.sticky-col-1 {
+                    left: 0;
+                }
+                /* The left offset for sticky-col-2 is set by JS to match
+                   the actual rendered width of the "Employee No." column. */
+                .default-table-area .table-responsive .billing-table thead tr th.sticky-col {
+                    background-color: #e7effd !important;
+                }
+                .default-table-area .table-responsive .billing-table tbody tr td.sticky-col {
+                    background-color: #ffffff !important;
+                }
+                .default-table-area .table-responsive .billing-table tbody tr:nth-of-type(even) td.sticky-col {
+                    background-color: #f8fafc !important;
+                }
+                .default-table-area .table-responsive .billing-table tbody tr:hover td.sticky-col {
+                    background-color: #eef2ff !important;
+                }
+
+                [data-theme="dark"] .default-table-area .table-responsive .billing-table thead tr th.sticky-col {
+                    background-color: #131920 !important;
+                }
+                [data-theme="dark"] .default-table-area .table-responsive .billing-table tbody tr td.sticky-col {
+                    background-color: #1b232d !important;
+                }
+                [data-theme="dark"] .default-table-area .table-responsive .billing-table tbody tr:nth-of-type(even) td.sticky-col {
+                    background-color: #1a2234 !important;
+                }
+                [data-theme="dark"] .default-table-area .table-responsive .billing-table tbody tr:hover td.sticky-col {
+                    background-color: #24304a !important;
+                }
+
+
+
+                /* User ID chip */
+                .soa-chip {
+                    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+                    background: #eef2ff; color: #4338ca; font-size: 13px; font-weight: 600;
+                    padding: 5px 10px; border-radius: 7px; white-space: nowrap;
+                }
+
+                /* Role badges */
+                .role-badge {
+                    display: inline-flex; align-items: center; gap: 5px;
+                    font-size: 12.5px; font-weight: 600; padding: 5px 11px; border-radius: 30px; white-space: nowrap;
+                }
+                .role-badge .material-symbols-outlined { font-size: 15px; }
+                .badge-role-admin     { background:#ede9fe; color:#7c3aed; }
+                .badge-role-teacher   { background:#dbeafe; color:#1d4ed8; }
+                .badge-role-student   { background:#cffafe; color:#0e7490; }
+                .badge-role-registrar { background:#fef3c7; color:#b45309; }
+                .badge-role-guardian  { background:#dcfce7; color:#15803d; }
+                .badge-role-default   { background:#f1f5f9; color:#475569; }
+
+                /* Status badge */
+                .status-badge {
+                    display: inline-flex; align-items: center; gap: 4px;
+                    font-size: 12.5px; font-weight: 600; padding: 4px 9px; border-radius: 6px; white-space: nowrap;
+                }
+                .status-badge .material-symbols-outlined { font-size: 14px; }
+                .status-badge-set   { background: #dcfce7; color: #15803d; }
+                .status-badge-empty { background: #fef3c7; color: #b45309; }
+                .status-badge-info   { background: #dbeafe; color: #1d4ed8; }
+                .status-badge-danger { background: #fee2e2; color: #b91c1c; }
+                .status-badge-muted  { background: #f1f5f9; color: #475569; }
+                .fs-12 { font-size: 12px; }
+
+                /* Add Employee picker list */
+                .addable-item {
+                    display: flex; align-items: center; gap: 10px;
+                    padding: 9px 12px; border: 1px solid #eef1f6; border-radius: 8px;
+                    margin-bottom: 6px; cursor: pointer; transition: background .15s ease;
+                }
+                .addable-item:hover { background: #f8faff; }
+                .addable-item input { cursor: pointer; flex-shrink: 0; }
+
+                /* Avatars */
+                .avatar-dt {
+                    width: 38px; height: 38px; font-size: 13px; font-weight: 700; letter-spacing: .5px;
+                    color: #fff; display: inline-flex; align-items: center; justify-content: center;
+                }
+                .avatar-dt-male   { background: linear-gradient(135deg, #38bdf8, #2563eb); }
+                .avatar-dt-female { background: linear-gradient(135deg, #f472b6, #db2777); }
+
+                /* Action buttons */
+                .action-btn {
+                    border: none; background: #f1f5f9; width: 32px; height: 32px;
+                    display: inline-flex; align-items: center; justify-content: center;
+                    border-radius: 8px; color: #64748b; transition: all .15s ease;
+                }
+                .action-btn .material-symbols-outlined { font-size: 17px; }
+                .action-btn:hover { color: #fff; }
+                .action-view:hover   { background: #3b5bfd; }
+                .action-print:hover  { background: #64748b; }
+                .action-edit:hover   { background: #16a34a; }
+                .action-delete:hover { background: #dc2626; }
+
+                /* Empty state */
+                .empty-state i { font-size: 52px; color: #cbd5e1; }
+
+                /* Dark theme */
+                body[data-theme="dark"] .stat-card { background: #1b232d; border-color: rgba(255,255,255,.12); }
+                body[data-theme="dark"] .stat-label { color: #b8c8d8; }
+                body[data-theme="dark"] .stat-value { color: #f8fafc; }
+                body[data-theme="dark"] .billing-table thead th { background: #131920; color: #f8fafc; border-color: rgba(255,255,255,.12); }
+                body[data-theme="dark"] .billing-table tbody td { background: #1b232d !important; color: #e2e8f0 !important; border-color: rgba(255,255,255,.08); }
+                body[data-theme="dark"] .billing-table tbody tr:nth-child(even) td { background: #202a35 !important; }
+                body[data-theme="dark"] .billing-table tbody tr:hover td { background: #293746 !important; }
+                body[data-theme="dark"] .soa-chip,
+                body[data-theme="dark"] .badge-role-default { background: #263241 !important; color: #dbeafe; }
+                body[data-theme="dark"] .billing-table tbody .text-dark,
+                body[data-theme="dark"] .billing-table tbody .text-body { color: #f8fafc !important; }
+                body[data-theme="dark"] .action-btn { background: #263241; color: #cbd5e1; }
+                body[data-theme="dark"] .avatar-dt-male   { background: linear-gradient(135deg, #0ea5e9, #1d4ed8); }
+                body[data-theme="dark"] .avatar-dt-female { background: linear-gradient(135deg, #ec4899, #be185d); }
+            </style>
+
+        <!-- Link Of JS File -->
+        <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <script src="assets/js/sidebar-menu.js"></script>
+        <script src="assets/js/quill.min.js"></script>
+        <script src="assets/js/data-table.js"></script>
+        <script src="assets/js/prism.js"></script>
+        <script src="assets/js/clipboard.min.js"></script>
+        <script src="assets/js/simplebar.min.js"></script>
+        <script src="assets/js/apexcharts.min.js"></script>
+        <script src="assets/js/echarts.min.js"></script>
+        <script src="assets/js/swiper-bundle.min.js"></script>
+        <script src="assets/js/fullcalendar.main.js"></script>
+        <script src="assets/js/jsvectormap.min.js"></script>
+        <script src="assets/js/world-merc.js"></script>
+        <script src="assets/js/custom/apexcharts.js"></script>
+        <script src="assets/js/custom/echarts.js"></script>
+        <script src="assets/js/custom/maps.js"></script>
+        <script src="assets/js/custom/custom.js"></script>
+		<script>
+        // Employees HR list: fetches /api/employee-details (staff users merged with
+// their employee_details record), renders client-side search + pagination and
+// an edit modal. Saving writes HR fields via PUT /api/employee-details/{id}
+// and users-owned fields (name, gender, contact, address, employee no., bank
+// account) via the existing PUT /api/users/{id}.
+        let employeesData = [];
+        let currentPage = 0;
+        let editingUserId = null;
+        const PAGE_SIZE = 10;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            loadEmployees();
+            document.getElementById("searchInput")?.addEventListener("input", () => {
+                currentPage = 0;
+                renderTable();
+            });
+            document.getElementById("addableSearch")?.addEventListener("input", renderAddableList);
+        });
+
+        async function loadEmployees() {
+            const tbody = document.getElementById("employeeTableBody");
+            try {
+                const response = await fetch("/api/employee-details", {
+                    method: "GET",
+                    credentials: "include",
+                    headers: { Accept: "application/json" }
+                });
+                if (!response.ok) throw new Error(`Failed to fetch employees: ${response.status} ${response.statusText}`);
+                employeesData = (await response.json()).filter(e => e.isEmployee === true);
+                updateStats(employeesData);
+                currentPage = 0;
+                renderTable();
+            } catch (error) {
+                console.error(error);
+                if (tbody) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="11" class="text-center py-5">
+                                <div class="empty-state">
+                                    <i class="material-symbols-outlined">error</i>
+                                    <h5 class="mt-3 mb-1">Unable to load employees</h5>
+                                    <p class="text-muted mb-0">${escapeHtml(error.message)}</p>
+                                </div>
+                            </td>
+                        </tr>`;
+                }
+            }
+        }
+
+        // Keep the "Employee No." and "Name" columns pinned to the left of the
+        // scrollable table, while the remaining columns scroll horizontally.
+        function adjustStickyColumns() {
+            const table = document.querySelector(".billing-table");
+            if (!table) return;
+            const anchor = table.querySelector(".sticky-col-1");
+            if (!anchor) return;
+            const width = anchor.getBoundingClientRect().width;
+            table.querySelectorAll(".sticky-col-2").forEach(el => {
+                el.style.left = width + "px";
+            });
+        }
+
+        function filteredEmployees() {
+            const query = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+            if (!query) return employeesData;
+            return employeesData.filter(emp =>
+                [emp.fullName, emp.employeeNumber, emp.department, emp.jobTitle, emp.sssNumber, emp.email]
+                    .some(value => String(value || "").toLowerCase().includes(query))
+            );
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById("employeeTableBody");
+            if (!tbody) return;
+            const rows = filteredEmployees();
+            const totalPages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+            currentPage = Math.min(Math.max(currentPage, 0), totalPages - 1);
+            const start = currentPage * PAGE_SIZE;
+            const pageRows = rows.slice(start, start + PAGE_SIZE);
+
+            if (pageRows.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="11" class="text-center py-5">
+                            <div class="empty-state">
+                                <i class="material-symbols-outlined">search_off</i>
+                                <h5 class="mt-3 mb-1">No employees found</h5>
+                                <p class="text-muted mb-0">Staff accounts appear here — students and guardians are excluded.</p>
+                            </div>
+                        </td>
+                    </tr>`;
+            } else {
+                tbody.innerHTML = pageRows.map(emp => `
+                    <tr class="billing-row">
+                        <td class="pe-0 sticky-col sticky-col-1"><span class="soa-chip">${escapeHtml(emp.employeeNumber || "-")}</span></td>
+                        <td class="sticky-col sticky-col-2">
+                            <h6 class="fw-semibold fs-15 mb-0 text-dark">${escapeHtml(emp.fullName || "User")}</h6>
+                            <span class="text-muted fs-13">${escapeHtml(emp.role || "")}</span>
+                        </td>
+                        <td class="text-body">${escapeHtml(emp.jobTitle || "-")}</td>
+                        <td class="text-body">${escapeHtml(emp.department || "-")}</td>
+                        <td class="text-center">${employmentBadge(emp.employmentStatus)}</td>
+                        <td class="text-body">${escapeHtml(emp.dateHired || "-")}</td>
+                        <td class="text-body">${escapeHtml(emp.sssNumber || "-")}</td>
+                        <td class="text-body">${escapeHtml(emp.tinNumber || "-")}</td>
+                        <td class="text-body">${escapeHtml(emp.philhealthNumber || "-")}</td>
+                        <td class="text-body">${escapeHtml(emp.pagibigMidNumber || "-")}</td>
+                        <td class="text-end">
+                            <button type="button" class="action-btn action-edit" title="Edit Employee Details" onclick="openEmployeeModal(${emp.userId})">
+                                <i class="material-symbols-outlined fs-16">edit</i>
+                            </button>
+                        </td>
+                    </tr>`).join("");
+            }
+
+            renderEmployeesPagination(totalPages, rows.length, start);
+            adjustStickyColumns();
+        }
+
+        function renderEmployeesPagination(totalPages, totalItems, start) {
+            const pagination = document.querySelector(".pagination");
+            if (!pagination) return;
+            pagination.innerHTML = "";
+
+            const maxVisible = 10;
+            let startPage = Math.max(1, currentPage + 1 - Math.floor(maxVisible / 2));
+            let endPage = startPage + maxVisible - 1;
+            if (endPage > totalPages) {
+                endPage = totalPages;
+                startPage = Math.max(1, endPage - maxVisible + 1);
+            }
+
+            if (currentPage > 0) {
+                pagination.innerHTML += `
+                    <li class="page-item">
+                        <button class="page-link icon" aria-label="Previous" onclick="goToEmployeesPage(${currentPage - 1})">
+                            <i class="material-symbols-outlined">west</i>
+                        </button>
+                    </li>`;
+            }
+            for (let i = startPage; i <= endPage; i++) {
+                pagination.innerHTML += `
+                    <li class="page-item">
+                        <button class="page-link ${i - 1 === currentPage ? "active" : ""}" onclick="goToEmployeesPage(${i - 1})">${i}</button>
+                    </li>`;
+            }
+            if (currentPage < totalPages - 1) {
+                pagination.innerHTML += `
+                    <li class="page-item">
+                        <button class="page-link icon" aria-label="Next" onclick="goToEmployeesPage(${currentPage + 1})">
+                            <i class="material-symbols-outlined">east</i>
+                        </button>
+                    </li>`;
+            }
+
+            const infoSpan = document.querySelector(".showing-wrap span");
+            if (infoSpan) {
+                const from = totalItems === 0 ? 0 : start + 1;
+                const to = Math.min(start + PAGE_SIZE, totalItems);
+                infoSpan.textContent = `Showing ${from} to ${to} of ${totalItems} entries`;
+            }
+        }
+
+        function goToEmployeesPage(page) {
+            currentPage = page;
+            renderTable();
+        }
+
+        function employmentBadge(status) {
+            const s = String(status || "").trim();
+            if (!s) return `<span class="status-badge status-badge-empty">Not set</span>`;
+            const key = s.toLowerCase();
+            let cls = "status-badge-muted";
+            if (key === "regular") cls = "status-badge-set";
+            else if (key === "probationary") cls = "status-badge-empty";
+            else if (key === "contractual") cls = "status-badge-info";
+            else if (key === "resigned") cls = "status-badge-danger";
+            return `<span class="status-badge ${cls}">${escapeHtml(s)}</span>`;
+        }
+
+        function updateStats(list) {
+            const total = list.length;
+            const active = list.filter(e => String(e.userStatus || "ACTIVE").toUpperCase() === "ACTIVE").length;
+            const departments = new Set(
+                list.map(e => String(e.department || "").trim()).filter(Boolean)
+            ).size;
+            setText("statTotal", total);
+            setText("statActive", active);
+            setText("statInactive", total - active);
+            setText("statDepartments", departments);
+        }
+
+        function setText(id, value) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = value;
+        }
+
+        function escapeHtml(value) {
+            if (value === null || value === undefined) return "";
+            return String(value)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // ===== Employee details modal =====
+        function openEmployeeModal(userId) {
+            const emp = employeesData.find(e => e.userId === userId);
+            if (!emp) return;
+            editingUserId = userId;
+
+            document.getElementById("employeeModalLabel").textContent =
+                `Employee Details \u2014 ${emp.fullName || "User"}`;
+            document.getElementById("employeeModalSubtitle").textContent =
+                `Employee No. ${emp.employeeNumber || "\u2014"} \u2022 ${emp.role || ""} \u2022 Account: ${emp.userStatus || "ACTIVE"}`;
+
+            // Every form control maps to one DTO field.
+            Object.entries({
+                f_lastName: "lastName", f_firstName: "firstName", f_middleName: "middleName",
+                f_gender: "gender", f_phone: "phone", f_address: "address", f_email: "email",
+                f_employeeNumber: "employeeNumber", f_accountNumber: "accountNumber",
+                f_basicSalary: "basicSalary", f_allowance: "allowance",
+                f_sssNumber: "sssNumber", f_tinNumber: "tinNumber",
+                f_philhealthNumber: "philhealthNumber", f_pagibigMidNumber: "pagibigMidNumber",
+                f_gsisNumber: "gsisNumber",
+                f_employmentStatus: "employmentStatus", f_dateHired: "dateHired",
+                f_jobTitle: "jobTitle", f_department: "department",
+                f_employmentType: "employmentType", f_workSchedule: "workSchedule",
+                f_salaryGrade: "salaryGrade", f_payrollFrequency: "payrollFrequency",
+                f_allowanceDetails: "allowanceDetails",
+                f_dateOfBirth: "dateOfBirth", f_civilStatus: "civilStatus",
+                f_nationality: "nationality", f_emergencyContactName: "emergencyContactName",
+                f_emergencyContactNumber: "emergencyContactNumber", f_dependents: "dependents",
+                f_educationalBackground: "educationalBackground",
+                f_licensesCertifications: "licensesCertifications",
+                f_performanceEvaluations: "performanceEvaluations",
+                f_leaveCredits: "leaveCredits", f_trainingRecords: "trainingRecords",
+                f_disciplinaryRecords: "disciplinaryRecords", f_separationDate: "separationDate",
+                f_username: "username", f_role: "role", f_biometricId: "biometricId"
+            }).forEach(([id, key]) => setValue(id, emp[key]));
+
+            // Always start on the first tab.
+            const firstTab = document.querySelector('#empTabs button[data-bs-target="#tab-gov"]');
+            if (firstTab && typeof bootstrap !== "undefined") {
+                bootstrap.Tab.getOrCreateInstance(firstTab).show();
+            }
+
+            const modalEl = document.getElementById("employeeModal");
+            if (typeof bootstrap !== "undefined") {
+                bootstrap.Modal.getOrCreateInstance(modalEl).show();
+            }
+        }
+
+        function setValue(id, value) {
+            const el = document.getElementById(id);
+            if (el) el.value = value === null || value === undefined ? "" : value;
+        }
+
+        async function saveEmployeeDetails() {
+            if (!editingUserId) return;
+            const current = employeesData.find(e => e.userId === editingUserId);
+            if (!current) return;
+
+            const v = id => (document.getElementById(id)?.value ?? "").trim();
+            const saveBtn = document.getElementById("saveEmployeeBtn");
+            saveBtn.disabled = true;
+            saveBtn.textContent = "Saving...";
+
+            // users-owned fields, whitelisted by UserService.updateUser.
+            // verified, role and isEmployee must be round-tripped:
+            // updateUser writes them from every payload, so omitting either
+            // would reset it (role defaults to GUARDIAN, isEmployee to false
+            // when absent from JSON).
+            const userPayload = {
+                firstName: v("f_firstName"),
+                middleName: v("f_middleName"),
+                lastName: v("f_lastName"),
+                gender: v("f_gender") || null,
+                phone: v("f_phone"),
+                address: v("f_address"),
+                employeeNumber: v("f_employeeNumber"),
+                accountNumber: v("f_accountNumber"),
+                role: current.role,
+                isEmployee: current.isEmployee,
+                verified: current.verified
+            };
+
+            const detailsPayload = {
+                sssNumber: v("f_sssNumber"),
+                tinNumber: v("f_tinNumber"),
+                philhealthNumber: v("f_philhealthNumber"),
+                pagibigMidNumber: v("f_pagibigMidNumber"),
+                gsisNumber: v("f_gsisNumber"),
+                employmentStatus: v("f_employmentStatus"),
+                dateHired: v("f_dateHired"),
+                jobTitle: v("f_jobTitle"),
+                department: v("f_department"),
+                employmentType: v("f_employmentType"),
+                workSchedule: v("f_workSchedule"),
+                salaryGrade: v("f_salaryGrade"),
+                payrollFrequency: v("f_payrollFrequency"),
+                allowanceDetails: v("f_allowanceDetails"),
+                dateOfBirth: v("f_dateOfBirth"),
+                civilStatus: v("f_civilStatus"),
+                nationality: v("f_nationality"),
+                emergencyContactName: v("f_emergencyContactName"),
+                emergencyContactNumber: v("f_emergencyContactNumber"),
+                dependents: v("f_dependents"),
+                educationalBackground: v("f_educationalBackground"),
+                licensesCertifications: v("f_licensesCertifications"),
+                performanceEvaluations: v("f_performanceEvaluations"),
+                leaveCredits: v("f_leaveCredits"),
+                trainingRecords: v("f_trainingRecords"),
+                disciplinaryRecords: v("f_disciplinaryRecords"),
+                separationDate: v("f_separationDate"),
+                biometricId: v("f_biometricId")
+            };
+
+            try {
+                const [userRes, detailsRes] = await Promise.all([
+                    fetch(`/api/users/${editingUserId}`, {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json", Accept: "application/json" },
+                        body: JSON.stringify(userPayload)
+                    }),
+                    fetch(`/api/employee-details/${editingUserId}`, {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json", Accept: "application/json" },
+                        body: JSON.stringify(detailsPayload)
+                    })
+                ]);
+                if (!userRes.ok) throw new Error(`personal/account fields failed (${userRes.status})`);
+                if (!detailsRes.ok) throw new Error(`employee details failed (${detailsRes.status})`);
+
+                const modalEl = document.getElementById("employeeModal");
+                if (typeof bootstrap !== "undefined") {
+                    bootstrap.Modal.getOrCreateInstance(modalEl).hide();
+                }
+                alert("Employee details saved successfully!");
+                await loadEmployees();
+            } catch (error) {
+                console.error(error);
+                alert(`Failed to save employee details: ${error.message}`);
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.textContent = "Save Changes";
+            }
+        }
+
+        // ===== Add Employee modal =====
+        let addableEmployees = [];
+        const selectedAddableIds = new Set();
+
+        function openAddEmployeeModal() {
+            selectedAddableIds.clear();
+            const search = document.getElementById("addableSearch");
+            if (search) search.value = "";
+            const listEl = document.getElementById("addableList");
+            if (listEl) {
+                listEl.innerHTML = `<div class="text-center py-4 text-muted fs-14">Loading employees...</div>`;
+            }
+            updateAddableCount();
+            const modalEl = document.getElementById("addEmployeeModal");
+            if (typeof bootstrap !== "undefined") {
+                bootstrap.Modal.getOrCreateInstance(modalEl).show();
+            }
+            loadAddableEmployees();
+        }
+
+        // Users flagged as employees (isEmployee = true) with an ACTIVE account
+        // that don't have an HR record yet.
+        async function loadAddableEmployees() {
+            const listEl = document.getElementById("addableList");
+            try {
+                const response = await fetch("/api/employee-details/addable", {
+                    method: "GET",
+                    credentials: "include",
+                    headers: { Accept: "application/json" }
+                });
+                if (!response.ok) throw new Error(`Failed to fetch employees: ${response.status} ${response.statusText}`);
+                addableEmployees = await response.json();
+                renderAddableList();
+            } catch (error) {
+                console.error(error);
+                if (listEl) {
+                    listEl.innerHTML = `<div class="text-center py-4 text-danger fs-14">${escapeHtml(error.message)}</div>`;
+                }
+            }
+        }
+
+        function renderAddableList() {
+            const listEl = document.getElementById("addableList");
+            if (!listEl) return;
+            const query = (document.getElementById("addableSearch")?.value || "").trim().toLowerCase();
+            const rows = addableEmployees.filter(emp =>
+                !query ||
+                [emp.fullName, emp.email, emp.employeeNumber, emp.role]
+                    .some(value => String(value || "").toLowerCase().includes(query))
+            );
+            if (rows.length === 0) {
+                listEl.innerHTML = `<div class="text-center py-4 text-muted fs-14">${
+                    query
+                        ? "No matching employees."
+                        : "No employees available to add. Only users flagged as employees with an ACTIVE account (and no HR record yet) appear here."
+                }</div>`;
+                return;
+            }
+            listEl.innerHTML = rows.map(emp => `
+                <label class="addable-item">
+                    <input type="checkbox" class="form-check-input" value="${emp.userId}" ${selectedAddableIds.has(emp.userId) ? "checked" : ""} onchange="toggleAddable(${emp.userId}, this.checked)">
+                    <div>
+                        <div class="fw-semibold fs-14 text-dark">${escapeHtml(emp.fullName || "User")}</div>
+                        <div class="fs-12 text-muted">${escapeHtml(emp.employeeNumber || "No employee no.")} &bull; ${escapeHtml(emp.role || "")}${emp.email ? " &bull; " + escapeHtml(emp.email) : ""}</div>
+                    </div>
+                </label>`).join("");
+        }
+
+        function toggleAddable(userId, checked) {
+            if (checked) {
+                selectedAddableIds.add(userId);
+            } else {
+                selectedAddableIds.delete(userId);
+            }
+            updateAddableCount();
+        }
+
+        function updateAddableCount() {
+            const count = selectedAddableIds.size;
+            const label = document.getElementById("addableCount");
+            if (label) label.textContent = `${count} selected`;
+            const btn = document.getElementById("addEmployeeConfirmBtn");
+            if (btn) btn.disabled = count === 0;
+        }
+
+        async function confirmAddEmployees() {
+            if (!selectedAddableIds.size) return;
+            const btn = document.getElementById("addEmployeeConfirmBtn");
+            btn.disabled = true;
+            btn.textContent = "Adding...";
+            try {
+                const response = await fetch("/api/employee-details", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json", Accept: "application/json" },
+                    body: JSON.stringify({ userIds: [...selectedAddableIds] })
+                });
+                if (!response.ok) throw new Error(`Failed to add employees (${response.status} ${response.statusText})`);
+                const added = await response.json();
+
+                const modalEl = document.getElementById("addEmployeeModal");
+                if (typeof bootstrap !== "undefined") {
+                    bootstrap.Modal.getOrCreateInstance(modalEl).hide();
+                }
+                alert(`${added.length} employee(s) added. Their details from the Users table were carried over; edit each row to fill in HR information.`);
+                await loadEmployees();
+            } catch (error) {
+                console.error(error);
+                alert(`Failed to add employees: ${error.message}`);
+            } finally {
+                btn.textContent = "Add Selected";
+                updateAddableCount();
+            }
+        }
+
+		</script>
+    </body>
+</html>

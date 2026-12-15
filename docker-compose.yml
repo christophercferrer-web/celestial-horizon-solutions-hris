@@ -1,0 +1,42 @@
+services:
+  # ── MySQL Database ──────────────────────────────────
+  db:
+    image: mysql:8.0
+    container_name: sms-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASS:?Set DB_PASS in .env}
+      MYSQL_DATABASE: sms_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  # ── Spring Boot App ─────────────────────────────────
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sms-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_NAME=sms_db
+      - DB_USER=root
+      - DB_PASS=${DB_PASS:?Set DB_PASS in .env}
+      - DB_URL=jdbc:mysql://db:3306/sms_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      - MAIL_USER=${MAIL_USER:?Set MAIL_USER in .env}
+      - MAIL_PASS=${MAIL_PASS:?Set MAIL_PASS in .env}
+
+volumes:
+  db_data:

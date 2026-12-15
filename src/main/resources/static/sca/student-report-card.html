@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="zxx">
+    <head>
+        <script src="assets/js/auth.js"></script>
+        <script src="assets/js/alert.js"></script>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+        <link rel="stylesheet" href="assets/css/sidebar-menu.css">
+        <link rel="stylesheet" href="assets/css/simplebar.css">
+        <link rel="stylesheet" href="assets/css/prism.css">
+        <link rel="stylesheet" href="assets/css/quill.snow.css">
+        <link rel="stylesheet" href="assets/css/remixicon.css">
+        <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+        <link rel="stylesheet" href="assets/css/jsvectormap.min.css">
+        <link rel="stylesheet" href="assets/css/style.css">
+
+        <link rel="icon" type="image/png" href="assets/images/logo-icon3.png">
+        <title>St. Cyr Academy - Student Report Card</title>
+        <style>
+            /* Report Card page -------------------------------------------------- */
+            .report-card-shell {
+                background: #fff;
+                color: #111827;
+                padding: 24px;
+            }
+            .report-card-title {
+                text-align: center;
+                font-weight: 700;
+                text-transform: uppercase;
+                font-size: 13px;
+                letter-spacing: .4px;
+                margin: 0 0 8px;
+                color: #111827;
+            }
+            .report-card-tables {
+                display: flex;
+                align-items: flex-start;
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+            .report-card-tables .rc-col-left  { flex: 1 1 520px; min-width: 0; }
+            .report-card-tables .rc-col-right { flex: 1 1 560px; min-width: 0; }
+            .report-card-tables .rc-col-middle { flex: 1 1 440px; min-width: 0; }
+
+            .rc-table {
+                width: 100%;
+                border-collapse: collapse;
+                table-layout: fixed;
+                background: #fff;
+            }
+            .rc-table th,
+            .rc-table td {
+                border: 1px solid #000;
+                padding: 6px 7px;
+                font-size: 12px;
+                line-height: 1.35;
+                vertical-align: middle;
+                word-wrap: break-word;
+            }
+            .rc-table thead th {
+                background: #d9d9d9;
+                text-align: center;
+                font-weight: 700;
+                color: #111827;
+            }
+            .rc-table tbody td { height: 30px; }
+            .rc-table .rc-center { text-align: center; }
+            .rc-table th.rc-quarter-locked { opacity: .35; text-decoration: line-through; }
+
+            /* Narrow shaded separator strip between quarters and final grade */
+            .rc-table .rc-spacer {
+                background: #d9d9d9;
+            }
+            .rc-table .rc-sub {
+                padding-left: 22px;
+            }
+            .rc-table .rc-general-avg {
+                text-align: center;
+                font-weight: 700;
+                background: #f2f2f2;
+            }
+            .rc-table .rc-note {
+                font-size: 11px;
+                font-weight: 400;
+                color: #374151;
+            }
+            .rc-table .rc-statements { font-size: 11.5px; }
+
+            /* Keep the report card readable when the application uses dark mode. */
+            body[data-theme="dark"] .report-card-page,
+            body[data-theme="dark"] .report-card-shell,
+            body[data-theme="dark"] .rc-table {
+                background-color: #1b232d !important;
+                color: #e2e8f0;
+            }
+            body[data-theme="dark"] .report-card-page {
+                border-color: #334155 !important;
+            }
+            body[data-theme="dark"] .report-card-title,
+            body[data-theme="dark"] .rc-table td,
+            body[data-theme="dark"] .rc-legend-table {
+                color: #e2e8f0;
+            }
+            body[data-theme="dark"] .rc-table th,
+            body[data-theme="dark"] .rc-table td {
+                border-color: #64748b;
+            }
+            body[data-theme="dark"] .rc-table thead th,
+            body[data-theme="dark"] .rc-table .rc-spacer {
+                background-color: #334155;
+                color: #f8fafc;
+            }
+            body[data-theme="dark"] .rc-table .rc-general-avg {
+                background-color: #273449;
+            }
+            body[data-theme="dark"] .rc-table .rc-note {
+                color: #cbd5e1;
+            }
+
+            /* Bottom legends ---------------------------------------------------- */
+            .rc-legends {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                gap: 24px;
+                flex-wrap: wrap;
+                margin-top: 28px;
+            }
+            .rc-legend-block { min-width: 260px; }
+            .rc-legend-table {
+                border-collapse: collapse;
+                font-size: 12px;
+            }
+            .rc-legend-table th,
+            .rc-legend-table td {
+                padding: 3px 14px 3px 0;
+                text-align: left;
+                font-weight: 400;
+                vertical-align: top;
+            }
+            .rc-legend-table thead th {
+                font-weight: 700;
+                padding-bottom: 4px;
+            }
+
+            @media print {
+                .sidebar-area,
+                .header-area,
+                .footer-area,
+                .theme-settings-btn,
+                #offcanvasScrolling,
+                .no-print { display: none !important; }
+                .report-card-page,
+                .report-card-page * {
+                    color: #111827 !important;
+                }
+                .rc-table th.rc-quarter-locked { opacity: 1 !important; }
+                .container-fluid,
+                .main-content { padding: 0 !important; margin: 0 !important; }
+                .card.report-card-page {
+                    border: 0 !important;
+                    box-shadow: none !important;
+                    margin: 0 !important;
+                    border-radius: 0 !important;
+                }
+                .report-card-shell { padding: 0; }
+            }
+        </style>
+    </head>
+    <body class="bg-body-bg">
+
+        <div class="preloader" id="preloader">
+            <div class="preloader">
+                <div class="waviy position-relative">
+                    <span class="d-inline-block">S</span>
+                    <span class="d-inline-block">C</span>
+                    <span class="d-inline-block">A</span>
+                    <span class="d-inline-block">-</span>
+                    <span class="d-inline-block">S</span>
+                    <span class="d-inline-block">M</span>
+                    <span class="d-inline-block">S</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Start Sidebar Area -->
+        <div class="sidebar-area" id="sidebar-area">
+            <div class="logo position-relative d-flex align-items-center justify-content-between">
+                <a href="student-list.html" class="d-block text-decoration-none position-relative">
+                    <img src="assets/images/logo-icon.png" alt="logo-icon">
+                    <span class="logo-text text-secondary fw-semibold">SMS</span>
+                </a>
+                <button class="sidebar-burger-menu-close bg-transparent py-3 border-0 opacity-0 z-n1 position-absolute top-50 end-0 translate-middle-y" id="sidebar-burger-menu-close">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(45deg);"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(-45deg);"></span>
+                </button>
+                <button class="sidebar-burger-menu bg-transparent p-0 border-0" id="sidebar-burger-menu">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                </button>
+            </div>
+
+            <aside id="layout-menu" class="layout-menu menu-vertical menu active" data-simplebar>
+                <div class="menu-inner">
+                    <!-- your menu items here -->
+                </div>
+            </aside>
+        </div>
+        <!-- End Sidebar Area -->
+
+        <!-- Start Main Content Area -->
+        <div class="container-fluid">
+            <div class="main-content d-flex flex-column">
+                <!-- Start Header Area -->
+                <header class="header-area bg-white mb-4 rounded-10 border border-white" id="header-area">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="left-header-content">
+                                <ul class="d-flex align-items-center ps-0 mb-0 list-unstyled justify-content-center justify-content-md-start">
+                                    <li class="d-xl-none">
+                                        <button class="header-burger-menu bg-transparent p-0 border-0 position-relative top-3" id="header-burger-menu">
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <form class="src-form position-relative">
+                                            <div class="brand-lockup" aria-label="ST. CYR ACADEMY School Management System"><span class="brand-mark">SCA</span><span class="brand-copy"><strong>ST. CYR ACADEMY</strong><small>School Management System</small></span></div>
+                                            <div class="src-btn position-absolute top-50 start-0 translate-middle-y bg-transparent p-0 border-0">
+                                            </div>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6" id="navMenu">
+
+                        </div>
+                    </div>
+                </header>
+                <!-- End Header Area -->
+
+                <div class="main-content-container overflow-hidden">
+                    <!-- Page header -->
+                    <div class="card bg-white rounded-10 border border-white mb-4 no-print">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 p-20">
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="stat-icon stat-icon-info">
+                                    <i class="ri-file-paper-2-line fs-22"></i>
+                                </span>
+                                <div>
+                                    <h3 class="mb-1">Student Report Card</h3>
+                                    <span class="fs-14 text-body d-block">Report on Learning Progress and Achievement &amp; Learner's Observed Values.</span>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary text-white" onclick="window.print()">
+                                <i class="ri-printer-line me-1"></i>Print
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Report Card -->
+                    <div class="card bg-white rounded-10 border border-white mb-4 report-card-page">
+                        <div class="report-card-shell">
+
+                            <!-- Student / school year header (populated from ?studentNumber=) -->
+                            <div class="rc-meta d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3 fs-13">
+                                <div>
+                                    <span class="fw-semibold" id="rcStudentName">&ndash;</span>
+                                    <span class="text-secondary" id="rcStudentNumber"></span>
+                                </div>
+                                <div class="text-secondary">
+                                    <span id="rcLevelSection">&ndash;</span>
+                                    &nbsp;|&nbsp;
+                                    <span id="rcSchoolYear">&ndash;</span>
+                                </div>
+                            </div>
+
+                            <div class="report-card-tables">
+                                <!-- REPORT ON LEARNING PROGRESS AND ACHIEVEMENT -->
+                                <div class="rc-col-left">
+                                    <h2 class="report-card-title">Report on Learning Progress and Achievement</h2>
+                                    <table class="rc-table">
+                                        <colgroup>
+                                            <col style="width:30%">
+                                            <col style="width:7%">
+                                            <col style="width:7%">
+                                            <col style="width:7%">
+                                            <col style="width:7%">
+                                            <col style="width:3%">
+                                            <col style="width:13%">
+                                            <col style="width:26%">
+                                        </colgroup>
+                                        <thead>
+                                            <tr>
+                                                <th rowspan="2">Learning Area</th>
+                                                <th colspan="4">Quarter</th>
+                                                <th rowspan="2" class="rc-spacer"></th>
+                                                <th rowspan="2">Final Grade</th>
+                                                <th rowspan="2">Remarks</th>
+                                            </tr>
+                                            <tr>
+                                                <th>1</th>
+                                                <th>2</th>
+                                                <th>3</th>
+                                                <th>4</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>MTB-MLE <span class="rc-note">(Grades 1 to 3)</span></td>
+                                                <td></td><td></td><td></td><td></td>
+                                                <td class="rc-spacer"></td>
+                                                <td></td><td></td>
+                                            </tr>
+                                            <tr><td>Filipino</td><td></td><td></td><td></td><td></td><td class="rc-spacer"></td><td></td><td></td></tr>
+                                            <tr><td>English</td><td></td><td></td><td></td><td></td><td class="rc-spacer"></td><td></td><td></td></tr>
+                                            <tr><td>Mathematics</td><td></td><td></td><td></td><td></td><td class="rc-spacer"></td><td></td><td></td></tr>
+                                            <tr><td>Science</td><td></td><td></td><td></td><td></td><td class="rc-spacer"></td><td></td><td></td></tr>
+                                            <tr><td>Araling Panlipunan (AP)</td><td></td><td></td><td></td><td></td><td class="rc-spacer"></td><td></td><td></td></tr>
+                                            <tr><td>Edukasyon sa Pagpapakatao (EsP)</td><td></td><td></td><td></td><td></td><td class="rc-spacer"></td><td></td><td></td></tr>
+                                            <tr><td>Edukasyong Pantahanan at Pangkabuhayan (EPP) / TLE</td><td></td><td></td><td></td><td></td><td class="rc-spacer"></td><td></td><td></td></tr>
+                                            <tr><td>MAPEH</td><td></td><td></td><td></td><td></td><td class="rc-spacer"></td><td></td><td></td></tr>
+                                            <tr><td class="rc-sub">Music</td><td></td><td></td><td></td><td></td><td class="rc-spacer"></td><td></td><td></td></tr>
+                                            <tr><td class="rc-sub">Arts</td><td></td><td></td><td></td><td></td><td class="rc-spacer"></td><td></td><td></td></tr>
+                                            <tr><td class="rc-sub">PE</td><td></td><td></td><td></td><td></td><td class="rc-spacer"></td><td></td><td></td></tr>
+                                            <tr><td class="rc-sub">Health</td><td></td><td></td><td></td><td></td><td class="rc-spacer"></td><td></td><td></td></tr>
+                                            <tr>
+                                                <td colspan="6" class="rc-general-avg">General Average</td>
+                                                <td></td>
+                                                <td></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <!-- QUARTERLY REMARKS -->
+                                <div class="rc-col-middle">
+                                    <h2 class="report-card-title">Quarterly Remarks</h2>
+                                    <table class="rc-table">
+                                        <colgroup>
+                                            <col style="width:15%">
+                                            <col style="width:85%">
+                                        </colgroup>
+                                        <thead>
+                                            <tr>
+                                                <th class="rc-center">Quarter</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td colspan="2" class="rc-center">&ndash;</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <!-- REPORT ON LEARNER'S OBSERVED VALUES -->
+                                <div class="rc-col-right">
+                                    <h2 class="report-card-title">Report on Learner's Observed Values</h2>
+                                    <table class="rc-table">
+                                        <colgroup>
+                                            <col style="width:20%">
+                                            <col style="width:44%">
+                                            <col style="width:9%">
+                                            <col style="width:9%">
+                                            <col style="width:9%">
+                                            <col style="width:9%">
+                                        </colgroup>
+                                        <thead>
+                                            <tr>
+                                                <th rowspan="2">Core Values</th>
+                                                <th rowspan="2">Behavior Statements</th>
+                                                <th colspan="4">Quarter</th>
+                                            </tr>
+                                            <tr>
+                                                <th>1</th>
+                                                <th>2</th>
+                                                <th>3</th>
+                                                <th>4</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>1. Maka-Diyos</td>
+                                                <td class="rc-statements">Expresses one's spiritual beliefs while respecting the spiritual beliefs of others.<br>Shows adherence to ethical principles by upholding truth</td>
+                                                <td></td><td></td><td></td><td></td>
+                                            </tr>
+                                            <tr>
+                                                <td>2. Makatao</td>
+                                                <td class="rc-statements">Is sensitive to individual, social, and cultural differences.<br>Demonstrates contributions towards solidarity</td>
+                                                <td></td><td></td><td></td><td></td>
+                                            </tr>
+                                            <tr>
+                                                <td>3. Makakalikasan</td>
+                                                <td class="rc-statements">Cares for the environment and utilizes resources wisely, judiciously, and economically</td>
+                                                <td></td><td></td><td></td><td></td>
+                                            </tr>
+                                            <tr>
+                                                <td>4. Makabansa</td>
+                                                <td class="rc-statements">Demonstrates pride in being a Filipino; exercises the rights and responsibilities of a Filipino citizen.<br>Demonstrates appropriate behavior in carrying out activities in the school, community, and country</td>
+                                                <td></td><td></td><td></td><td></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Legends -->
+                            <div class="rc-legends">
+                                <div class="rc-legend-block">
+                                    <table class="rc-legend-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Descriptors</th>
+                                                <th>Grading Scale</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>Outstanding</td><td>90-100</td><td>Passed</td></tr>
+                                            <tr><td>Very Satisfactory</td><td>85-89</td><td>Passed</td></tr>
+                                            <tr><td>Satisfactory</td><td>80-84</td><td>Passed</td></tr>
+                                            <tr><td>Fairly Satisfactory</td><td>75-79</td><td>Passed</td></tr>
+                                            <tr><td>Did Not Meet Expectations</td><td>Below 75</td><td>Failed</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div class="rc-legend-block">
+                                    <table class="rc-legend-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Marking</th>
+                                                <th>Non-numerical Rating</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>AO</td><td>Always Observed</td></tr>
+                                            <tr><td>SO</td><td>Sometimes Observed</td></tr>
+                                            <tr><td>RO</td><td>Rarely Observed</td></tr>
+                                            <tr><td>NO</td><td>Not Observed</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-grow-1"></div>
+
+                <!-- Start Footer Area -->
+                <footer class="footer-area bg-white text-center rounded-10 rounded-bottom-0">
+                    <p class="fs-16 text-body">&copy; <span class="text-secondary">School Management System</span> is Owned by <a href="https://stcyracademy.cloud/" target="_blank" class="text-decoration-none text-primary">St. Cyr Academy</a></p>
+                </footer>
+                <!-- End Footer Area -->
+            </div>
+        </div>
+        <!-- Start Main Content Area -->
+
+        <button class="btn btn-primary theme-settings-btn p-0 position-fixed z-2 text-center rounded-circle" style="bottom: 24px; right: 24px; width: 56px; height: 56px; line-height: 54px;" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling">
+            <i class="text-white ri-settings-3-fill fs-28" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Click On Theme Settings"></i>
+        </button>
+
+        <!-- Start Theme Setting Area -->
+        <div class="offcanvas offcanvas-end bg-white border-0" data-bs-scroll="true" data-bs-backdrop="true" tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel" style="box-shadow: 0 4px 20px #2f8fe812 !important; max-width: 300px;">
+            <div class="offcanvas-header bg-light p-20">
+                <h5 class="offcanvas-title fs-18 fw-medium" id="offcanvasScrollingLabel">Configuration Panel</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body p-0 overflow-hidden">
+                <div class="last-child-none" style="max-height: 858px;" data-simplebar>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">RTL Mode</h4>
+                        <div class="rtl-btn">
+                            <label id="switch">
+                                <input type="checkbox" onchange="toggleTheme()" class="toggle-switch rtl-switch" id="slider">
+                            </label>
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Only Sidebar Dark</h4>
+                        <div class="sidebar-light-dark" id="sidebar-light-dark">
+                            <input type="checkbox" class="toggle-switch sidebar-dark-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Only Header Dark</h4>
+                        <div class="header-light-dark" id="header-light-dark">
+                            <input type="checkbox" class="toggle-switch header-dark-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Right Sidebar</h4>
+                        <div class="right-sidebar" id="right-sidebar">
+                            <input type="checkbox" class="toggle-switch right-sidebar-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Hide Sidebar</h4>
+                        <div class="icon-sidebar" id="icon-sidebar">
+                            <input type="checkbox" class="toggle-switch icon-sidebar-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Bordered Card</h4>
+                        <div class="card-border" id="card-border">
+                            <input type="checkbox" class="toggle-switch border-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Card Border Radius</h4>
+                        <div class="card-radius-square" id="card-radius-square">
+                            <input type="checkbox" class="toggle-switch card-radius-switch">
+                        </div>
+                    </div>
+
+                    <div class="p-20 border-bottom child">
+                        <a href="#" class="btn btn-primary text-white">
+                            SMS
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Theme Setting Area -->
+
+        <!-- Link Of JS File -->
+        <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <script src="assets/js/sidebar-menu.js"></script>
+        <script src="assets/js/quill.min.js"></script>
+        <script src="assets/js/data-table.js"></script>
+        <script src="assets/js/prism.js"></script>
+        <script src="assets/js/clipboard.min.js"></script>
+        <script src="assets/js/simplebar.min.js"></script>
+        <script src="assets/js/apexcharts.min.js"></script>
+        <script src="assets/js/echarts.min.js"></script>
+        <script src="assets/js/swiper-bundle.min.js"></script>
+        <script src="assets/js/fullcalendar.main.js"></script>
+        <script src="assets/js/jsvectormap.min.js"></script>
+        <script src="assets/js/world-merc.js"></script>
+        <script src="assets/js/custom/apexcharts.js"></script>
+        <script src="assets/js/custom/echarts.js"></script>
+        <script src="assets/js/custom/maps.js"></script>
+        <script src="assets/js/custom/custom.js"></script>
+    <script>
+        // Report card loader -------------------------------------------------
+        // Reads ?studentNumber=... and fills every section from the live APIs:
+        //   /api/students/profile/{no} -> header (name, level, section)
+        //   /api/grades/per-student    -> Learning Areas grades per quarter + final
+        //   /api/traits/student/{no}   -> observed values (traits) per quarter
+        //   /api/configuration/1       -> school year shown in the header
+        // The Remarks column is derived from the final grade descriptor; it no
+        // longer comes from the quarterly remarks API.
+        (function () {
+            const DEFAULT_SCHOOL_YEAR = "2026-2027";
+            const QUARTERS = ["Q1", "Q2", "Q3", "Q4"];
+            const TRAIT_FIELDS = ["traits1", "traits2", "traits3", "traits4"];
+            const TRAIT_LABELS = {
+                AO: "Always Observed",
+                SO: "Sometimes Observed",
+                RO: "Rarely Observed",
+                NO: "Not Observed"
+            };
+
+            // Maps a final grade to the report card remark using the descriptor
+            // legend printed at the bottom of the page:
+            //   90-100 Outstanding | 85-89 Very Satisfactory | 80-84 Satisfactory
+            //   75-79 Fairly Satisfactory | below 75 Did Not Meet Expectations
+            const descriptorFor = (grade) => {
+                if (grade == null || !Number.isFinite(grade)) return "";
+                if (grade >= 90) return "Outstanding";
+                if (grade >= 85) return "Very Satisfactory";
+                if (grade >= 80) return "Satisfactory";
+                if (grade >= 75) return "Fairly Satisfactory";
+                return "Did Not Meet Expectations";
+            };
+
+            // Canonical DepEd order for the Learning Areas table. Music/Arts/PE/
+            // Health render as indented MAPEH components (rc-sub), mirroring the
+            // static template. Subject names from the grades API are matched
+            // case-insensitively against these patterns.
+            const SUBJECT_ORDER = [
+                { pattern: /mtb/i, label: 'MTB-MLE <span class="rc-note">(Grades 1 to 3)</span>' },
+                { pattern: /filipino/i, label: "Filipino" },
+                { pattern: /english/i, label: "English" },
+                { pattern: /math/i, label: "Mathematics" },
+                { pattern: /science/i, label: "Science" },
+                { pattern: /araling/i, label: "Araling Panlipunan (AP)" },
+                { pattern: /pagpapakatao/i, label: "Edukasyon sa Pagpapakatao (EsP)" },
+                { pattern: /pantahanan|epp|tle/i, label: "Edukasyong Pantahanan at Pangkabuhayan (EPP) / TLE" },
+                { pattern: /mapeh/i, label: "MAPEH" },
+                { pattern: /^music$/i, label: "Music", sub: true },
+                { pattern: /^arts$/i, label: "Arts", sub: true },
+                { pattern: /^pe$|physical/i, label: "PE", sub: true },
+                { pattern: /health/i, label: "Health", sub: true }
+            ];
+
+            const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+            }[ch]));
+
+            const prettyEnum = (value) => String(value ?? "").trim().replace(/_/g, " ")
+                .replace(/\b\w/g, (ch) => ch.toUpperCase());
+
+            // Renders a stored trait value using its short marking (AO, SO, RO,
+            // NO) as shown in the legend at the bottom of the report card.
+            // Unknown or free-text values pass through (HTML-escaped) untouched.
+            const formatTrait = (value) => {
+                const raw = String(value ?? "").trim();
+                if (!raw) return "";
+                const code = raw.toUpperCase();
+                return TRAIT_LABELS[code] ? code : escapeHtml(raw);
+            };
+
+            // Full non-numerical rating text ("Always Observed") for a stored
+            // trait code; unknown or free-text values pass through untouched.
+            const traitRatingText = (value) => {
+                const raw = String(value ?? "").trim();
+                if (!raw) return "";
+                return TRAIT_LABELS[raw.toUpperCase()] ?? raw;
+            };
+
+            const matchSubject = (name) =>
+                SUBJECT_ORDER.find((entry) => entry.pattern.test(String(name ?? "").trim())) || null;
+
+            const getJson = async (url) => {
+                const res = await fetch(url, { credentials: "include" });
+                if (res.status === 401) {
+                    window.location.href = "sign-in.html";
+                    throw new Error("Not signed in");
+                }
+                if (!res.ok) throw new Error(`${url} -> ${res.status}`);
+                return res.json();
+            };
+
+            // Accepts a Spring Page response or a plain array.
+            const pageContent = (data) =>
+                Array.isArray(data?.content) ? data.content : Array.isArray(data) ? data : [];
+            async function loadReportCard() {
+                const learningBody = document.querySelector(".rc-col-left tbody");
+                const traitRows = document.querySelectorAll(".rc-col-right tbody tr");
+                const remarksBody = document.querySelector(".rc-col-middle tbody");
+                const studentNumber = new URLSearchParams(window.location.search).get("studentNumber");
+
+                if (!studentNumber || !studentNumber.trim()) {
+                    if (learningBody) {
+                        learningBody.innerHTML =
+                            '<tr><td colspan="8" class="rc-center">No student selected.</td></tr>';
+                    }
+                    if (remarksBody) {
+                        remarksBody.innerHTML =
+                            '<tr><td colspan="3" class="rc-center">No student selected.</td></tr>';
+                    }
+                    return;
+                }
+
+                if (learningBody) {
+                    learningBody.innerHTML =
+                        '<tr><td colspan="8" class="rc-center">Loading report card&hellip;</td></tr>';
+                }
+                if (remarksBody) {
+                    remarksBody.innerHTML =
+                        '<tr><td colspan="3" class="rc-center">Loading remarks&hellip;</td></tr>';
+                }
+
+                // School year comes from system configuration so the report card
+                // always matches the rest of the app; fall back to the default.
+                let schoolYear = DEFAULT_SCHOOL_YEAR;
+                let config = null;
+                try {
+                    config = await getJson("/api/configuration/1");
+                    schoolYear = String(config?.schoolYear ?? "").trim() || DEFAULT_SCHOOL_YEAR;
+                } catch (err) {
+                    console.warn("Unable to read system configuration, using the default school year", err);
+                }
+                const yearLabel = document.getElementById("rcSchoolYear");
+                if (yearLabel) yearLabel.textContent = schoolYear;
+
+                // Each call fails independently so one missing dataset doesn't
+                // blank out the whole report card.
+                const [profile, gradeData, traitsData, remarksData] = await Promise.all([
+                    getJson(`/api/students/profile/${encodeURIComponent(studentNumber)}`).catch(() => null),
+                    getJson(`/api/grades/per-student?studentNumber=${encodeURIComponent(studentNumber)}&schoolYear=${encodeURIComponent(schoolYear)}&page=0&size=1000`).catch(() => []),
+                    getJson(`/api/traits/student/${encodeURIComponent(studentNumber)}?schoolYear=${encodeURIComponent(schoolYear)}&page=0&size=500`).catch(() => []),
+                    getJson(`/api/remarks/student/${encodeURIComponent(studentNumber)}?schoolYear=${encodeURIComponent(schoolYear)}&page=0&size=500`).catch(() => [])
+                ]);
+
+                // A quarter's grade is shown only when BOTH the school-wide
+                // configuration toggle (gradingQ1..Q4) AND the student's own
+                // per-quarter flag (enableQ1..Q4) are true. A missing config
+                // falls back to the entity defaults (Q1-Q3 open, Q4 closed).
+                const configQuarterGate = {
+                    Q1: config?.gradingQ1 ?? true,
+                    Q2: config?.gradingQ2 ?? true,
+                    Q3: config?.gradingQ3 ?? true,
+                    Q4: config?.gradingQ4 ?? false
+                };
+                const visibleQuarters = QUARTERS.filter((quarter) =>
+                    configQuarterGate[quarter] && profile?.[`enable${quarter}`] === true
+                );
+
+                renderHeader(profile, gradeData, studentNumber);
+                renderLearningAreas(learningBody, gradeData, visibleQuarters);
+                renderTraits(traitRows, traitsData);
+                renderQuarterlyRemarks(remarksBody, remarksData);
+                markHiddenQuarterColumns(visibleQuarters);
+            }
+
+            function renderHeader(profile, gradeData, studentNumber) {
+                const fallback = pageContent(gradeData)[0] ?? {};
+                const name = profile
+                    ? [profile.lastName, profile.firstName].filter(Boolean).join(", ")
+                    : (fallback.studentName ?? "");
+                const nameEl = document.getElementById("rcStudentName");
+                if (nameEl) nameEl.textContent = name || "\u2013";
+                const numberEl = document.getElementById("rcStudentNumber");
+                if (numberEl) numberEl.textContent = `(${studentNumber})`;
+                const level = profile?.level ?? fallback.level;
+                const section = profile?.section ?? fallback.section;
+                const classEl = document.getElementById("rcLevelSection");
+                if (classEl) {
+                    classEl.textContent =
+                        [prettyEnum(level), prettyEnum(section)].filter(Boolean).join(" - ") || "\u2013";
+                }
+                if (name) document.title = `St. Cyr Academy - Report Card - ${name}`;
+            }
+            function renderLearningAreas(learningBody, gradeData, visibleQuarters) {
+                if (!learningBody) return;
+                // Quarters that are locked (by system configuration or by the
+                // student's own enableQ* flag) never display a grade and are
+                // excluded from the final grade computation. Fail closed: only a
+                // missing argument (defensive) reverts to showing every quarter.
+                const shownQuarters = Array.isArray(visibleQuarters) ? visibleQuarters : QUARTERS;
+
+                // subject name -> { quarters: { Q1: avg } }
+                const bySubject = {};
+                const subjectBucket = (name) => {
+                    const key = String(name ?? "").trim() || "Unassigned";
+                    return (bySubject[key] ??= { quarters: {} });
+                };
+
+                pageContent(gradeData).forEach((row) => {
+                    const bucket = subjectBucket(row.subject);
+                    const quarter = String(row.quarter ?? "").toUpperCase();
+                    const avg = Number(row.averageGrade);
+                    if (QUARTERS.includes(quarter) && Number.isFinite(avg)) {
+                        bucket.quarters[quarter] = avg;
+                    }
+                });
+
+                if (!Object.keys(bySubject).length) {
+                    learningBody.innerHTML =
+                        '<tr><td colspan="8" class="rc-center">No grade records found.</td></tr>';
+                    return;
+                }
+
+                // Group subject names under the canonical rows (unmatched subjects
+                // are appended at the end with their own name as the label).
+                const groups = SUBJECT_ORDER.map((entry) => ({ label: entry.label, sub: entry.sub === true, names: [] }));
+                Object.keys(bySubject).forEach((name) => {
+                    const entry = matchSubject(name);
+                    if (entry) {
+                        groups[SUBJECT_ORDER.indexOf(entry)].names.push(name);
+                    } else {
+                        groups.push({ label: escapeHtml(name), sub: false, names: [name] });
+                    }
+                });
+
+                const finals = [];
+                const rowsHtml = groups.filter((group) => group.names.length).map((group) => {
+                    const quarterAvgs = QUARTERS.map((quarter) => {
+                        if (!shownQuarters.includes(quarter)) return null;
+                        const values = group.names
+                            .map((name) => bySubject[name].quarters[quarter])
+                            .filter((value) => Number.isFinite(value));
+                        return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
+                    });
+
+                    const available = quarterAvgs.filter((value) => value != null);
+                    const finalGrade = available.length
+                        ? Math.round(available.reduce((sum, value) => sum + value, 0) / available.length)
+                        : null;
+                    if (finalGrade != null) finals.push(finalGrade);
+
+                    // The Remarks column holds the descriptor of the final grade
+                    // (e.g. 95 -> Outstanding), matching the printed legend.
+                    const remark = descriptorFor(finalGrade);
+
+                    return `<tr>
+                        <td${group.sub ? ' class="rc-sub"' : ""}>${group.label}</td>
+                        ${quarterAvgs.map((avg) => `<td class="rc-center">${avg == null ? "&ndash;" : avg.toFixed(2)}</td>`).join("")}
+                        <td class="rc-spacer"></td>
+                        <td class="rc-center">${finalGrade ?? ""}</td>
+                        <td>${escapeHtml(remark)}</td>
+                    </tr>`;
+                }).join("");
+
+                const generalAverage = finals.length
+                    ? Math.round(finals.reduce((sum, value) => sum + value, 0) / finals.length)
+                    : "";
+
+                learningBody.innerHTML = `${rowsHtml}
+                    <tr>
+                        <td colspan="6" class="rc-general-avg">General Average</td>
+                        <td class="rc-general-avg">${generalAverage}</td>
+                        <td>${escapeHtml(descriptorFor(finals.length ? Number(generalAverage) : null))}</td>
+                    </tr>`;
+            }
+            // Visually marks the quarter column headers (1-4) whose grades are
+            // locked for this student so the dashes below read as intentional.
+            function markHiddenQuarterColumns(visibleQuarters) {
+                if (!Array.isArray(visibleQuarters)) return;
+                const quarterHeaderCells = document.querySelectorAll(".rc-col-left thead tr:last-child th");
+                quarterHeaderCells.forEach((cell, index) => {
+                    cell.classList.toggle("rc-quarter-locked", !visibleQuarters.includes(QUARTERS[index]));
+                });
+            }
+
+            // Fills the middle Quarterly Remarks table from
+            // /api/remarks/student/{studentNumber} (Quarter | Remarks),
+            // ordered by Q1..Q4 then learning area. The learning area is
+            // intentionally not shown; only Quarter and Remarks are rendered.
+            function renderQuarterlyRemarks(remarksBody, remarksData) {
+                if (!remarksBody) return;
+                const rows = pageContent(remarksData)
+                    .map((row) => ({
+                        subject: String(row.subject ?? "").trim() || "Unassigned",
+                        quarter: String(row.quarter ?? "").toUpperCase(),
+                        text: String(row.remarks ?? "").trim()
+                    }))
+                    .filter((entry) => entry.text)
+                    .sort((a, b) =>
+                        QUARTERS.indexOf(a.quarter) - QUARTERS.indexOf(b.quarter) ||
+                        a.subject.localeCompare(b.subject));
+                if (!rows.length) {
+                    remarksBody.innerHTML =
+                        '<tr><td colspan="2" class="rc-center">No remarks records found.</td></tr>';
+                    return;
+                }
+                remarksBody.innerHTML = rows.map((entry) => `<tr>
+                        <td class="rc-center">${escapeHtml(QUARTERS.includes(entry.quarter) ? entry.quarter : "")}</td>
+                        <td class="rc-note">${escapeHtml(entry.text)}</td>
+                    </tr>`).join("");
+            }
+
+            function renderTraits(traitRows, traitsData) {
+                const byQuarter = {};
+                pageContent(traitsData).forEach((row) => {
+                    const quarter = String(row.quarter ?? "").toUpperCase();
+                    if (QUARTERS.includes(quarter)) byQuarter[quarter] = row;
+                });
+
+                traitRows.forEach((row, index) => {
+                    const cells = row.querySelectorAll("td");
+                    // Row layout: [0] core value, [1] non-numerical rating,
+                    // [2..5] quarter codes Q1-Q4.
+                    if (cells.length < 6) return;
+                    // The Behavior Statements cell carries the full non-numerical
+                    // rating (e.g. "Always Observed"), taken from the most recent
+                    // quarter that holds a rating for this core value.
+                    const latestRated = [...QUARTERS].reverse().find((quarter) =>
+                        String(byQuarter[quarter]?.[TRAIT_FIELDS[index]] ?? "").trim()
+                    );
+                    cells[1].textContent = latestRated
+                        ? traitRatingText(byQuarter[latestRated][TRAIT_FIELDS[index]])
+                        : "";
+                    // Each Quarter column shows the short marking (AO/SO/RO/NO).
+                    QUARTERS.forEach((quarter, quarterIndex) => {
+                        const record = byQuarter[quarter];
+                        const cell = cells[quarterIndex + 2];
+                        cell.innerHTML = record ? formatTrait(record[TRAIT_FIELDS[index]]) : "";
+                        cell.classList.add("rc-center");
+                    });
+                });
+            }
+
+            loadReportCard().catch((err) => {
+                console.error("Failed to load report card", err);
+                const learningBody = document.querySelector(".rc-col-left tbody");
+                if (learningBody) {
+                    learningBody.innerHTML =
+                        '<tr><td colspan="8" class="rc-center">Failed to load the report card. Please try again.</td></tr>';
+                }
+            });
+        })();
+    </script>
+    </body>
+</html>

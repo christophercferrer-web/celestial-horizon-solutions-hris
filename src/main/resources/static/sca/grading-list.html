@@ -1,0 +1,2180 @@
+<!DOCTYPE html>
+<html lang="zxx">
+    <head>
+		<script src="assets/js/auth.js"></script>
+		<script src="assets/js/alert.js"></script>
+		<!-- SheetJS for Excel export -->
+		<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+		<!-- Required meta tags -->
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+		<!-- Links Of CSS File -->
+		<link rel="stylesheet" href="assets/css/sidebar-menu.css">
+		<link rel="stylesheet" href="assets/css/simplebar.css">
+		<link rel="stylesheet" href="assets/css/prism.css">
+        <link rel="stylesheet" href="assets/css/quill.snow.css">
+        <link rel="stylesheet" href="assets/css/remixicon.css">
+        <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+        <link rel="stylesheet" href="assets/css/jsvectormap.min.css">
+		<link rel="stylesheet" href="assets/css/style.css">
+		
+		<!-- Favicon -->
+		<link rel="icon" type="image/png" href="assets/images/logo-icon3.png">
+        
+		<!-- Title -->
+		<title>St. Cyr Academy - Student Management System</title>
+    </head>
+    <body class="bg-body-bg">
+        
+        <!-- Start Preloader Area -->
+        <div class="preloader" id="preloader">
+            <div class="preloader">
+                <div class="waviy position-relative">
+                    <span class="d-inline-block">S</span>
+                    <span class="d-inline-block">M</span>
+                    <span class="d-inline-block">S</span>
+                </div>
+            </div>
+        </div>
+        <!-- End Preloader Area -->
+
+        <!-- Start Sidebar Area -->
+        <div class="sidebar-area" id="sidebar-area">
+            <div class="logo position-relative d-flex align-items-center justify-content-between">
+                <a href="student-list.html" class="d-block text-decoration-none position-relative">
+                    <img src="assets/images/logo-icon.png" alt="logo-icon">
+                    <span class="logo-text text-secondary fw-semibold">SMS</span>
+                </a> 
+                <button class="sidebar-burger-menu-close bg-transparent py-3 border-0 opacity-0 z-n1 position-absolute top-50 end-0 translate-middle-y" id="sidebar-burger-menu-close">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(45deg);"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(-45deg);"></span>
+                </button>
+                <button class="sidebar-burger-menu bg-transparent p-0 border-0" id="sidebar-burger-menu">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                </button>
+            </div>
+			
+			<aside id="layout-menu" class="layout-menu menu-vertical menu active" data-simplebar>
+                <div class="menu-inner">
+                    <!-- your menu items here -->
+                </div>
+            </aside>
+            
+        </div>
+        <!-- End Sidebar Area -->
+
+        <!-- Start Main Content Area -->
+        <div class="container-fluid">
+            <div class="main-content d-flex flex-column">
+                <!-- Start Header Area -->
+                <header class="header-area bg-white mb-4 rounded-10 border border-white" id="header-area">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="left-header-content">
+                                <ul class="d-flex align-items-center ps-0 mb-0 list-unstyled justify-content-center justify-content-md-start">
+                                    <li class="d-xl-none">
+                                        <button class="header-burger-menu bg-transparent p-0 border-0 position-relative top-3" id="header-burger-menu">
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <form class="src-form position-relative">
+                                            <!-- <input type="text" class="form-control" placeholder="Search here..."> -->
+                                             <div class="brand-lockup" aria-label="ST. CYR ACADEMY School Management System"><span class="brand-mark">SCA</span><span class="brand-copy"><strong>ST. CYR ACADEMY</strong><small>School Management System</small></span></div>
+                                            <div class="src-btn position-absolute top-50 start-0 translate-middle-y bg-transparent p-0 border-0">
+                                                
+                                            </div>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6" id="navMenu">
+                            
+                        </div>
+                    </div>
+                </header>
+                <!-- End Header Area -->
+
+                <div class="main-content-container overflow-hidden">
+                    <div class="payroll-page-heading mb-4 mt-1" style="display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 24px;background:#fff;border:1px solid #fff;border-radius:10px;box-shadow:0 8px 24px rgba(30,58,95,.06);">
+                        <div class="payroll-page-heading-content" style="display:flex;align-items:center;gap:16px;min-width:0;">
+                            <div class="payroll-page-heading-icon" style="display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;flex-shrink:0;border-radius:10px;background:#e7f8f3;color:#0f9d8a;font-size:26px;">
+                                <i class="ri-book-open-line fs-26"></i>
+                            </div>
+                            <div>
+                                <h3 class="mb-1 fw-semibold">Grading List</h3>
+                                <span class="fs-14 text-secondary d-block">Update and manage student grades per quarter</span>
+                            </div>
+                        </div>
+
+                        <nav class="payroll-page-breadcrumb" aria-label="breadcrumb">
+                            <ol class="breadcrumb align-items-center mb-0 lh-1">
+                                <li class="breadcrumb-item active" aria-current="page">
+                                    <a href="student-list.html" class="text-decoration-none text-primary">Academics</a>
+                                </li>
+                                <li class="breadcrumb-item active" aria-current="page">
+                                    <span class="text-body">Grades</span>
+                                </li>
+                                <li class="breadcrumb-item active" aria-current="page">
+                                    <span class="text-secondary">Grading List</span>
+                                </li>
+                            </ol>
+                        </nav>
+                    </div>
+
+                    <!-- Start Stats Cards -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-6 col-xl-3">
+                            <div class="card bg-white rounded-10 border border-white mb-0 h-100">
+                                <div class="card-body p-20 d-flex align-items-center gap-3">
+                                    <span class="stat-icon stat-icon-primary">
+                                        <i class="ri-group-line fs-22"></i>
+                                    </span>
+                                    <div>
+                                        <span class="d-block fs-14 text-body mb-1">Total Students</span>
+                                        <h4 class="mb-0 fs-20 fw-semibold" id="statTotalStudents">0</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-xl-3">
+                            <div class="card bg-white rounded-10 border border-white mb-0 h-100">
+                                <div class="card-body p-20 d-flex align-items-center gap-3">
+                                    <span class="stat-icon stat-icon-info">
+                                        <i class="ri-edit-line fs-22"></i>
+                                    </span>
+                                    <div>
+                                        <span class="d-block fs-14 text-body mb-1">Average Initial Grade</span>
+                                        <h4 class="mb-0 fs-20 fw-semibold" id="statAvgInitial">&mdash;</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-xl-3">
+                            <div class="card bg-white rounded-10 border border-white mb-0 h-100">
+                                <div class="card-body p-20 d-flex align-items-center gap-3">
+                                    <span class="stat-icon stat-icon-success">
+                                        <i class="ri-graduation-cap-line fs-22"></i>
+                                    </span>
+                                    <div>
+                                        <span class="d-block fs-14 text-body mb-1">Average Final Grade</span>
+                                        <h4 class="mb-0 fs-20 fw-semibold" id="statAvgFinal">&mdash;</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-xl-3">
+                            <div class="card bg-white rounded-10 border border-white mb-0 h-100">
+                                <div class="card-body p-20 d-flex align-items-center gap-3">
+                                    <span class="stat-icon stat-icon-warning">
+                                        <i class="ri-award-line fs-22"></i>
+                                    </span>
+                                    <div>
+                                        <span class="d-block fs-14 text-body mb-1">Passing Rate</span>
+                                        <h4 class="mb-0 fs-20 fw-semibold" id="statPassRate">&mdash;</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Stats Cards -->
+                    
+                    <div class="card bg-white rounded-10 border border-white mb-4">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 p-20">
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <form class="table-src-form position-relative m-0" style="min-width:180px;max-width:340px;" onsubmit="event.preventDefault()">
+                                <i class="ri-search-line position-absolute top-50 start-0 translate-middle-y ps-3 text-secondary" style="font-size:18px;pointer-events:none;"></i>
+                                <input type="text" class="form-control ps-5 academic-toolbar-control" placeholder="Student Name">
+                            </form>
+
+                            <select id="quarterSelect" class="form-select w-auto rounded-3 academic-toolbar-control" style="margin-left: 20px; min-width: 140px; max-width: 180px;">
+                                <option value="Q1" selected>First Quarter</option>
+                                <option value="Q2">Second Quarter</option>
+                                <option value="Q3">Third Quarter</option>
+                                <option value="Q4">Fourth Quarter</option>
+                            </select>
+
+                            <!-- Filter badges populated from URL query params -->
+                            <div class="d-flex flex-wrap align-items-center gap-2">
+                                <span id="subjectBadge" class="badge rounded-pill d-none align-items-center gap-1 px-3 py-2 fw-normal academic-toolbar-control" style="background:rgba(47,143,232,.12);color:#2f8fe8;">
+                                    <i class="ri-book-open-line"></i> <span></span>
+                                </span>
+                                <span id="levelBadge" class="badge rounded-pill d-none align-items-center gap-1 px-3 py-2 fw-normal academic-toolbar-control" style="background:rgba(245,158,11,.12);color:#b45309;">
+                                    <i class="ri-stairs-line"></i> <span></span>
+                                </span>
+                                <span id="sectionBadge" class="badge rounded-pill d-none align-items-center gap-1 px-3 py-2 fw-normal academic-toolbar-control" style="background:rgba(16,185,129,.12);color:#0f766e;">
+                                    <i class="ri-team-line"></i> <span></span>
+                                </span>
+                            </div>
+                        </div>
+
+                            <div class="d-flex align-items-center flex-wrap gap-2">
+                                <span class="badge rounded-pill text-bg-light border px-3 py-2 fs-14 fw-normal academic-toolbar-control" title="Entries in the current view">
+                                    <i class="ri-list-check fs-16 align-middle me-1 text-primary"></i>
+                                    <span id="entriesCount">0</span> entries
+                                </span>
+                                <button type="button" class="btn btn-outline-secondary fw-normal academic-toolbar-control" onclick="resetFilters()" title="Clear search and reload">
+                                    <i class="ri-refresh-line fs-16 align-middle me-1"></i> Reset
+                                </button>
+                                <button type="button" id="recomputeGradesBtn" class="btn btn-warning fw-normal academic-toolbar-control" onclick="recomputeAllGrades()" title="Recalculate all initial and final grades for the classes currently in view">
+                                    <i class="ri-refresh-2-line fs-16 align-middle me-1"></i> Reload Grades
+                                </button>
+                                <button type="button" class="btn btn-success fw-normal text-white academic-toolbar-control" onclick="exportToExcel()" title="Download the current table as an Excel sheet">
+                                    <i class="ri-file-excel-2-fill fs-16 align-middle me-1"></i> Download Excel
+                                </button>
+                            </div>
+                        </div>
+
+                        <script>
+                            // Get query params from URL (case-insensitive)
+                            const params = new URLSearchParams(window.location.search);
+                            const getParamCI = (name) => {
+                                const key = Array.from(params.keys()).find(k => k.toLowerCase() === name.toLowerCase());
+                                return key ? params.get(key) : null;
+                            };
+
+                            // Populate filter badges from query params
+                            const subjectValue = getParamCI("subject");
+                            const levelValue = getParamCI("level");
+                            const sectionValue = getParamCI("section");
+
+                            if (subjectValue) {
+                                document.getElementById("subjectBadge").querySelector("span").textContent = subjectValue.toUpperCase();
+                                document.getElementById("subjectBadge").classList.remove("d-none");
+                            }
+                            if (levelValue) {
+                                document.getElementById("levelBadge").querySelector("span").textContent = levelValue;
+                                document.getElementById("levelBadge").classList.remove("d-none");
+                            }
+                            if (sectionValue) {
+                                document.getElementById("sectionBadge").querySelector("span").textContent = sectionValue;
+                                document.getElementById("sectionBadge").classList.remove("d-none");
+                            }
+                        </script>
+                        
+                        <div class="default-table-area mx-minus-1 style-two table-student-list">
+                            <div class="table-responsive">
+                                <table class="table align-middle grade-table">
+                                    <thead>
+                                        <tr id="studentTableHeader"></tr>
+                                    </thead>
+									<tbody id="studentTableBodys" class="style-two">
+										
+									</tbody>
+                                </table>
+                            </div>
+
+                            <div class="d-flex justify-content-center justify-content-sm-between align-items-center text-center flex-wrap gap-2 showing-wrap p-20">
+                                <span class="fs-15">Showing 1 to 140 of 150 entries</span>
+
+                                <nav class="custom-pagination" aria-label="Page navigation example">
+                                    <ul class="pagination mb-0 justify-content-center">
+                                        <li class="page-item">
+                                            <button class="page-link icon" aria-label="Previous">
+                                                <i class="material-symbols-outlined">west</i>
+                                            </button>
+                                        </li>
+                                        <li class="page-item">
+                                            <button class="page-link active">1</button>
+                                        </li>
+                                        <li class="page-item">
+                                            <button class="page-link">2</button>
+                                        </li>
+                                        <li class="page-item">
+                                            <button class="page-link">3</button>
+                                        </li>
+                                        <li class="page-item">
+                                            <button class="page-link icon" aria-label="Next">
+                                                <i class="material-symbols-outlined">east</i>
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-grow-1"></div>
+
+                <!-- Start Footer Area -->
+                <footer class="footer-area bg-white text-center rounded-10 rounded-bottom-0">
+                    <p class="fs-16 text-body">© <span class="text-secondary">School Management System</span> is Owned by <a href="https://stcyracademy.cloud/" target="_blank" class="text-decoration-none text-primary">St. Cyr Academy</a></p>
+                </footer>
+                <!-- End Footer Area -->
+            </div>
+        </div>
+        <!-- Start Main Content Area -->
+
+        <button class="btn btn-primary theme-settings-btn p-0 position-fixed z-2 text-center rounded-circle" style="bottom: 24px; right: 24px; width: 56px; height: 56px; line-height: 54px;" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling">
+            <i class="text-white ri-settings-3-fill fs-28" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Click On Theme Settings"></i>
+        </button>
+
+        <!-- Start Theme Setting Area -->
+        <div class="offcanvas offcanvas-end bg-white border-0" data-bs-scroll="true" data-bs-backdrop="true" tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel" style="box-shadow: 0 4px 20px #2f8fe812 !important; max-width: 300px;">
+            <div class="offcanvas-header bg-light p-20">
+                <h5 class="offcanvas-title fs-18 fw-medium" id="offcanvasScrollingLabel">Configuration Panel</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body p-0 overflow-hidden">
+                <div class="last-child-none" style="max-height: 858px;" data-simplebar>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">RTL Mode</h4>
+                        <div class="rtl-btn">
+                            <label id="switch">
+                                <input type="checkbox" onchange="toggleTheme()" class="toggle-switch rtl-switch" id="slider">
+                            </label>
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Only Sidebar Dark</h4>
+                        <div class="sidebar-light-dark" id="sidebar-light-dark">
+                            <input type="checkbox" class="toggle-switch sidebar-dark-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Only Header Dark</h4>
+                        <div class="header-light-dark" id="header-light-dark">
+                            <input type="checkbox" class="toggle-switch header-dark-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Right Sidebar</h4>
+                        <div class="right-sidebar" id="right-sidebar">
+                            <input type="checkbox" class="toggle-switch right-sidebar-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Hide Sidebar</h4>
+                        <div class="icon-sidebar" id="icon-sidebar">
+                            <input type="checkbox" class="toggle-switch icon-sidebar-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Bordered Card</h4>
+                        <div class="card-border" id="card-border">
+                            <input type="checkbox" class="toggle-switch border-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Card Border Radius</h4>
+                        <div class="card-radius-square" id="card-radius-square">
+                            <input type="checkbox" class="toggle-switch border-radius-switch">
+                        </div>
+                    </div>
+                    
+                    <div class="p-20 border-bottom child">
+                        <a href="#" class="btn btn-primary text-white">
+                            SMS
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Theme Setting Area -->
+     
+        <!-- Link Of JS File -->
+        <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <script src="assets/js/sidebar-menu.js"></script>
+        <script src="assets/js/quill.min.js"></script>
+        <script src="assets/js/data-table.js"></script>
+        <script src="assets/js/prism.js"></script>
+        <script src="assets/js/clipboard.min.js"></script>
+        <script src="assets/js/simplebar.min.js"></script>
+        <script src="assets/js/apexcharts.min.js"></script>
+        <script src="assets/js/echarts.min.js"></script>
+        <script src="assets/js/swiper-bundle.min.js"></script>
+        <script src="assets/js/fullcalendar.main.js"></script>
+        <script src="assets/js/jsvectormap.min.js"></script>
+        <script src="assets/js/world-merc.js"></script>
+        <script src="assets/js/custom/apexcharts.js"></script>
+        <script src="assets/js/custom/echarts.js"></script>
+        <script src="assets/js/custom/maps.js"></script>
+        <script src="assets/js/custom/custom.js"></script>
+		<style>
+            .grade-input {
+                min-width: 60px;  /* enough space for two-digit numbers */
+                height: 45px;
+                text-align: center;
+            }
+
+            .grade-input.inline-saving {
+                border-color: #f59e0b;
+                box-shadow: 0 0 0 0.2rem rgba(245, 158, 11, 0.2);
+            }
+            .grade-input.inline-saved {
+                border-color: #16a34a;
+                box-shadow: 0 0 0 0.2rem rgba(22, 163, 74, 0.2);
+            }
+            .grade-input.inline-save-error {
+                border-color: #dc2626;
+                box-shadow: 0 0 0 0.2rem rgba(220, 38, 38, 0.2);
+            }
+
+            .orange-text {
+                color: orange;
+            }
+
+            .green-text {
+                color: green;
+            }
+
+            .wwps-cell {
+                color: #ca8a04;
+                font-weight: 600;
+            }
+
+            .ptps-cell {
+                color: #ca8a04;
+                font-weight: 600;
+            }
+
+            .qaps-cell {
+                color: #ca8a04;
+                font-weight: 600;
+            }
+
+            .form-control:disabled {
+                color: #adb5bd !important; /* Bootstrap’s gray */
+            }
+
+            .academic-toolbar-control {
+                height: 46px;
+                min-height: 46px;
+                display: inline-flex;
+                align-items: center;
+            }
+
+            /* Summary stat cards */
+            .stat-icon {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 48px;
+                height: 48px;
+                border-radius: 10px;
+                flex-shrink: 0;
+            }
+            .stat-icon-primary { background: rgba(93, 79, 227, 0.12); color: #5d4fe3; }
+            .stat-icon-info    { background: rgba(47, 143, 232, 0.12); color: #2f8fe8; }
+            .stat-icon-success { background: rgba(22, 163, 74, 0.12); color: #16a34a; }
+            .stat-icon-warning { background: rgba(234, 154, 40, 0.12); color: #ea9a28; }
+
+            /* Table polish */
+            .grade-table thead tr {
+                background-color: #f1f5f9;
+            }
+            .grade-table thead th {
+                color: #475569;
+                font-size: 13px;
+                text-transform: uppercase;
+                letter-spacing: 0.4px;
+                white-space: nowrap;
+            }
+            .grade-table tbody tr:nth-of-type(even) {
+                background-color: #f8fafc;
+            }
+            .grade-table tbody tr:hover {
+                background-color: #eef2ff;
+            }
+            .grade-table th,
+            .grade-table td {
+                white-space: nowrap;
+            }
+
+            /* Dark mode overrides */
+            [data-theme="dark"] .grade-table thead tr {
+                background-color: #1e293b;
+            }
+            [data-theme="dark"] .grade-table thead th {
+                color: #cbd5e1;
+            }
+            [data-theme="dark"] .grade-table tbody tr:nth-of-type(even) {
+                background-color: #1a2234;
+            }
+            [data-theme="dark"] .grade-table tbody tr:hover {
+                background-color: #24304a;
+            }
+
+            /* Sticky "Student No." and "Student Name" columns */
+            .grade-table th.sticky-col,
+            .grade-table td.sticky-col {
+                position: sticky;
+                z-index: 2;
+            }
+            .grade-table thead th.sticky-col {
+                z-index: 3;
+            }
+            .grade-table th.sticky-col-1,
+            .grade-table td.sticky-col-1 {
+                left: 0;
+            }
+            /* The left offset for sticky-col-2 is set by JS to match the
+               actual rendered width of the "Student No." column. */
+
+            /* Sticky "Final Grade" + "Action" columns on the right side so
+               they stay visible while scrolling horizontally. The right
+               offsets are set by JS (adjustStickyColumns) to match the
+               actual rendered width of the "Action" column. */
+            .grade-table th.sticky-right,
+            .grade-table td.sticky-right {
+                position: sticky;
+                z-index: 2;
+            }
+            .grade-table th.sticky-right-final,
+            .grade-table td.sticky-right-final {
+                box-shadow: -8px 0 8px -8px rgba(15, 23, 42, 0.25);
+            }
+            .grade-table thead th.sticky-right {
+                z-index: 4;
+            }
+            .grade-table th.sticky-right-action,
+            .grade-table td.sticky-right-action {
+                right: 0;
+            }
+
+            /* Opaque backgrounds for the sticky cells. These selectors must
+               out-specify the template's own rules (e.g. `.default-table-area
+               .table-responsive .table tbody tr td { background: transparent }`)
+               otherwise the cells look see-through while scrolling. */
+            .default-table-area .table-responsive .grade-table thead tr th.sticky-col {
+                background-color: #e7effd; /* matches the template header cells */
+            }
+            .default-table-area .table-responsive .grade-table tbody tr td.sticky-col {
+                background-color: #ffffff;
+            }
+            .default-table-area .table-responsive .grade-table tbody tr:nth-of-type(even) td.sticky-col {
+                background-color: #f8fafc;
+            }
+            .default-table-area .table-responsive .grade-table tbody tr:hover td.sticky-col {
+                background-color: #eef2ff;
+            }
+            /* Opaque backgrounds for the right-pinned cells (Final Grade/Action). */
+            .default-table-area .table-responsive .grade-table thead tr th.sticky-right {
+                background-color: #e7effd; /* matches the template header cells */
+            }
+            .default-table-area .table-responsive .grade-table tbody tr td.sticky-right {
+                background-color: #ffffff;
+            }
+            .default-table-area .table-responsive .grade-table tbody tr:nth-of-type(even) td.sticky-right {
+                background-color: #f8fafc;
+            }
+            .default-table-area .table-responsive .grade-table tbody tr:hover td.sticky-right {
+                background-color: #eef2ff;
+            }
+            .default-table-area .table-responsive .grade-table tbody tr td.student-name-cell {
+                color: #334155;
+                font-weight: 500;
+            }
+
+            [data-theme="dark"] .default-table-area .table-responsive .grade-table thead tr th.sticky-col {
+                background-color: #131920; /* matches the dark header cells */
+            }
+            [data-theme="dark"] .default-table-area .table-responsive .grade-table tbody tr td.sticky-col {
+                background-color: #1b232d; /* matches the dark card background */
+            }
+            [data-theme="dark"] .default-table-area .table-responsive .grade-table tbody tr:nth-of-type(even) td.sticky-col {
+                background-color: #1a2234;
+            }
+            [data-theme="dark"] .default-table-area .table-responsive .grade-table thead tr th.sticky-right {
+                background-color: #131920; /* matches the dark header cells */
+            }
+            [data-theme="dark"] .default-table-area .table-responsive .grade-table tbody tr td.sticky-right {
+                background-color: #1b232d; /* matches the dark card background */
+            }
+            [data-theme="dark"] .default-table-area .table-responsive .grade-table tbody tr:nth-of-type(even) td.sticky-right {
+                background-color: #1a2234;
+            }
+            [data-theme="dark"] .default-table-area .table-responsive .grade-table tbody tr td.student-name-cell {
+                color: #e2e8f0 !important;
+            }
+            /* Frozen header: while scrolling down, the table's header row stays
+               pinned at the top of the table viewport. The table container
+               scrolls vertically (and keeps the existing horizontal scroll). */
+            .default-table-area.table-student-list .table-responsive {
+                max-height: max(400px, calc(100vh - 350px));
+                overflow-x: auto;
+                overflow-y: auto;
+            }
+            .default-table-area .table-responsive .grade-table thead th {
+                position: sticky;
+                top: 0;
+                z-index: 3;
+                background-color: #e7effd; /* opaque so rows hide under the header */
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+            }
+            [data-theme="dark"] .default-table-area .table-responsive .grade-table thead th {
+                background-color: #131920; /* matches the dark header cells */
+            }
+            /* The pinned column headers sit above the other header cells so they
+               never overlap while scrolling sideways. */
+            .default-table-area .table-responsive .grade-table thead th.sticky-col {
+                z-index: 4;
+            }
+            .default-table-area .table-responsive .grade-table thead th.sticky-right {
+                z-index: 4;
+            }
+
+            [data-theme="dark"] .default-table-area .table-responsive .grade-table tbody tr:hover td.sticky-col {
+                background-color: #24304a;
+            }
+            [data-theme="dark"] .default-table-area .table-responsive .grade-table tbody tr:hover td.sticky-right {
+                background-color: #24304a;
+            }
+
+            [data-theme="dark"] .wwps-cell {
+                color: #facc15;
+            }
+
+            [data-theme="dark"] .ptps-cell {
+                color: #facc15;
+            }
+
+            [data-theme="dark"] .qaps-cell {
+                color: #facc15;
+            }
+
+            .grade-table .gender-separator-row td {
+                padding: 12px 12px;
+                border-top: 1px solid #cbd5e1;
+                border-bottom: 1px solid #e2e8f0;
+                background: #f8fafc;
+            }
+            .grade-table .gender-separator-label {
+                font-size: 12px;
+                font-weight: 700;
+                letter-spacing: 0.5px;
+                text-transform: uppercase;
+                color: #475569;
+            }
+            .default-table-area .table-responsive .grade-table tbody tr.gender-separator-row td.sticky-col {
+                background: #f8fafc;
+            }
+            .default-table-area .table-responsive .grade-table tbody tr.gender-separator-row td.sticky-right {
+                background: #f8fafc;
+            }
+
+            [data-theme="dark"] .grade-table .gender-separator-row td {
+                border-top-color: #334155;
+                border-bottom-color: #334155;
+                background: #1f2937;
+            }
+            [data-theme="dark"] .grade-table .gender-separator-label {
+                color: #cbd5e1;
+            }
+            [data-theme="dark"] .default-table-area .table-responsive .grade-table tbody tr.gender-separator-row td.sticky-col {
+                background: #1f2937;
+            }
+            [data-theme="dark"] .default-table-area .table-responsive .grade-table tbody tr.gender-separator-row td.sticky-right {
+                background: #1f2937;
+            }
+        </style>
+		<script>
+        function getQueryParam(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        let currentInlineGrade = null;
+
+        function toQuarterKey(value) {
+            return String(value || "").trim().toUpperCase();
+        }
+
+        function getInlineGradeIdFromQuarter(quarter) {
+            const quarterKey = toQuarterKey(quarter);
+            if (quarterKey === "Q1") return 1;
+            if (quarterKey === "Q2") return 2;
+            if (quarterKey === "Q3") return 3;
+            if (quarterKey === "Q4") return 4;
+            return 1;
+        }
+
+        function getQuarterAliases(quarterKey) {
+            if (quarterKey === "Q1") return ["Q1", "FIRST QUARTER", "1ST QUARTER"];
+            if (quarterKey === "Q2") return ["Q2", "SECOND QUARTER", "2ND QUARTER"];
+            if (quarterKey === "Q3") return ["Q3", "THIRD QUARTER", "3RD QUARTER"];
+            if (quarterKey === "Q4") return ["Q4", "FOURTH QUARTER", "4TH QUARTER"];
+            return [quarterKey];
+        }
+
+        function hasInlineGradeValues(record) {
+            if (!record || typeof record !== "object") return false;
+            for (let i = 1; i <= 10; i++) {
+                if (record[`ww${i}`] != null) return true;
+            }
+            for (let i = 1; i <= 5; i++) {
+                if (record[`pt${i}`] != null) return true;
+            }
+            return record.qa != null;
+        }
+
+        function normalizeInlineGradeRecords(payload) {
+            if (Array.isArray(payload)) return payload;
+            if (Array.isArray(payload?.content)) return payload.content;
+
+            // Handle Spring Data REST style response shape.
+            if (payload?._embedded && typeof payload._embedded === "object") {
+                const embeddedArrays = Object.values(payload._embedded).filter(Array.isArray);
+                if (embeddedArrays.length > 0) {
+                    return embeddedArrays[0];
+                }
+            }
+
+            return [];
+        }
+
+        function matchesQuarterAlias(record, aliases) {
+            const q = toQuarterKey(record?.quarter);
+            return aliases.includes(q);
+        }
+
+        function normalizeText(value) {
+            return String(value || "").trim().toUpperCase();
+        }
+
+        function normalizeNumber(value) {
+            const n = Number(value);
+            return Number.isNaN(n) ? null : n;
+        }
+
+        function getInlineContextFromQuery() {
+            return {
+                subjectId: normalizeNumber(getQueryParam("subjectId")),
+                teacherId: normalizeNumber(getQueryParam("teacherId")),
+                level: normalizeText(getQueryParam("level")),
+                section: normalizeText(getQueryParam("Section") || getQueryParam("section"))
+            };
+        }
+
+        function matchesInlineContext(record, context) {
+            const subjectIdMatches = context.subjectId == null
+                ? true
+                : normalizeNumber(record?.subjectId) === context.subjectId;
+            const teacherIdMatches = context.teacherId == null
+                ? true
+                : normalizeNumber(record?.teacherId) === context.teacherId;
+            const levelMatches = !context.level
+                ? true
+                : normalizeText(record?.level) === context.level;
+            const sectionMatches = !context.section
+                ? true
+                : normalizeText(record?.section) === context.section;
+
+            return subjectIdMatches && teacherIdMatches && levelMatches && sectionMatches;
+        }
+
+        function pickInlineRecord(records, aliases, quarterId, context) {
+            if (!Array.isArray(records) || records.length === 0) return null;
+
+            const quarterMatches = records.filter((item) => matchesQuarterAlias(item, aliases));
+            const quarterAndContextMatches = quarterMatches.filter((item) => matchesInlineContext(item, context));
+
+            const exactQuarterAndContextWithValues = quarterAndContextMatches.find((item) => hasInlineGradeValues(item));
+            if (exactQuarterAndContextWithValues) return exactQuarterAndContextWithValues;
+
+            const exactQuarterAndContext = quarterAndContextMatches[0];
+            if (exactQuarterAndContext) return exactQuarterAndContext;
+
+            const exactQuarterWithValues = quarterMatches.find((item) => hasInlineGradeValues(item));
+            if (exactQuarterWithValues) return exactQuarterWithValues;
+
+            const exactQuarter = quarterMatches[0];
+            if (exactQuarter) return exactQuarter;
+
+            const idMatch = records.find((item) => Number(item?.id) === Number(quarterId) && matchesInlineContext(item, context));
+            if (idMatch) return idMatch;
+
+            return null;
+        }
+
+        function buildInlineContextQuery(context) {
+            const params = new URLSearchParams();
+            if (context?.subjectId != null) params.set("subjectId", String(context.subjectId));
+            if (context?.teacherId != null) params.set("teacherId", String(context.teacherId));
+            if (context?.level) params.set("level", context.level);
+            if (context?.section) params.set("section", context.section);
+            const query = params.toString();
+            return query ? `?${query}` : "";
+        }
+
+        async function fetchInlineGradeByQuarterId(quarterId, quarterKey, context) {
+            const aliases = getQuarterAliases(quarterKey);
+            const contextQuery = buildInlineContextQuery(context);
+
+            // First try the collection endpoint and match by quarter label.
+            const byQuarter = await fetch("/api/inline-grades", { credentials: "include" });
+            if (byQuarter.ok) {
+                const allRecordsRaw = await byQuarter.json();
+                const allRecords = normalizeInlineGradeRecords(allRecordsRaw);
+                const matched = pickInlineRecord(allRecords, aliases, quarterId, context);
+                if (matched) {
+                    return matched;
+                }
+            }
+
+            // Then try requested singular route.
+            const primary = await fetch(`/api/inline-grade/${quarterId}${contextQuery}`, { credentials: "include" });
+            if (primary.ok) {
+                const record = await primary.json();
+                if (record && matchesQuarterAlias(record, aliases) && matchesInlineContext(record, context)) {
+                    return record;
+                }
+            }
+
+            // Last fallback: existing plural-by-id route.
+            const fallback = await fetch(`/api/inline-grades/${quarterId}${contextQuery}`, { credentials: "include" });
+            if (fallback.ok) {
+                const record = await fallback.json();
+                if (record && matchesQuarterAlias(record, aliases) && matchesInlineContext(record, context)) {
+                    return record;
+                }
+            }
+
+            return null;
+        }
+
+        async function putInlineGradeByQuarterId(quarterId, payload) {
+            const contextQuery = buildInlineContextQuery({
+                subjectId: payload?.subjectId,
+                teacherId: payload?.teacherId,
+                level: normalizeText(payload?.level),
+                section: normalizeText(payload?.section)
+            });
+
+            // Prefer the requested singular route, then fall back to existing plural route.
+            let response = await fetch(`/api/inline-grade/${quarterId}${contextQuery}`, {
+                method: "PUT",
+                credentials: "include",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+                response = await fetch(`/api/inline-grades/${quarterId}${contextQuery}`, {
+                    method: "PUT",
+                    credentials: "include",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+            }
+
+            if (!response.ok) {
+                const message = await response.text();
+                throw new Error(message || "Failed to update inline grade");
+            }
+
+            return response.json();
+        }
+
+        function formatInlineValue(value) {
+            return value == null ? "" : value;
+        }
+
+        function computeInlineWwTotal() {
+            let total = 0;
+            for (let i = 1; i <= 10; i++) {
+                const value = Number(currentInlineGrade?.[`ww${i}`]);
+                if (!Number.isNaN(value)) {
+                    total += value;
+                }
+            }
+            return total;
+        }
+
+        function computeInlinePtTotal() {
+            let total = 0;
+            for (let i = 1; i <= 5; i++) {
+                const value = Number(currentInlineGrade?.[`pt${i}`]);
+                if (!Number.isNaN(value)) {
+                    total += value;
+                }
+            }
+            return total;
+        }
+
+        function computeInlineQaValue() {
+            const value = Number(currentInlineGrade?.qa);
+            return Number.isNaN(value) ? 0 : value;
+        }
+
+        function formatSyncedScore(value) {
+            return Number.isInteger(value) ? String(value) : value.toFixed(2);
+        }
+
+        // Compare the value stored/shown in a cell with a freshly computed one.
+        // Used so grades are only written back to the API when they changed.
+        function scoreMatches(displayedValue, computedValue) {
+            const shown = Number(displayedValue);
+            return Number.isFinite(shown) && Math.abs(shown - computedValue) < 0.005;
+        }
+
+        function usesSpecialUpperLevelWeights(row) {
+            const subjectId = Number(row.dataset.subjectId || getQueryParam("subjectId"));
+            const level = String(row.dataset.level || getQueryParam("level") || "").toUpperCase().replace(/[ -]/g, "_");
+            return subjectId === 6 && ["GRADE_1", "GRADE_2", "GRADE_3", "GRADE_4", "GRADE_5", "GRADE_6"].includes(level);
+        }
+
+        // `recalculateDerived` controls whether the derived WS, initial and final
+        // grades are recomputed and persisted. It is switched off while merely
+        // rendering the table so that loading a page never writes to the server;
+        // recalculation only runs once a grade input actually changes.
+        async function syncInlineWpsToAllRows({ recalculateDerived = true } = {}) {
+            const inlineWwTotal = computeInlineWwTotal();
+            const rows = Array.from(document.querySelectorAll("#studentTableBodys tr[data-id]"));
+
+            // Reflect the inline WW total in all WPS cells.
+            rows.forEach((row) => {
+                const wwpsCell = row.querySelector(".wwps-cell");
+                if (wwpsCell) {
+                    wwpsCell.textContent = formatSyncedScore(inlineWwTotal);
+                }
+            });
+
+            if (!recalculateDerived) return;
+
+            // Recalculate each row's WW WS using the synchronized WPS value.
+            await Promise.all(rows.map((row) => recalcWWTotal(row.getAttribute("data-id"))));
+            await Promise.all(rows.map((row) => recalcInitialAndFinal(row.getAttribute("data-id"))));
+        }
+
+        async function syncInlinePpsToAllRows({ recalculateDerived = true } = {}) {
+            const inlinePtTotal = computeInlinePtTotal();
+            const rows = Array.from(document.querySelectorAll("#studentTableBodys tr[data-id]"));
+
+            // Reflect the inline PT total in all PPS cells.
+            rows.forEach((row) => {
+                const ptpsCell = row.querySelector(".ptps-cell");
+                if (ptpsCell) {
+                    ptpsCell.textContent = formatSyncedScore(inlinePtTotal);
+                }
+            });
+
+            if (!recalculateDerived) return;
+
+            // Recalculate each row's PT WS using the synchronized PPS value.
+            await Promise.all(rows.map((row) => recalcPTTotal(row.getAttribute("data-id"))));
+            await Promise.all(rows.map((row) => recalcInitialAndFinal(row.getAttribute("data-id"))));
+        }
+
+        async function syncInlineQpsToAllRows({ recalculateDerived = true } = {}) {
+            const inlineQaValue = computeInlineQaValue();
+            const rows = Array.from(document.querySelectorAll("#studentTableBodys tr[data-id]"));
+
+            // Reflect the inline QA value in all QPS cells.
+            rows.forEach((row) => {
+                const qapsCell = row.querySelector(".qaps-cell");
+                if (qapsCell) {
+                    qapsCell.textContent = formatSyncedScore(inlineQaValue);
+                }
+            });
+
+            if (!recalculateDerived) return;
+
+            // Recalculate each row's QA WS using the synchronized QPS value.
+            await Promise.all(rows.map((row) => recalcQATotal(row.getAttribute("data-id"))));
+            await Promise.all(rows.map((row) => recalcInitialAndFinal(row.getAttribute("data-id"))));
+        }
+
+        async function loadInlineGradeForQuarter(quarter) {
+            const selectedQuarter = quarter || "Q1";
+            const quarterId = getInlineGradeIdFromQuarter(selectedQuarter);
+            const quarterKey = toQuarterKey(selectedQuarter);
+            const context = getInlineContextFromQuery();
+            try {
+                const record = await fetchInlineGradeByQuarterId(quarterId, quarterKey, context);
+                currentInlineGrade = record || {
+                    id: quarterId,
+                    quarter: selectedQuarter,
+                    subjectId: context.subjectId,
+                    level: context.level || null,
+                    section: context.section || null,
+                    teacherId: context.teacherId,
+                    studentNumber: "INLINE",
+                    studentName: "INLINE"
+                };
+            } catch (error) {
+                console.error(error);
+                currentInlineGrade = {
+                    id: quarterId,
+                    quarter: selectedQuarter,
+                    subjectId: context.subjectId,
+                    level: context.level || null,
+                    section: context.section || null,
+                    teacherId: context.teacherId,
+                    studentNumber: "INLINE",
+                    studentName: "INLINE"
+                };
+            }
+        }
+
+        // Visual save feedback for the editable grade inputs: orange while the
+        // write is in flight, green once the backend confirmed it, red on failure.
+        // Every call bumps a per-input token so a reset timer scheduled by an
+        // older state can never wipe a newer one (matters when the same input is
+        // edited again before the previous write finished).
+        const inlineStateResetTimers = new WeakMap();
+
+        function setInlineInputState(inputEl, state, resetAfterMs = 0) {
+            if (!inputEl) return;
+
+            const pendingReset = inlineStateResetTimers.get(inputEl);
+            if (pendingReset) {
+                clearTimeout(pendingReset);
+                inlineStateResetTimers.delete(inputEl);
+            }
+
+            inputEl.classList.remove("inline-saving", "inline-saved", "inline-save-error");
+            if (state) {
+                inputEl.classList.add(state);
+            }
+
+            const token = String((Number(inputEl.dataset.saveStateToken) || 0) + 1);
+            inputEl.dataset.saveStateToken = token;
+
+            if (state && resetAfterMs > 0) {
+                inlineStateResetTimers.set(inputEl, setTimeout(() => {
+                    inlineStateResetTimers.delete(inputEl);
+                    if (inputEl.dataset.saveStateToken === token) {
+                        setInlineInputState(inputEl, null);
+                    }
+                }, resetAfterMs));
+            }
+        }
+
+        async function saveInlineGradeField(fieldName, rawValue, inputEl) {
+            const quarter = document.getElementById("quarterSelect")?.value || "Q1";
+            const quarterId = getInlineGradeIdFromQuarter(quarter);
+            const subjectIdRaw = getQueryParam("subjectId");
+            const teacherIdRaw = getQueryParam("teacherId");
+            const levelRaw = getQueryParam("level");
+            const sectionRaw = getQueryParam("Section") || getQueryParam("section");
+            const normalizedRaw = String(rawValue || "").trim();
+            const parsedValue = normalizedRaw === "" ? null : Number(normalizedRaw);
+
+            setInlineInputState(inputEl, "inline-saving");
+
+            if (normalizedRaw !== "" && Number.isNaN(parsedValue)) {
+                alert("Please enter a valid number.");
+                setInlineInputState(inputEl, "inline-save-error");
+                await loadGrades(0, 140);
+                return;
+            }
+
+            const {
+                initialGrade: _initialGrade,
+                finalGrade: _finalGrade,
+                ...inlineGradeFields
+            } = currentInlineGrade || {};
+            const payload = {
+                ...inlineGradeFields,
+                id: quarterId,
+                quarter,
+                subjectId: subjectIdRaw ? Number(subjectIdRaw) : null,
+                level: levelRaw ? String(levelRaw).toUpperCase() : null,
+                section: sectionRaw ? String(sectionRaw).toUpperCase() : null,
+                teacherId: teacherIdRaw ? Number(teacherIdRaw) : null,
+                studentNumber: currentInlineGrade?.studentNumber || "INLINE",
+                studentName: currentInlineGrade?.studentName || "INLINE",
+                [fieldName]: parsedValue
+            };
+
+            try {
+                currentInlineGrade = await putInlineGradeByQuarterId(quarterId, payload);
+
+                if (/^ww\d+$/i.test(fieldName)) {
+                    await syncInlineWpsToAllRows();
+                }
+
+                if (/^pt\d+$/i.test(fieldName)) {
+                    await syncInlinePpsToAllRows();
+                }
+
+                if (String(fieldName).toLowerCase() === "qa") {
+                    await syncInlineQpsToAllRows();
+                }
+
+                setInlineInputState(inputEl, "inline-saved", 800);
+            } catch (error) {
+                console.error(error);
+                alert("Failed to save inline grade value.");
+                setInlineInputState(inputEl, "inline-save-error");
+                await loadGrades(0, 140);
+            }
+        }
+
+        // Number of quarter loads still waiting for their derived grades to be
+        // synchronised before the table is revealed.
+        let pendingGatedGradeLoads = 0;
+
+        async function loadGrades(page = 0, size = 140, waitForDerivedGrades = false) {
+            try {
+                const teacherId = getQueryParam("teacherId");
+                const subjectId = getQueryParam("subjectId");
+                const level = getQueryParam("level");
+                const section = getQueryParam("Section"); // fixed case
+                const selectedQuarter = document.getElementById("quarterSelect")?.value;
+
+                let url = `/api/grades?page=${page}&size=${size}`;
+                if (teacherId) url += `&teacherId=${teacherId}`;
+                if (subjectId) url += `&subjectId=${subjectId}`;
+                if (level) url += `&level=${level.toUpperCase()}`;
+                if (section) url += `&section=${section.toUpperCase()}`;
+                if (selectedQuarter) url += `&quarter=${encodeURIComponent(selectedQuarter)}`;
+
+                const res = await fetch(url);
+                if (!res.ok) throw new Error("Failed to fetch grades");
+                const data = await res.json();
+
+                // Apply client-side search filter on already quarter-filtered backend data
+                const studentSearch = document.querySelector(".table-src-form input[type='text']").value.trim();
+
+                const normalize = value => String(value ?? "").trim().toUpperCase();
+
+                let filteredGrades = data.content || [];
+                filteredGrades = filteredGrades.filter(g => {
+                    const matchesTeacher = !teacherId || String(g.teacherId ?? "") === String(teacherId);
+                    const matchesSubject = !subjectId || String(g.subjectId ?? "") === String(subjectId);
+                    const matchesLevel = !level || normalize(g.level) === normalize(level);
+                    const matchesSection = !section || normalize(g.section) === normalize(section);
+                    const matchesStudent = studentSearch === "" 
+                        || (g.studentName || "").toLowerCase().includes(studentSearch.toLowerCase());
+                    return matchesTeacher && matchesSubject && matchesLevel && matchesSection && matchesStudent;
+                });
+
+                // Store the currently displayed rows so the Excel export and the
+                // summary cards reflect exactly what the user sees in the table.
+                window.lastGrades = filteredGrades;
+                window.lastLevel = level;
+
+                await loadInlineGradeForQuarter(selectedQuarter);
+
+                // Synchronise the derived grades for the rows being shown, then reveal
+                // the table. Rows whose stored values already match the computed ones
+                // are not written, so a clean quarter shows instantly.
+                const tableBody = document.getElementById("studentTableBodys");
+                const gated = Boolean(waitForDerivedGrades && tableBody);
+                if (gated) {
+                    pendingGatedGradeLoads += 1;
+                    tableBody.style.visibility = "hidden";
+                }
+                try {
+                    // ✅ Pass level here
+                    await renderGradesTable(filteredGrades, level);
+                } finally {
+                    if (gated) {
+                        pendingGatedGradeLoads = Math.max(0, pendingGatedGradeLoads - 1);
+                        if (pendingGatedGradeLoads === 0) tableBody.style.visibility = "";
+                    }
+                }
+
+                const currentPage = 0;
+                const pageSize = size;
+                const totalElements = filteredGrades.length;
+                const totalPages = Math.ceil(totalElements / pageSize);
+
+                renderPagination(totalPages, currentPage, pageSize, totalElements);
+            } catch (err) {
+                console.error(err);
+                alert("Error loading grades: " + err.message);
+            }
+        }
+
+        // 🔑 Attach event listeners so filters reload automatically
+        document.getElementById("quarterSelect").addEventListener("change", () => loadGrades(0, 140, true));
+        document.querySelector(".table-src-form input[type='text']").addEventListener("input", () => loadGrades(0, 140));
+
+        function formatStudentName(name) {
+            return String(name || "-")
+                .trim()
+                .split(/\s+/)
+                .map(part => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
+                .join(" ");
+        }
+
+        // Grade 1 reports a letter descriptor instead of a numeric final grade.
+        // Mirrors getGradeOneDescriptor() in student-grade.html; grade rows here
+        // carry the numeric value in finalGrade (averageGrade is also accepted so
+        // the helper stays interchangeable with the DTO shape).
+        function getGradeOneDescriptor(gradeRecord) {
+            if (gradeRecord?.descriptor) return gradeRecord.descriptor;
+            const finalGrade = Number(gradeRecord?.finalGrade ?? gradeRecord?.averageGrade);
+            if (!Number.isFinite(finalGrade)) return "-";
+            if (finalGrade < 65) return "E";
+            if (finalGrade < 75) return "D";
+            if (finalGrade < 80) return "C";
+            if (finalGrade < 90) return "B";
+            return "A";
+        }
+
+        function isGradeOneLevel(value) {
+            return String(value || "").trim().toUpperCase().replace(/[ -]/g, "_") === "GRADE_1";
+        }
+
+        function formatFinalGradeCell(gradeRecord, level) {
+            const rowLevel = gradeRecord?.level ?? level;
+            if (isGradeOneLevel(rowLevel)) {
+                return `<span class="green-text">${getGradeOneDescriptor(gradeRecord)}</span>`;
+            }
+            return gradeRecord?.finalGrade != null
+                ? `<span class="green-text">${Number(gradeRecord.finalGrade).toFixed(2)}</span>`
+                : "-";
+        }
+
+        async function renderGradesTable(grades, level) {
+            const tbody = document.getElementById("studentTableBodys");
+            const thead = document.querySelector("#studentTableBodys").closest("table").querySelector("thead tr");
+            const showDelete = (window.currentUser?.role || "").toUpperCase() === "ADMIN";
+
+            const getGenderGroup = (gender) => {
+                const normalized = String(gender || "").trim().toLowerCase();
+                if (normalized === "male") return "male";
+                if (normalized === "female") return "female";
+                return "other";
+            };
+
+            const getGenderGroupLabel = (genderGroup) => {
+                if (genderGroup === "male") return "MALE";
+                if (genderGroup === "female") return "FEMALE";
+                return "OTHER";
+            };
+
+            const buildGenderSeparatorRow = (genderGroup, totalColumns, hasLeadColumn) => {
+                const label = `<span class="gender-separator-label">${getGenderGroupLabel(genderGroup)}</span>`;
+                const colspan = hasLeadColumn
+                    ? Math.max(1, totalColumns - 5)
+                    : Math.max(1, totalColumns - 4);
+
+                if (hasLeadColumn) {
+                    return `
+                        <tr class="gender-separator-row">
+                            <td></td>
+                            <td class="sticky-col sticky-col-1">${label}</td>
+                            <td class="sticky-col sticky-col-2"></td>
+                            <td colspan="${colspan}"></td>
+                            <td class="sticky-right sticky-right-final"></td>
+                            <td class="sticky-right sticky-right-action"></td>
+                        </tr>
+                    `;
+                }
+
+                return `
+                    <tr class="gender-separator-row">
+                        <td class="sticky-col sticky-col-1">${label}</td>
+                        <td class="sticky-col sticky-col-2"></td>
+                        <td colspan="${colspan}"></td>
+                        <td class="sticky-right sticky-right-action"></td>
+                    </tr>
+                `;
+            };
+
+            tbody.innerHTML = "";
+            thead.innerHTML = "";
+
+            if (!grades || grades.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="30" class="text-center">No grades found</td>
+                    </tr>
+                `;
+                renderStats([]);
+                return;
+            }
+
+            // 🔑 Sort: Male first, then Female, then others; within each group sort by studentName
+            grades.sort((a, b) => {
+                const order = g => {
+                    const gender = (g.gender || "").toLowerCase();
+                    if (gender === "male") return 0;
+                    if (gender === "female") return 1;
+                    return 2;
+                };
+
+                const genderCompare = order(a) - order(b);
+                if (genderCompare !== 0) return genderCompare;
+
+                return (a.studentName || "").localeCompare(b.studentName || "");
+            });
+
+            if (level === "PRESCHOOL" || level === "KINDERGARTEN") {
+                // ✅ Simplified headers
+                thead.innerHTML = `
+                    <th class="sticky-col sticky-col-1">Student No.</th>
+                    <th class="sticky-col sticky-col-2">Student Name</th>
+                    <th>Quarter Grade</th>
+                    <th class="sticky-right sticky-right-action">Action</th>
+                `;
+
+                const columnCount = thead.children.length;
+                let previousGenderGroup = null;
+
+                grades.forEach(g => {
+                    const currentGenderGroup = getGenderGroup(g.gender);
+                    if (previousGenderGroup !== currentGenderGroup) {
+                        tbody.innerHTML += buildGenderSeparatorRow(currentGenderGroup, columnCount, false);
+                    }
+                    previousGenderGroup = currentGenderGroup;
+
+                    const viewUrl = g.studentNumber
+                        ? `student-grade.html?studentNumber=${encodeURIComponent(g.studentNumber)}`
+                        : null;
+                    const row = `
+                        <tr data-id="${g.id}" data-subject-id="${g.subjectId ?? ''}" data-level="${g.level ?? ''}">
+                            <td class="sticky-col sticky-col-1">${g.studentNumber ? `<a href="student-grade.html?studentNumber=${encodeURIComponent(g.studentNumber)}" target="_blank" rel="noopener noreferrer">${g.studentNumber}</a>` : '-'}</td>
+                            <td class="sticky-col sticky-col-2 student-name-cell">${formatStudentName(g.studentName)}</td>
+                            <td>
+                            <input type="text" class="form-control form-control-sm grade-input"
+                                    style="width:50px"
+                                    value="${g.descriptor ?? ''}"
+                                    onchange="updateGradeField(${g.id}, 'descriptor', this.value, this)" />
+                            </td>
+                            <td class="text-start sticky-right sticky-right-action">
+                                <button class="bg-transparent p-0 border-0" title="View"
+                                    onclick="${viewUrl ? `window.open('${viewUrl}', '_blank')` : 'return false;'}">
+                                    <i class="material-symbols-outlined fs-16 fw-normal text-primary">visibility</i>
+                                </button>
+                                ${showDelete ? `
+                                <button class="bg-transparent p-0 border-0 hover-text-danger" title="Delete"
+                                    onclick="deleteGrade(${g.id})">
+                                    <i class="material-symbols-outlined fs-16 fw-normal text-body">delete</i>
+                                </button>` : ""}
+                            </td>
+                        </tr>
+                    `;
+                    tbody.innerHTML += row;
+                });
+            } else {
+                // ✅ Full headers
+                const inlineWwPsValue = computeInlineWwTotal();
+                const inlinePtPsValue = computeInlinePtTotal();
+                const inlineQaPsValue = computeInlineQaValue();
+
+                thead.innerHTML = `
+                    <th></th>
+                    <th class="sticky-col sticky-col-1">Student No.</th>
+                    <th class="sticky-col sticky-col-2">Student Name</th>
+                    <th>W1</th><th>W2</th><th>W3</th><th>W4</th><th>W5</th><th>W6</th><th>W7</th><th>W8</th><th>W9</th><th>W10</th>
+                    <th>Total WW</th><th>WPS</th><th>WS</th>
+                    <th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th>
+                    <th>Total PT</th><th>PPS</th><th>WS</th>
+                    <th>Q</th><th>QPS</th><th>WS</th>
+                    <th>Initial Grade</th><th class="sticky-right sticky-right-final">Final Grade</th>
+                    <th class="sticky-right sticky-right-action">Action</th>
+                `;
+
+                const columnCount = thead.children.length;
+
+                const inlineRow = `
+                    <tr data-inline-row="true">
+                        <td></td>
+                        <td class="sticky-col sticky-col-1 fw-semibold">INLINE</td>
+                        <td class="sticky-col sticky-col-2 fw-semibold">WW/PT Input</td>
+                        ${Array.from({ length: 10 }, (_, i) => `
+                            <td><input type="text" class="form-control form-control-sm grade-input"
+                                value="${formatInlineValue(currentInlineGrade?.[`ww${i + 1}`])}"
+                                onchange="saveInlineGradeField('ww${i + 1}', this.value, this)" /></td>
+                        `).join("")}
+                        <td>-</td><td>-</td><td>-</td>
+                        ${Array.from({ length: 5 }, (_, i) => `
+                            <td><input type="text" class="form-control form-control-sm grade-input"
+                                value="${formatInlineValue(currentInlineGrade?.[`pt${i + 1}`])}"
+                                onchange="saveInlineGradeField('pt${i + 1}', this.value, this)" /></td>
+                        `).join("")}
+                        <td>-</td><td>-</td><td>-</td>
+                        <td><input type="text" class="form-control form-control-sm grade-input"
+                            value="${formatInlineValue(currentInlineGrade?.qa)}"
+                            onchange="saveInlineGradeField('qa', this.value, this)" /></td>
+                        <td>-</td><td>-</td>
+                        <td>-</td><td class="sticky-right sticky-right-final">-</td>
+                        <td class="sticky-right sticky-right-action"></td>
+                    </tr>
+                `;
+                tbody.innerHTML += inlineRow;
+
+                let previousGenderGroup = null;
+
+                grades.forEach(g => {
+                    const currentGenderGroup = getGenderGroup(g.gender);
+                    if (previousGenderGroup !== currentGenderGroup) {
+                        tbody.innerHTML += buildGenderSeparatorRow(currentGenderGroup, columnCount, true);
+                    }
+                    previousGenderGroup = currentGenderGroup;
+
+                    const viewUrl = g.studentNumber
+                        ? `student-grade.html?studentNumber=${encodeURIComponent(g.studentNumber)}`
+                        : null;
+                    const row = `
+                        <tr data-id="${g.id}" data-subject-id="${g.subjectId ?? getQueryParam('subjectId') ?? ''}" data-level="${g.level ?? level ?? ''}">
+                            <td><input type="checkbox" class="form-check-input"></td>
+                            <td class="sticky-col sticky-col-1">${g.studentNumber ? `<a href="student-grade.html?studentNumber=${encodeURIComponent(g.studentNumber)}" target="_blank" rel="noopener noreferrer">${g.studentNumber}</a>` : '-'}</td>
+                            <td class="sticky-col sticky-col-2 student-name-cell">${formatStudentName(g.studentName)}</td>
+                            
+                            ${[...Array(10)].map((_, i) => `
+                                <td><input type="text" class="form-control form-control-sm grade-input"
+                                    value="${g[`ww${i+1}`] ?? ''}"
+                                    onchange="updateGradeField(${g.id}, 'ww${i+1}', this.value, this)" /></td>
+                            `).join("")}
+
+                            <td class="wwtotal-cell">${g.wwtotal ?? '-'}</td>
+                            <td class="wwps-cell">${formatSyncedScore(inlineWwPsValue)}</td>
+                            <td class="wwws-cell">${g.wwws != null ? `<span class="orange-text">${Number(g.wwws).toFixed(2)}</span>` : '-'}</td>
+
+                            ${[...Array(5)].map((_, i) => `
+                                <td><input type="text" class="form-control form-control-sm grade-input"
+                                    value="${g[`pt${i+1}`] ?? ''}"
+                                    onchange="updateGradeField(${g.id}, 'pt${i+1}', this.value, this)" /></td>
+                            `).join("")}
+
+                            <td class="pttotal-cell">${g.pttotal ?? '-'}</td>
+                            <td class="ptps-cell">${formatSyncedScore(inlinePtPsValue)}</td>
+                            <td class="ptws-cell">${g.ptws != null ? `<span class="orange-text">${Number(g.ptws).toFixed(2)}</span>` : '-'}</td>
+
+                            <td><input type="text" class="form-control form-control-sm grade-input"
+                                value="${g.qa ?? ''}" onchange="updateGradeField(${g.id}, 'qa', this.value, this)" /></td>
+                            <td class="qaps-cell">${formatSyncedScore(inlineQaPsValue)}</td>
+                            <td class="qaws-cell">${g.qaws != null ? `<span class="orange-text">${Number(g.qaws).toFixed(2)}</span>` : '-'}</td>
+
+                            <td class="initial-cell">${g.initialGrade != null ? Number(g.initialGrade).toFixed(2) : '-'}</td>
+                            <td class="final-cell sticky-right sticky-right-final" data-final-grade="${g.finalGrade ?? ''}">${formatFinalGradeCell(g, level)}</td>
+
+                            <td class="text-start sticky-right sticky-right-action">
+                                <button class="bg-transparent p-0 border-0" title="View"
+                                    onclick="${viewUrl ? `window.open('${viewUrl}', '_blank')` : 'return false;'}">
+                                    <i class="material-symbols-outlined fs-16 fw-normal text-primary">visibility</i>
+                                </button>
+                                ${showDelete ? `
+                                <button class="bg-transparent p-0 border-0 hover-text-danger" title="Delete"
+                                    onclick="deleteGrade(${g.id})">
+                                    <i class="material-symbols-outlined fs-16 fw-normal text-body">delete</i>
+                                </button>` : ""}
+                            </td>
+                        </tr>
+                    `;
+                    tbody.innerHTML += row;
+                });
+
+                // Reflect the inline WPS/PPS/QPS totals in the freshly rendered
+                // rows. No derived grade is recalculated or written here: loading
+                // the page is a read-only operation. The initial and final grades
+                // are only recomputed once a grade input actually changes.
+                try {
+                    await Promise.all([
+                        syncInlineWpsToAllRows({ recalculateDerived: false }),
+                        syncInlinePpsToAllRows({ recalculateDerived: false }),
+                        syncInlineQpsToAllRows({ recalculateDerived: false })
+                    ]);
+                } catch (err) {
+                    console.error("Failed to synchronize grade rows:", err);
+                }
+            }
+
+            // Update the summary stat cards from the actual rendered student rows.
+            renderStats(getRenderedGradeRecords());
+
+            // Align the sticky "Student Name" column with the rendered
+            // width of the sticky "Student No." column
+            adjustStickyColumns();
+        }
+
+        // Keep the "Student Name" column pinned right after the "Student No."
+        // column by measuring the first sticky column's actual rendered width
+        // (the columns auto-size to their content). Also keep the "Final Grade"
+        // column pinned just left of the "Action" column on the right side.
+        function adjustStickyColumns() {
+            const table = document.querySelector(".grade-table");
+            if (!table) return;
+            const anchor = table.querySelector(".sticky-col-1");
+            if (anchor) {
+                const width = anchor.getBoundingClientRect().width;
+                table.querySelectorAll(".sticky-col-2").forEach(el => {
+                    el.style.left = width + "px";
+                });
+            }
+            const actionAnchor = table.querySelector(".sticky-right-action");
+            if (actionAnchor) {
+                const actionWidth = actionAnchor.getBoundingClientRect().width;
+                table.querySelectorAll(".sticky-right-final").forEach(el => {
+                    el.style.right = actionWidth + "px";
+                });
+            }
+        }
+
+        window.addEventListener("resize", adjustStickyColumns);
+
+        function handleVerticalGradeTab(event) {
+            if (event.key !== "Tab" || !event.target.matches("input.grade-input")) return;
+
+            const currentRow = event.target.closest("#studentTableBodys tr[data-id]");
+            if (!currentRow) return;
+
+            const studentRows = Array.from(document.querySelectorAll("#studentTableBodys tr[data-id]"));
+            const rowIndex = studentRows.indexOf(currentRow);
+            const currentInputs = Array.from(currentRow.querySelectorAll("input.grade-input:not(:disabled)"));
+            const columnIndex = currentInputs.indexOf(event.target);
+            if (rowIndex < 0 || columnIndex < 0) return;
+
+            let targetInput = null;
+            if (event.shiftKey) {
+                if (rowIndex > 0) {
+                    targetInput = studentRows[rowIndex - 1].querySelectorAll("input.grade-input:not(:disabled)")[columnIndex];
+                } else if (columnIndex > 0) {
+                    const previousColumnInputs = studentRows[studentRows.length - 1]
+                        .querySelectorAll("input.grade-input:not(:disabled)");
+                    targetInput = previousColumnInputs[columnIndex - 1];
+                }
+            } else if (rowIndex < studentRows.length - 1) {
+                targetInput = studentRows[rowIndex + 1].querySelectorAll("input.grade-input:not(:disabled)")[columnIndex];
+            } else {
+                targetInput = studentRows[0].querySelectorAll("input.grade-input:not(:disabled)")[columnIndex + 1];
+            }
+
+            if (!targetInput) return;
+
+            event.preventDefault();
+            targetInput.focus();
+            targetInput.select();
+        }
+
+        document.getElementById("studentTableBodys").addEventListener("keydown", handleVerticalGradeTab);
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const quarterSelect = document.getElementById("quarterSelect");
+            const currentMonth = new Date().getMonth() + 1;
+            const currentQuarter = currentMonth >= 6 && currentMonth <= 8 ? "Q1"
+                : currentMonth >= 9 && currentMonth <= 11 ? "Q2"
+                : currentMonth === 12 || currentMonth <= 2 ? "Q3"
+                : "Q4";
+
+            if (quarterSelect) quarterSelect.value = currentQuarter;
+            if (quarterSelect) {
+                quarterSelect.addEventListener("change", () => loadGrades(0, 140, true));
+            }
+            loadGrades(0, 140, true);
+        });
+
+        document.addEventListener("userReady", () => loadGrades(0, 140, true));
+
+        function filterAndRenderGrades(grades) {
+            const selectedQuarter = document.getElementById("quarterSelect").value;
+
+            // Make sure your grade data uses the same values as the select options
+            const filteredGrades = grades.filter(g => g.quarter === selectedQuarter);
+
+            renderGradesTable(filteredGrades);
+        }
+
+        function renderPagination(totalPages, currentPage, pageSize, totalElements) {
+            const pagination = document.querySelector(".pagination");
+            if (!pagination) return;
+            pagination.innerHTML = "";
+
+            const maxButtons = 10;
+            let startPage = Math.max(0, currentPage - Math.floor(maxButtons / 2));
+            let endPage = startPage + maxButtons - 1;
+
+            if (endPage >= totalPages) {
+                endPage = totalPages - 1;
+                startPage = Math.max(0, endPage - maxButtons + 1);
+            }
+
+            // Previous arrow
+            if (currentPage > 0) {
+                pagination.innerHTML += `
+                    <li class="page-item">
+                        <button class="page-link icon" onclick="loadGrades(${currentPage - 1}, ${pageSize})">
+                            <i class="material-symbols-outlined">west</i>
+                        </button>
+                    </li>`;
+            }
+
+            // Page numbers (limited to maxButtons)
+            for (let i = startPage; i <= endPage; i++) {
+                pagination.innerHTML += `
+                    <li class="page-item">
+                        <button class="page-link ${i === currentPage ? 'active' : ''}" onclick="loadGrades(${i}, ${pageSize})">${i + 1}</button>
+                    </li>`;
+            }
+
+            // Next arrow
+            if (currentPage < totalPages - 1) {
+                pagination.innerHTML += `
+                    <li class="page-item">
+                        <button class="page-link icon" onclick="loadGrades(${currentPage + 1}, ${pageSize})">
+                            <i class="material-symbols-outlined">east</i>
+                        </button>
+                    </li>`;
+            }
+
+            // Showing info (use backend totals, not filtered count)
+            const start = totalElements > 0 ? currentPage * pageSize + 1 : 0;
+            const end = totalElements > 0 ? Math.min((currentPage + 1) * pageSize, totalElements) : 0;
+            const infoSpan = document.querySelector(".showing-wrap span");
+            if (infoSpan) {
+                infoSpan.textContent = `Showing ${start} to ${end} of ${totalElements} entries`;
+            }
+        }
+
+        // Update the summary stat cards from the currently rendered data
+        function renderStats(grades) {
+            const list = grades || [];
+            const total = list.length;
+
+            const initials = list
+                .map(g => g.initialGrade == null || g.initialGrade === "" ? NaN : Number(g.initialGrade))
+                .filter(v => Number.isFinite(v));
+            const finals = list
+                .map(g => g.finalGrade == null || g.finalGrade === "" ? NaN : Number(g.finalGrade))
+                .filter(v => Number.isFinite(v));
+
+            const avg = (arr, digits) => arr.length
+                ? (arr.reduce((sum, v) => sum + v, 0) / arr.length).toFixed(digits)
+                : null;
+
+            const avgInitial = avg(initials, 2);
+            const avgFinal = avg(finals, 2);
+            const passCount = finals.filter(v => v >= 75).length;
+            const passRate = finals.length ? Math.round((passCount / finals.length) * 100) + "%" : null;
+
+            const setStat = (id, value) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = value;
+            };
+
+            setStat("statTotalStudents", total);
+            setStat("statAvgInitial", avgInitial != null ? avgInitial : "—");
+            setStat("statAvgFinal", avgFinal != null ? avgFinal : "—");
+            setStat("statPassRate", passRate != null ? passRate : "—");
+
+            const badge = document.getElementById("entriesCount");
+            if (badge) badge.textContent = total;
+        }
+
+        function getRenderedGradeRecords() {
+            const parseGrade = value => {
+                const normalized = String(value ?? "").trim();
+                if (!normalized || normalized === "-") return null;
+                const number = Number(normalized);
+                return Number.isFinite(number) ? number : null;
+            };
+
+            return Array.from(document.querySelectorAll("#studentTableBodys tr[data-id]")).map(row => ({
+                initialGrade: parseGrade(row.querySelector(".initial-cell")?.textContent),
+                finalGrade: parseGrade(row.querySelector(".final-cell")?.dataset.finalGrade
+                    ?? row.querySelector(".final-cell")?.textContent)
+            }));
+        }
+
+        // Clear the student search box and reload the current quarter
+        function resetFilters() {
+            const search = document.querySelector(".table-src-form input[type='text']");
+            if (search) search.value = "";
+            loadGrades(0, 140);
+        }
+
+        /**
+         * Export the grades table to an Excel file using SheetJS.
+         *
+         * The values are read straight out of the rendered rows rather than from
+         * a cached copy of the API response, so the spreadsheet always matches
+         * exactly what is on screen — including edits that have not been
+         * re-fetched from the server yet, the synchronized WPS/PPS/QPS values and
+         * the Grade 1 letter descriptors.
+         *
+         * The INLINE helper row and the gender separator rows are layout only, so
+         * they are skipped by selecting just the student rows.
+         */
+        function exportToExcel() {
+            if (typeof XLSX === "undefined") {
+                alert("Excel export library is not available. Please check your connection and try again.");
+                return;
+            }
+
+            const tbody = document.getElementById("studentTableBodys");
+            const studentRows = Array.from(tbody?.querySelectorAll("tr[data-id]") || []);
+            if (studentRows.length === 0) {
+                alert("There are no grades to export. Load some data first.");
+                return;
+            }
+
+            const level = window.lastLevel || "";
+            const quarter = document.getElementById("quarterSelect")?.value || "Q1";
+
+            // Preschool and Kindergarten rows only carry a letter grade, so they are
+            // rendered without any of the weighted-score columns.
+            const isBasicEd = !studentRows[0].querySelector(".wwtotal-cell");
+
+            // An unset value renders as "-" in a cell and as an empty input. Export
+            // both as a blank cell so Excel leaves them empty rather than storing
+            // the text "-" or a misleading zero. Anything numeric becomes a real
+            // number so the sheet stays sortable and summable.
+            const toValue = (text) => {
+                const raw = String(text ?? "").trim();
+                if (raw === "" || raw === "-") return "";
+                const num = Number(raw);
+                return Number.isFinite(num) ? num : raw;
+            };
+            const cellValue = (row, selector) => toValue(row.querySelector(selector)?.textContent);
+            const inputValue = (row, field) => toValue(row.querySelector(`input[onchange*="'${field}'"]`)?.value);
+
+            // Grade 1 shows a letter descriptor (A-E) in the Final Grade column instead
+            // of a number, so its numeric grade would otherwise be missing from the
+            // export. The number is kept on the cell as data-final-grade, which the
+            // descriptor cell hides, so it is read from there. The extra column is
+            // added for Grade 1 only; every other level already exports a number.
+            const isGradeOne = isGradeOneLevel(level)
+                || isGradeOneLevel(studentRows[0]?.dataset.level);
+            const numericFinalGrade = (row) => toValue(row.querySelector(".final-cell")?.dataset.finalGrade);
+
+            let rows;
+            if (isBasicEd) {
+                rows = [["Student No.", "Student Name", "Quarter Grade"]];
+                studentRows.forEach(row => {
+                    rows.push([
+                        cellValue(row, ".sticky-col-1"),
+                        cellValue(row, ".student-name-cell"),
+                        inputValue(row, "descriptor")
+                    ]);
+                });
+            } else {
+                rows = [[
+                    "Student No.", "Student Name",
+                    "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10",
+                    "Total WW", "WW PS", "WW WS",
+                    "P1", "P2", "P3", "P4", "P5",
+                    "Total PT", "PT PS", "PT WS",
+                    "QA", "QA PS", "QA WS",
+                    "Initial Grade", "Final Grade",
+                    ...(isGradeOne ? ["Final Grade (Numeric)"] : [])
+                ]];
+                studentRows.forEach(row => {
+                    rows.push([
+                        cellValue(row, ".sticky-col-1"),
+                        cellValue(row, ".student-name-cell"),
+                        ...Array.from({ length: 10 }, (_, i) => inputValue(row, `ww${i + 1}`)),
+                        cellValue(row, ".wwtotal-cell"),
+                        cellValue(row, ".wwps-cell"),
+                        cellValue(row, ".wwws-cell"),
+                        ...Array.from({ length: 5 }, (_, i) => inputValue(row, `pt${i + 1}`)),
+                        cellValue(row, ".pttotal-cell"),
+                        cellValue(row, ".ptps-cell"),
+                        cellValue(row, ".ptws-cell"),
+                        inputValue(row, "qa"),
+                        cellValue(row, ".qaps-cell"),
+                        cellValue(row, ".qaws-cell"),
+                        cellValue(row, ".initial-cell"),
+                        cellValue(row, ".final-cell"),
+                        ...(isGradeOne ? [numericFinalGrade(row)] : [])
+                    ]);
+                });
+            }
+
+            // Build the workbook and worksheet
+            const wb = XLSX.utils.book_new();
+            const ws = XLSX.utils.aoa_to_sheet(rows);
+
+            // Column widths: student no. and name are wide, the rest compact
+            const widths = [{ wch: 14 }, { wch: 30 }];
+            for (let i = 2; i < rows[0].length; i++) widths.push({ wch: 8 });
+            ws["!cols"] = widths;
+
+            const sheetName = (isBasicEd ? "Quarter Grades" : "Grading List") + " " + quarter;
+            XLSX.utils.book_append_sheet(wb, ws, sheetName.slice(0, 31));
+
+            const levelTag = level ? level.replace(/[^a-zA-Z0-9]/g, "_") : "All";
+            const filename = `Grading_List_${quarter}_${levelTag}.xlsx`;
+
+            XLSX.writeFile(wb, filename);
+        }
+
+        // Example action handlers
+        function viewGrade(id) {
+            window.location.href = `grade-view.html?id=${id}`;
+        }
+
+        function editGrade(id) {
+            window.location.href = `grade-edit.html?id=${id}`;
+        }
+        
+        async function deleteGrade(id) {
+            if (!(await window.smsConfirm("Are you sure you want to delete this grade?"))) {
+                return;
+            }
+
+            fetch(`/api/grades/${id}`, { method: "DELETE" })
+                .then(res => {
+                    if (!res.ok) throw new Error("Failed to delete grade");
+                    alert("Grade deleted successfully");
+                    loadGrades(); // reload table
+                })
+                .catch(err => alert("Error: " + err.message));
+        }
+
+        // Load grades on page load
+        // Handled by the DOMContentLoaded block above to avoid duplicate fetches.
+        </script>
+
+        <script>
+        const gradeUpdateQueues = new Map();
+
+        function updateGradeField(gradeId, fieldName, newValue, inputEl) {
+            // Orange straight away: the write is queued behind any other in-flight
+            // update for the same row, so the input keeps the saving state until the
+            // backend has actually confirmed it.
+            setInlineInputState(inputEl, "inline-saving");
+
+            const previousUpdate = gradeUpdateQueues.get(gradeId) || Promise.resolve();
+            const nextUpdate = previousUpdate
+                .catch(() => {})
+                .then(() => persistGradeFieldAndRecalculate(gradeId, fieldName, newValue, inputEl));
+
+            gradeUpdateQueues.set(gradeId, nextUpdate);
+            nextUpdate.finally(() => {
+                if (gradeUpdateQueues.get(gradeId) === nextUpdate) {
+                    gradeUpdateQueues.delete(gradeId);
+                }
+            });
+        }
+
+        async function persistGradeFieldAndRecalculate(gradeId, fieldName, newValue, inputEl) {
+            const payload = {};
+            payload[fieldName] = isNaN(newValue) ? newValue : Number(newValue);
+
+            try {
+                const response = await fetch(`/api/grades/${gradeId}`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload) // e.g. { ww1: 5 }
+                });
+                if (!response.ok) throw new Error("Failed to update grade");
+
+                await recalcWWTotal(gradeId);
+                await recalcPTTotal(gradeId);
+                await recalcQATotal(gradeId);
+                await recalcInitialAndFinal(gradeId);
+
+                // Green once the value and every derived grade are persisted, then
+                // fade back to the normal border.
+                setInlineInputState(inputEl, "inline-saved", 800);
+            } catch (err) {
+                setInlineInputState(inputEl, "inline-save-error");
+                alert("Error: " + err.message);
+            }
+        }
+
+        function recalcWWTotal(gradeId) {
+            const row = document.querySelector(`tr[data-id="${gradeId}"]`);
+            if (!row) return;
+
+            let total = 0;
+            for (let i = 1; i <= 10; i++) {
+                const input = row.querySelector(`input[onchange*="'ww${i}'"]`);
+                if (input && input.value) {
+                    const val = Number(input.value);
+                    if (!isNaN(val)) total += val;
+                }
+            }
+
+            const wwTotalCell = row.querySelector(".wwtotal-cell");
+            // Snapshot the stored value before the cell is redrawn so the write
+            // guard compares against what is actually saved in the database.
+            const storedWwTotal = wwTotalCell ? wwTotalCell.textContent : null;
+            if (wwTotalCell) wwTotalCell.textContent = total.toFixed(0);
+
+            // get wwps value from its input field
+            const wwPsCell = row.querySelector(".wwps-cell");
+            const wwPsInput = row.querySelector("input[onchange*=\"'wwps'\"]");
+            const wwpsRaw = wwPsCell ? wwPsCell.textContent : (wwPsInput ? wwPsInput.value : "");
+            let wwps = wwpsRaw ? Number(wwpsRaw) : 0;
+
+            const wwWsCell = row.querySelector(".wwws-cell");
+            if (wwWsCell && wwps > 0) {
+                const wwws = (total / wwps) * 100 * 0.2;
+                const alreadyStored = scoreMatches(storedWwTotal, total)
+                    && scoreMatches(wwWsCell.textContent, wwws);
+                wwWsCell.innerHTML = `<span class="orange-text">${wwws.toFixed(2)}</span>`;
+
+                // Only write back when the stored values differ from the computed ones.
+                if (alreadyStored) return Promise.resolve();
+
+                // Persist to backend
+                return fetch(`/api/grades/${gradeId}`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ wwtotal: total, wwws: wwws, wwps: wwps })
+                }).catch(err => console.error("Failed to update wwtotal/wwws:", err));
+            }
+            else {
+                if (scoreMatches(storedWwTotal, total)) return Promise.resolve();
+
+                // Persist wwtotal only if wwps is missing
+                return fetch(`/api/grades/${gradeId}`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ wwtotal: total })
+                }).catch(err => console.error("Failed to update wwtotal:", err));
+            }
+        }
+
+        function recalcPTTotal(gradeId) {
+            const row = document.querySelector(`tr[data-id="${gradeId}"]`);
+            if (!row) return;
+
+            let total = 0;
+            for (let i = 1; i <= 5; i++) {
+                const input = row.querySelector(`input[onchange*="'pt${i}'"]`);
+                if (input && input.value) {
+                    const val = Number(input.value);
+                    if (!isNaN(val)) total += val;
+                }
+            }
+
+            const ptTotalCell = row.querySelector(".pttotal-cell");
+            // Snapshot the stored value before the cell is redrawn so the write
+            // guard compares against what is actually saved in the database.
+            const storedPtTotal = ptTotalCell ? ptTotalCell.textContent : null;
+            if (ptTotalCell) ptTotalCell.textContent = total.toFixed(0);
+
+            // get ptps value from its input field
+            const ptPsCell = row.querySelector(".ptps-cell");
+            const ptPsInput = row.querySelector("input[onchange*=\"'ptps'\"]");
+            const ptpsRaw = ptPsCell ? ptPsCell.textContent : (ptPsInput ? ptPsInput.value : "");
+            let ptps = ptpsRaw ? Number(ptpsRaw) : 0;
+
+            const ptWsCell = row.querySelector(".ptws-cell");
+            if (ptWsCell && ptps > 0) {
+                const ptWeight = usesSpecialUpperLevelWeights(row) ? 0.60 : 0.50;
+                const ptws = (total / ptps) * 100 * ptWeight;
+                const alreadyStored = scoreMatches(storedPtTotal, total)
+                    && scoreMatches(ptWsCell.textContent, ptws);
+                ptWsCell.innerHTML = `<span class="orange-text">${ptws.toFixed(2)}</span>`;
+
+                // Only write back when the stored values differ from the computed ones.
+                if (alreadyStored) return Promise.resolve();
+
+                // Persist to backend
+                return fetch(`/api/grades/${gradeId}`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ pttotal: total, ptws: ptws, ptps: ptps })
+                }).catch(err => console.error("Failed to update pttotal/ptws:", err));
+            } else {
+                if (scoreMatches(storedPtTotal, total)) return Promise.resolve();
+
+                // Persist pttotal only if ptps is missing
+                return fetch(`/api/grades/${gradeId}`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ pttotal: total })
+                }).catch(err => console.error("Failed to update pttotal:", err));
+            }
+        }
+
+        function recalcQATotal(gradeId) {
+            const row = document.querySelector(`tr[data-id="${gradeId}"]`);
+            if (!row) return;
+
+            const qaInput = row.querySelector("input[onchange*=\"'qa'\"]");
+            let qa = qaInput && qaInput.value ? Number(qaInput.value) : 0;
+
+            const qapsCell = row.querySelector(".qaps-cell");
+            const qapsInput = row.querySelector("input[onchange*=\"'qaps'\"]");
+            const qapsRaw = qapsCell ? qapsCell.textContent : (qapsInput ? qapsInput.value : "");
+            let qaps = qapsRaw ? Number(qapsRaw) : 0;
+
+            const qawsCell = row.querySelector(".qaws-cell");
+            if (qawsCell && qaps > 0) {
+                const qaWeight = usesSpecialUpperLevelWeights(row) ? 0.20 : 0.30;
+                const qaws = (qa / qaps) * 100 * qaWeight;
+                const alreadyStored = scoreMatches(qawsCell.textContent, qaws);
+                qawsCell.innerHTML = `<span class="orange-text">${qaws.toFixed(2)}</span>`;
+
+                // Only write back when the stored value differs from the computed one.
+                if (alreadyStored) return Promise.resolve();
+
+                // Persist to backend
+                return fetch(`/api/grades/${gradeId}`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ qaws: qaws, qaps: qaps })
+                }).catch(err => console.error("Failed to update qaws:", err));
+            } else if (qawsCell) {
+                qawsCell.textContent = "-";
+                return Promise.resolve();
+            }
+        }
+
+        async function recalcInitialAndFinal(gradeId) {
+            const row = document.querySelector(`tr[data-id="${gradeId}"]`);
+            if (!row) return;
+
+            const wwws = Number(row.querySelector(".wwws-cell")?.textContent) || 0;
+            const ptws = Number(row.querySelector(".ptws-cell")?.textContent) || 0;
+            const qaws = Number(row.querySelector(".qaws-cell")?.textContent) || 0;
+
+            const initial = wwws + ptws + qaws;
+            const final = transmuteGrade(initial);
+
+            const initialCell = row.querySelector(".initial-cell");
+            const finalCell = row.querySelector(".final-cell");
+            const persistedInitial = Number(initialCell?.textContent);
+            // Grade 1 rows show the descriptor letter in the cell, so compare the
+            // numeric grade stashed in data-final-grade instead of the cell text.
+            const persistedFinal = Number(finalCell?.dataset.finalGrade ?? finalCell?.textContent);
+            const initialMatches = Number.isFinite(persistedInitial)
+                && persistedInitial.toFixed(2) === initial.toFixed(2);
+            const finalMatches = Number.isFinite(persistedFinal)
+                && persistedFinal.toFixed(2) === final.toFixed(2);
+
+            if (initialMatches && finalMatches) {
+                return;
+            }
+
+            const response = await fetch(`/api/grades/${gradeId}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ initialGrade: initial, finalGrade: final })
+            });
+            if (!response.ok) throw new Error("Failed to update initial/final grade");
+
+            const savedGrade = await response.json();
+            if (initialCell && savedGrade.initialGrade != null) {
+                initialCell.textContent = Number(savedGrade.initialGrade).toFixed(2);
+            }
+            if (finalCell && savedGrade.finalGrade != null) {
+                finalCell.dataset.finalGrade = Number(savedGrade.finalGrade);
+                const rowLevel = row.dataset.level || getQueryParam("level");
+                // Grade 1: the backend refreshes the descriptor alongside the final
+                // grade, so display that letter instead of the numeric grade.
+                finalCell.innerHTML = isGradeOneLevel(rowLevel)
+                    ? `<span class="green-text">${getGradeOneDescriptor(savedGrade)}</span>`
+                    : `<span class="green-text">${Number(savedGrade.finalGrade).toFixed(2)}</span>`;
+            }
+        }
+
+        function transmuteGrade(initial) {
+            if (initial >= 99.50) return 100;
+            else if (initial >= 98.32) return 99;
+            else if (initial >= 97.14) return 98;
+            else if (initial >= 95.96) return 97;
+            else if (initial >= 94.78) return 96;
+            else if (initial >= 93.60) return 95;
+            else if (initial >= 92.42) return 94;
+            else if (initial >= 91.24) return 93;
+            else if (initial >= 90.06) return 92;
+            else if (initial >= 88.88) return 91;
+            else if (initial >= 87.70) return 90;
+            else if (initial >= 86.52) return 89;
+            else if (initial >= 85.34) return 88;
+            else if (initial >= 84.16) return 87;
+            else if (initial >= 82.98) return 86;
+            else if (initial >= 81.80) return 85;
+            else if (initial >= 80.62) return 84;
+            else if (initial >= 79.44) return 83;
+            else if (initial >= 78.26) return 82;
+            else if (initial >= 77.08) return 81;
+            else if (initial >= 75.90) return 80;
+            else if (initial >= 74.72) return 79;
+            else if (initial >= 73.54) return 78;
+            else if (initial >= 72.36) return 77;
+            else if (initial >= 71.18) return 76;
+            else if (initial >= 70.00) return 75; // Passing threshold
+            else if (initial >= 65.34) return 74;
+            else if (initial >= 60.67) return 73;
+            else if (initial >= 56.01) return 72;
+            else if (initial >= 51.34) return 71;
+            else if (initial >= 46.67) return 70;
+            else if (initial >= 42.01) return 69;
+            else if (initial >= 37.34) return 68;
+            else if (initial >= 32.68) return 67;
+            else if (initial >= 28.01) return 66;
+            else if (initial >= 23.35) return 65;
+            else if (initial >= 18.68) return 64;
+            else if (initial >= 14.01) return 63;
+            else if (initial >= 9.35) return 62;
+            else if (initial >= 4.68) return 61;
+            else return 60; // Minimum grade
+        }
+
+        // ===== Reload Grades =====
+        // Asks the server to recompute the initial and final grade for every row
+        // matching the filters currently in view, then refreshes the table.
+        async function recomputeAllGrades() {
+            const button = document.getElementById("recomputeGradesBtn");
+            if (!button) return;
+
+            const params = new URLSearchParams();
+            const teacherId = getQueryParam("teacherId");
+            if (teacherId) params.set("teacherId", teacherId);
+            const subjectId = getQueryParam("subjectId");
+            if (subjectId) params.set("subjectId", subjectId);
+            const level = getQueryParam("level");
+            if (level) params.set("level", level);
+            const section = getQueryParam("section");
+            if (section) params.set("section", section);
+            const quarter = getQueryParam("quarter");
+            if (quarter) params.set("quarter", quarter);
+            const query = params.toString();
+
+            const confirmed = await window.smsConfirm(
+                "Recalculate all initial and final grades for the classes currently in view? " +
+                "Grades already correct are left untouched."
+            );
+            if (!confirmed) return;
+
+            const originalHtml = button.innerHTML;
+            button.disabled = true;
+            button.innerHTML = `<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Reloading...`;
+
+            try {
+                const response = await fetch(`/api/grades/recompute${query ? `?${query}` : ""}`, {
+                    method: "POST",
+                    credentials: "include"
+                });
+                if (!response.ok) {
+                    const message = await response.text();
+                    throw new Error(message || "Failed to reload grades");
+                }
+
+                const summary = await response.json();
+                await loadGrades();
+
+                // The server recomputes WS from the per-row possible-point
+                // columns, which this page keeps in sync with the inline
+                // WW/PT/QA inputs instead of writing on every row. Re-run the
+                // client-side sync so any weighted score the server could not
+                // recalculate is restored and persisted again. This runs only
+                // for this explicit reload action, never during page load, and
+                // rows whose values already match are not written back.
+                await syncInlineWpsToAllRows();
+                await syncInlinePpsToAllRows();
+                await syncInlineQpsToAllRows();
+
+                const scanned = Number(summary.scanned ?? 0);
+                const changed = Number(summary.changed ?? 0);
+                const repaired = Number(summary.repaired ?? 0);
+                const cleared = Number(summary.cleared ?? 0);
+
+                let message = `Reloaded ${scanned} row(s).`;
+                message += changed === 0
+                    ? " Everything was already consistent."
+                    : ` Updated ${changed}: ${repaired} corrected, ${cleared} cleared.`;
+                alert(message);
+            } catch (error) {
+                console.error(error);
+                alert("Error reloading grades: " + (error.message || "Unknown error"));
+            } finally {
+                button.disabled = false;
+                button.innerHTML = originalHtml;
+            }
+        }
+        </script>
+
+    </body>
+</html>

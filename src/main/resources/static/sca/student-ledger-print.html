@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="assets/js/alert.js"></script>
+    <script>
+        fetch("/api/auth/me", { credentials: "include" })
+        .then(res => {
+            if (res.status === 401) {
+                window.location.href = "sign-in.html";
+                return null;
+            }
+            return res.text();
+        })
+        .catch(() => {
+            window.location.href = "sign-in.html";
+        });
+    </script>
+    <meta charset="UTF-8">
+    <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    h1, h2 { margin: 5px 0; }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+    th, td {
+        border: 1px solid #333;
+        padding: 6px;
+        font-size: 14px;
+    }
+    th {
+        background-color: #f2f2f2;
+    }
+    .section-title {
+        background-color: #ddd;
+        font-weight: bold;
+        text-align: center;
+    }
+    .right { text-align: right; }
+    td.particular, th.particular {
+        max-width: 200px; 
+        white-space: normal;
+        word-wrap: break-word;
+    }
+    </style>
+    <title>St. Cyr Academy - Student Management System</title>
+    </head>
+    <body>
+
+        <h2>St. Cyr Academy</h2>
+        <h3>Student Ledger Report</h3>
+
+        <p><strong></strong> <span id=""></span></p>
+        <p><strong>Student Name:</strong> <span id="studentName"></span></p>
+        <p><strong>Report Extract Date:</strong> <span id="extractDate"></span></p>
+
+        <table>
+            <thead>
+                <tr>
+                <th>#</th>
+                <th>OR Number</th>
+                <th>SOA Number</th>
+                <th>Transaction Date</th>
+                <th>Payment Method</th>
+                <th>Particular</th>
+                <th>Frequency</th>
+                <th>Amount</th>
+                <th>Balance</th>
+                </tr>
+            </thead>
+            <tbody id="ledgerTableBody"></tbody>
+
+            </tbody>
+        </table>
+    </body>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const studentNumber = new URLSearchParams(window.location.search).get("studentNumber");
+            if (!studentNumber) {
+                document.getElementById("ledgerTableBody").innerHTML = `
+                    <tr><td colspan="9" class="text-center">No student selected</td></tr>
+                `;
+                return;
+            }
+
+            const url = `/api/fees/student-fees?studentNumber=${encodeURIComponent(studentNumber)}`;
+
+            fetch(url, { method: "GET", credentials: "include" })
+            .then(res => {
+                if (!res.ok) throw new Error("Failed to fetch fees");
+                return res.json();
+            })
+            .then(data => {
+                const fees = data.content || [];
+
+                // ✅ Supply student name from first entry
+                if (fees.length > 0) {
+                    document.getElementById("studentName").textContent = fees[0].customerName ?? "";
+                }
+
+                renderFeesTable(fees);
+            })
+            .catch(err => console.error(err));
+        });
+
+        function renderFeesTable(fees) {
+            const tableBody = document.getElementById("ledgerTableBody");
+            tableBody.innerHTML = "";
+
+            if (!Array.isArray(fees) || fees.length === 0) {
+                tableBody.innerHTML = `
+                    <tr><td colspan="9" class="text-center">No ledger entries found</td></tr>
+                `;
+                return;
+            }
+
+            let count = 1;
+            let total = 0;
+            let balance = 0;
+            let baseSet = false;
+
+            // Sort by date ascending (oldest first)
+            fees.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+            tableBody.innerHTML += `
+                <tr class="section-title"><td colspan="9">Ledger Entries</td></tr>
+            `;
+
+            fees.forEach(fee => {
+                total += fee.payableAmount;
+
+                // --- Balance logic only for Tuition Fee ---
+                if (entry.feeType === "Tuition Fee") {
+                    if (!baseSet) {
+                        // Initial balance should be total minus first payable, discount, and penalty
+                        balance = (entry.totalAmount ?? 0)
+                                - (entry.payableAmount ?? 0)
+                        baseSet = true;
+                    } else {
+                        // Deduct payable, discount, and penalty for subsequent tuition fee records
+                        balance -= (entry.payableAmount ?? 0);
+                        balance -= (entry.discountAmount ?? 0);
+                    }
+
+                    // Force balance to zero if annual frequency
+                    if (entry.frequency?.toLowerCase() === "annually") {
+                        balance = 0;
+                    }
+                }
+
+                let row = `
+                    <tr>
+                        <td>${count}</td>
+                        <td>${fee.invoiceNumber ?? ""}</td>
+                        <td>${fee.soaNumber ?? ""}</td>
+                        <td>${fee.date ?? ""}</td>
+                        <td>${fee.paymentMethod ?? ""}</td>
+                        <td class="particular">${processParticulars(fee.particulars ?? "").join(", ")}</td>
+                        <td>${fee.frequency ?? ""}</td>
+                        <td class="right">
+                            ₱${new Intl.NumberFormat('en-PH',{minimumFractionDigits:2}).format(fee.payableAmount)}
+                        </td>
+                        <td class="right">
+                            ${fee.feeType === "Tuition Fee"
+                                ? `₱${new Intl.NumberFormat('en-PH',{minimumFractionDigits:2}).format(balance)}`
+                                : ""}
+                        </td>
+                    </tr>
+                `;
+                tableBody.innerHTML += row;
+                count++;
+            });
+
+            // Total row
+            tableBody.innerHTML += `
+                <tr>
+                    <td colspan="7"><strong>Total</strong></td>
+                    <td class="right"><strong>
+                        ₱${new Intl.NumberFormat('en-PH',{minimumFractionDigits:2}).format(total)}
+                    </strong></td>
+                    <td class="right"><strong></strong></td>
+                </tr>
+            `;
+        }
+
+        document.getElementById("extractDate").textContent = new Date().toLocaleString("en-PH", {
+                    weekday: "long",
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                    hour: "numeric",
+                    minute: "numeric",
+                    second: "numeric"
+                });
+
+        function processParticulars(particulars) {
+            if (!particulars || typeof particulars !== "string") return [];
+            return particulars.split("~").map(chunk => chunk.split("|")[0].trim());
+        }
+    </script>
+</html>

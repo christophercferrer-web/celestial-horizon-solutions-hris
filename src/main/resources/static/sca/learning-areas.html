@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="zxx">
+    <head>
+        <script src="assets/js/auth.js"></script>
+        <script src="assets/js/alert.js"></script>
+		<!-- Required meta tags -->
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+		<!-- Links Of CSS File -->
+		<link rel="stylesheet" href="assets/css/sidebar-menu.css">
+		<link rel="stylesheet" href="assets/css/simplebar.css">
+		<link rel="stylesheet" href="assets/css/prism.css">
+        <link rel="stylesheet" href="assets/css/quill.snow.css">
+        <link rel="stylesheet" href="assets/css/remixicon.css">
+        <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+        <link rel="stylesheet" href="assets/css/jsvectormap.min.css">
+		<link rel="stylesheet" href="assets/css/style.css">
+		
+		<!-- Favicon -->
+		<link rel="icon" type="image/png" href="assets/images/logo-icon3.png">
+        
+		<!-- Title -->
+		<title>St. Cyr Academy - Student Management System</title>
+    <style>
+        .learning-hero {
+            background: #fff;
+            border: 1px solid #fff !important;
+            border-radius: 10px;
+            padding: 20px 24px;
+            box-shadow: 0 8px 24px rgba(30, 58, 95, .06);
+            position: relative;
+            overflow: hidden;
+        }
+        .learning-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: none;
+            pointer-events: none;
+        }
+        .learning-hero > * { position: relative; }
+
+        .learning-hero-icon {
+            width: 56px;
+            height: 56px;
+            flex: none;
+            border-radius: 16px;
+            background: rgba(47, 143, 232, 0.12);
+            color: #1d6fd1;
+            font-size: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 0 0 1px rgba(47, 143, 232, 0.12);
+        }
+        .hero-total-badge {
+            background: rgba(47, 143, 232, 0.12);
+            color: #1d6fd1;
+            font-weight: 600;
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 13px;
+            border: 1px solid rgba(47, 143, 232, 0.2);
+        }
+        .hero-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+            color: #94a3b8;
+        }
+        .hero-breadcrumb .breadcrumb-item a,
+        .hero-breadcrumb .breadcrumb-item span {
+            color: #64748b;
+        }
+        .hero-breadcrumb .breadcrumb-item.active span { color: #334155; font-weight: 600; }
+
+        .learning-toolbar-control {
+            height: 46px;
+            min-height: 46px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .la-stat-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #ffffff;
+            border: 1px solid #e6edf7;
+            border-radius: 16px;
+            padding: 16px 18px;
+            height: 100%;
+            box-shadow: 0 6px 18px rgba(15, 43, 74, 0.05);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .la-stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(15, 43, 74, 0.12);
+        }
+        .la-stat-icon {
+            width: 48px;
+            height: 48px;
+            flex: none;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .la-stat-icon .ri { font-size: 24px; }
+        .la-stat-value {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.1;
+        }
+        .la-stat-label { font-size: 13px; color: #64748b; margin-top: 3px; }
+        .learning-area-table thead th {
+            background: #f8fafc;
+            color: #475569;
+            font-size: 12.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #eef2f7;
+            padding-top: 12px;
+            padding-bottom: 12px;
+            white-space: nowrap;
+        }
+        .learning-area-table tbody tr { transition: background-color 0.15s ease; }
+        .learning-area-table tbody tr:hover { background: #f8fbff; }
+
+        .la-subject-cell { display: flex; align-items: center; gap: 12px; }
+        .la-avatar {
+            width: 42px;
+            height: 42px;
+            flex: none;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
+        }
+        .la-subject-name { font-weight: 600; color: #0f172a; font-size: 14.5px; line-height: 1.3; }
+
+        .la-class-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #f0f4ff;
+            color: #3b6ef5;
+            font-weight: 600;
+            border: 1px solid #dbe6ff;
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+        .la-class-badge .ri { font-size: 15px; }
+
+        .la-action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 10px;
+            padding: 6px 11px;
+            border: 1px solid transparent;
+            white-space: nowrap;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .la-action-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(15, 23, 42, 0.10); }
+        .la-action-btn i { font-size: 15px; }
+        .btn-attendance { background: #fff1f0; color: #e11d48; border-color: #ffd4d1; }
+        .btn-attendance:hover { background: #ffdedc; color: #be123c; }
+        .btn-remarks { background: #eef4ff; color: #2b6fe8; border-color: #d3e3ff; }
+        .btn-remarks:hover { background: #dfeaff; color: #1d4ed8; }
+        .btn-traits { background: #f5f0ff; color: #7c3aed; border-color: #e3d7ff; }
+        .btn-traits:hover { background: #eadfff; color: #6d28d9; }
+        .btn-grading { background: #e6f9f1; color: #0d9488; border-color: #c9efe4; }
+        .btn-grading:hover { background: #d4f3e6; color: #0f766e; }
+        .btn-summary { background: #fff8e6; color: #b45309; border-color: #ffe4a3; }
+        .btn-summary:hover { background: #fff0c9; color: #92400e; }
+
+        .empty-state { padding: 48px 20px; text-align: center; }
+        .empty-state .empty-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f1f5f9;
+            color: #94a3b8;
+            font-size: 30px;
+        }
+        [data-theme="dark"] .la-stat-card,
+        [sidebar-dark-light-data-theme="sidebar-dark"] .la-stat-card {
+            background: #1b232d;
+            border-color: rgba(255, 255, 255, .12);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, .16);
+        }
+        [data-theme="dark"] .learning-hero,
+        [sidebar-dark-light-data-theme="sidebar-dark"] .learning-hero { background:#131920; border-color:#1f2937 !important; box-shadow:none; }
+        [data-theme="dark"] .learning-hero-icon,
+        [sidebar-dark-light-data-theme="sidebar-dark"] .learning-hero-icon { background:rgba(255,255,255,.18); color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.22); }
+        [data-theme="dark"] .hero-total-badge,
+        [sidebar-dark-light-data-theme="sidebar-dark"] .hero-total-badge { background:rgba(255,255,255,.18); color:#fff; border-color:rgba(255,255,255,.28); }
+        [data-theme="dark"] .hero-breadcrumb .breadcrumb-item + .breadcrumb-item::before,
+        [sidebar-dark-light-data-theme="sidebar-dark"] .hero-breadcrumb .breadcrumb-item + .breadcrumb-item::before { color:rgba(255,255,255,.45); }
+        [data-theme="dark"] .hero-breadcrumb .breadcrumb-item a,
+        [data-theme="dark"] .hero-breadcrumb .breadcrumb-item span,
+        [sidebar-dark-light-data-theme="sidebar-dark"] .hero-breadcrumb .breadcrumb-item a,
+        [sidebar-dark-light-data-theme="sidebar-dark"] .hero-breadcrumb .breadcrumb-item span { color:rgba(255,255,255,.75); }
+        [data-theme="dark"] .hero-breadcrumb .breadcrumb-item.active span,
+        [sidebar-dark-light-data-theme="sidebar-dark"] .hero-breadcrumb .breadcrumb-item.active span { color:#fff; }
+        body[data-theme="dark"] .payroll-page-breadcrumb,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] .payroll-page-breadcrumb { background:#263241 !important; }
+        [data-theme="dark"] .la-stat-value,
+        [sidebar-dark-light-data-theme="sidebar-dark"] .la-stat-value {
+            color: #f8fafc;
+        }
+        [data-theme="dark"] .la-stat-label,
+        [sidebar-dark-light-data-theme="sidebar-dark"] .la-stat-label {
+            color: #b8c8d8;
+        }
+        [data-theme="dark"] .learning-area-table thead th,
+        [sidebar-dark-light-data-theme="sidebar-dark"] .learning-area-table thead th {
+            background: #131920;
+            color: #f8fafc;
+            border-color: rgba(255, 255, 255, .12);
+        }
+        [data-theme="dark"] .learning-area-table tbody td,
+        [sidebar-dark-light-data-theme="sidebar-dark"] .learning-area-table tbody td {
+            background: #1b232d !important;
+            border-color: rgba(255, 255, 255, .08);
+            color: #e2e8f0;
+        }
+        [data-theme="dark"] .learning-area-table tbody tr:nth-child(even) td,
+        [sidebar-dark-light-data-theme="sidebar-dark"] .learning-area-table tbody tr:nth-child(even) td {
+            background: #202a35 !important;
+        }
+        [data-theme="dark"] .la-subject-name,
+        [sidebar-dark-light-data-theme="sidebar-dark"] .la-subject-name {
+            color: #f8fafc;
+        }
+        [data-theme="dark"] .la-class-badge,
+        [sidebar-dark-light-data-theme="sidebar-dark"] .la-class-badge {
+            background: #263241;
+            border-color: rgba(255, 255, 255, .12);
+            color: #dbeafe;
+        }
+        [data-theme="dark"] .learning-group-badge,
+        [sidebar-dark-light-data-theme="sidebar-dark"] .learning-group-badge {
+            background: #263241 !important;
+            border-color: rgba(255, 255, 255, .12) !important;
+            color: #dbeafe !important;
+        }
+        [data-theme="dark"] .learning-area-table tbody tr:hover td,
+        [sidebar-dark-light-data-theme="sidebar-dark"] .learning-area-table tbody tr:hover td {
+            background: #293746 !important;
+        }
+        .card > .d-flex:first-child input.form-control:not([type="hidden"]), .card > .d-flex:first-child select.form-select, .card > .d-flex:first-child button:not(.dropdown-item), .card > .d-flex:first-child .badge, .card > .d-flex:first-child .learning-toolbar-control { height:40px; min-height:40px; box-sizing:border-box; }
+        .card > .d-flex:first-child button:not(.dropdown-item), .card > .d-flex:first-child .badge, .card > .d-flex:first-child label { display:inline-flex; align-items:center; }
+    </style>
+    </head>
+    <body class="bg-body-bg">
+        
+        <!-- Start Preloader Area -->
+        <div class="preloader" id="preloader">
+            <div class="preloader">
+                <div class="waviy position-relative">
+                    <span class="d-inline-block">S</span>
+                    <span class="d-inline-block">M</span>
+                    <span class="d-inline-block">S</span>
+                </div>
+            </div>
+        </div>
+        <!-- End Preloader Area -->
+
+        <!-- Start Sidebar Area -->
+        <div class="sidebar-area" id="sidebar-area">
+            <div class="logo position-relative d-flex align-items-center justify-content-between">
+                <a href="student-list.html" class="d-block text-decoration-none position-relative">
+                    <img src="assets/images/logo-icon.png" alt="logo-icon">
+                    <span class="logo-text text-secondary fw-semibold">SMS</span>
+                </a>  
+                <button class="sidebar-burger-menu-close bg-transparent py-3 border-0 opacity-0 z-n1 position-absolute top-50 end-0 translate-middle-y" id="sidebar-burger-menu-close">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(45deg);"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(-45deg);"></span>
+                </button>
+                <button class="sidebar-burger-menu bg-transparent p-0 border-0" id="sidebar-burger-menu">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                </button>
+            </div>
+
+            <aside id="layout-menu" class="layout-menu menu-vertical menu active" data-simplebar>
+                <div class="menu-inner">
+                    <!-- your menu items here -->
+                </div>
+            </aside>
+        </div>
+        <!-- End Sidebar Area -->
+
+        <!-- Start Main Content Area -->
+        <div class="container-fluid">
+            <div class="main-content d-flex flex-column">
+                <!-- Start Header Area -->
+                <header class="header-area bg-white mb-4 rounded-10 border border-white" id="header-area">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="left-header-content">
+                                <ul class="d-flex align-items-center ps-0 mb-0 list-unstyled justify-content-center justify-content-md-start">
+                                    <li class="d-xl-none">
+                                        <button class="header-burger-menu bg-transparent p-0 border-0 position-relative top-3" id="header-burger-menu">
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <form class="src-form position-relative">
+                                            <!-- <input type="text" class="form-control" placeholder="Search here..."> -->
+                                             <div class="brand-lockup" aria-label="ST. CYR ACADEMY School Management System"><span class="brand-mark">SCA</span><span class="brand-copy"><strong>ST. CYR ACADEMY</strong><small>School Management System</small></span></div>
+                                            <div class="src-btn position-absolute top-50 start-0 translate-middle-y bg-transparent p-0 border-0">
+                                                
+                                            </div>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6" id="navMenu">
+	                        
+	                    </div> 
+                    </div>
+                </header>
+                <!-- End Header Area -->
+
+                <div class="main-content-container overflow-hidden">
+                    <!-- Page hero -->
+                    <div class="learning-hero rounded-10 p-20 p-md-4 mb-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="learning-hero-icon">
+                                    <i class="ri-book-open-line"></i>
+                                </div>
+                                <div>
+                                    <h3 class="mb-1 text-body fw-semibold fs-24 d-flex align-items-center flex-wrap gap-2">
+                                        Learning Areas
+                                        <span class="hero-total-badge" id="heroTotalBadge">–</span>
+                                    </h3>
+                                    <p class="mb-0 text-secondary fs-14" id="heroTeacherLine">
+                                        <i class="ri-user-3-line me-1"></i>Loading teacher record…
+                                    </p>
+                                </div>
+                            </div>
+                            <nav class="payroll-page-breadcrumb" style="flex-shrink:0;padding:10px 16px;border-radius:999px;background:#f4f7fb;" aria-label="breadcrumb">
+                                <ol class="breadcrumb align-items-center mb-0 lh-1 hero-breadcrumb">
+                                    <li class="breadcrumb-item"><span>Academics</span></li>
+                                    <li class="breadcrumb-item"><span>Teachers</span></li>
+                                    <li class="breadcrumb-item active" aria-current="page">
+                                        <span>Learning Areas</span>
+                                    </li>
+                                </ol>
+                            </nav>
+                        </div>
+                    </div>
+
+                    <!-- Stat cards -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-6 col-xl-3">
+                            <div class="la-stat-card">
+                                <div class="la-stat-icon" style="background:#eaf1ff;color:#3b6ef5;"><i class="ri-book-open-line"></i></div>
+                                <div class="la-stat-meta">
+                                    <div class="la-stat-value" id="statSubjects">–</div>
+                                    <div class="la-stat-label">Learning Areas</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-xl-3">
+                            <div class="la-stat-card">
+                                <div class="la-stat-icon" style="background:#e6faf3;color:#0d9488;"><i class="ri-group-line"></i></div>
+                                <div class="la-stat-meta">
+                                    <div class="la-stat-value" id="statSections">–</div>
+                                    <div class="la-stat-label">Classes &amp; Sections</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-xl-3">
+                            <div class="la-stat-card">
+                                <div class="la-stat-icon" style="background:#fff6e0;color:#b45309;"><i class="ri-star-line"></i></div>
+                                <div class="la-stat-meta">
+                                    <div class="la-stat-value" id="statAdvisory">–</div>
+                                    <div class="la-stat-label">Advisory Class</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-xl-3">
+                            <div class="la-stat-card">
+                                <div class="la-stat-icon" style="background:#fff0f4;color:#db2777;"><i class="ri-checkbox-circle-line"></i></div>
+                                <div class="la-stat-meta">
+                                    <div class="la-stat-value" id="statTasks">–</div>
+                                    <div class="la-stat-label">Tasks Available</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Learning areas table -->
+                    <div class="card bg-white rounded-10 border border-white mb-4">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 p-20 border-bottom">
+                            <form class="table-src-form position-relative m-0" onsubmit="return false;">
+                                <input type="text" id="learningSearch" class="form-control learning-toolbar-control" style="width: 320px; max-width: 100%;" placeholder="Search subject, grade or section...">
+                                <div class="src-btn position-absolute top-50 start-0 translate-middle-y bg-transparent p-0 border-0">
+                                    <i class="ri-search-line"></i>
+                                </div>
+                            </form>
+
+                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                <label for="schoolYearFilter" class="mb-0 fs-14 fw-medium text-secondary">School Year</label>
+                                <select id="schoolYearFilter" class="form-select learning-toolbar-control" aria-label="Filter by school year"
+                                    style="width:auto;min-width:150px;">
+                                    <option value="2026-2027">2026-2027</option>
+                                    <option value="2027-2028">2027-2028</option>
+                                    <option value="2028-2029">2028-2029</option>
+                                </select>
+                                <span class="learning-group-badge learning-toolbar-control d-none d-md-inline-flex gap-2 fs-13 fw-medium text-secondary" style="background:#f8fafc;border:1px solid #e6edf7;border-radius:10px;padding:0 12px;">
+                                    <i class="ri-stack-line fs-15"></i> Grouped per subject by grade &amp; section
+                                </span>
+                                <button type="button" class="btn btn-primary btn-sm learning-toolbar-control" id="refreshBtn">
+                                    <i class="ri-refresh-line me-1"></i>Refresh
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="default-table-area mx-minus-1 table-all-projects">
+                            <div class="table-responsive">
+                                <table class="table align-middle learning-area-table mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col" class="fw-medium">Subject</th>
+                                            <th scope="col" class="fw-medium">Grade &amp; Section</th>
+                                            <th scope="col" class="fw-medium text-end">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="scheduleTableBody">
+                                        <tr>
+                                            <td colspan="3" class="text-center p-20">
+                                                <span class="spinner-border spinner-border-sm text-primary me-2" role="status" aria-hidden="true"></span>
+                                                Loading your learning areas…
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 showing-wrap pt-15 p-20">
+                                <span class="fs-14 text-secondary" id="showingInfo">Loading learning areas…</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-grow-1"></div>
+
+                <!-- Start Footer Area -->
+                <footer class="footer-area bg-white text-center rounded-10 rounded-bottom-0">
+                    <p class="fs-16 text-body">© <span class="text-secondary">School Management System</span> is Owned by <a href="https://stcyracademy.cloud/" target="_blank" class="text-decoration-none text-primary">St. Cyr Academy</a></p>
+                </footer>
+                <!-- End Footer Area -->
+            </div>
+        </div>
+        <!-- Start Main Content Area -->
+
+        <button class="btn btn-primary theme-settings-btn p-0 position-fixed z-2 text-center rounded-circle" style="bottom: 24px; right: 24px; width: 56px; height: 56px; line-height: 54px;" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling">
+            <i class="text-white ri-settings-3-fill fs-28" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Click On Theme Settings"></i>
+        </button>
+
+        <!-- Start Theme Setting Area -->
+        <div class="offcanvas offcanvas-end bg-white border-0" data-bs-scroll="true" data-bs-backdrop="true" tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel" style="box-shadow: 0 4px 20px #2f8fe812 !important; max-width: 300px;">
+            <div class="offcanvas-header bg-light p-20">
+                <h5 class="offcanvas-title fs-18 fw-medium" id="offcanvasScrollingLabel">Configuration Panel</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body p-0 overflow-hidden">
+                <div class="last-child-none" style="max-height: 858px;" data-simplebar>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">RTL Mode</h4>
+                        <div class="rtl-btn">
+                            <label id="switch">
+                                <input type="checkbox" onchange="toggleTheme()" class="toggle-switch rtl-switch" id="slider">
+                            </label>
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Only Sidebar Dark</h4>
+                        <div class="sidebar-light-dark" id="sidebar-light-dark">
+                            <input type="checkbox" class="toggle-switch sidebar-dark-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Only Header Dark</h4>
+                        <div class="header-light-dark" id="header-light-dark">
+                            <input type="checkbox" class="toggle-switch header-dark-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Right Sidebar</h4>
+                        <div class="right-sidebar" id="right-sidebar">
+                            <input type="checkbox" class="toggle-switch right-sidebar-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Hide Sidebar</h4>
+                        <div class="icon-sidebar" id="icon-sidebar">
+                            <input type="checkbox" class="toggle-switch icon-sidebar-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Bordered Card</h4>
+                        <div class="card-border" id="card-border">
+                            <input type="checkbox" class="toggle-switch border-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Card Border Radius</h4>
+                        <div class="card-radius-square" id="card-radius-square">
+                            <input type="checkbox" class="toggle-switch border-radius-switch">
+                        </div>
+                    </div>
+                    
+                    <div class="p-20 border-bottom child">
+                        <a href="#" class="btn btn-primary text-white">
+                            SMS
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Theme Setting Area -->
+         
+        <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <script src="assets/js/sidebar-menu.js"></script>
+        <script src="assets/js/quill.min.js"></script>
+        <script src="assets/js/data-table.js"></script>
+        <script src="assets/js/prism.js"></script>
+        <script src="assets/js/clipboard.min.js"></script>
+        <script src="assets/js/simplebar.min.js"></script>
+        <script src="assets/js/apexcharts.min.js"></script>
+        <script src="assets/js/echarts.min.js"></script>
+        <script src="assets/js/swiper-bundle.min.js"></script>
+        <script src="assets/js/fullcalendar.main.js"></script>
+        <script src="assets/js/jsvectormap.min.js"></script>
+        <script src="assets/js/world-merc.js"></script>
+        <script src="assets/js/custom/apexcharts.js"></script>
+        <script src="assets/js/custom/echarts.js"></script>
+        <script src="assets/js/custom/maps.js"></script>
+        <script src="assets/js/custom/custom.js"></script>
+        <script>
+        // Learning areas are derived from a teacher's schedule rows, so the page has to
+        // be re-rendered when the school year changes. The auth event only fires once,
+        // so its payload is cached here and the render is exposed as a named function
+        // that the school year dropdown can call again.
+        let laUserContext = null;
+
+        document.addEventListener("userReady", e => {
+            laUserContext = { id: e.detail.id, role: (e.detail.role || "").toUpperCase() };
+            loadLearningAreas();
+        });
+
+        // Same option list and default as the other school-year aware pages; the server
+        // treats a blank year as "no filter".
+        const DEFAULT_SCHOOL_YEAR = "2026-2027";
+
+        function activeSchoolYear() {
+            return document.getElementById("schoolYearFilter")?.value || DEFAULT_SCHOOL_YEAR;
+        }
+
+        async function loadLearningAreas() {
+            if (!laUserContext) return;
+            const userId = laUserContext.id;
+            const role = laUserContext.role;
+            const params = new URLSearchParams(window.location.search);
+            const teacherIdParam = params.get("teacherId");
+            const scheduleTableBody = document.getElementById("scheduleTableBody");
+
+            try {
+                let teacher;
+
+                if (teacherIdParam) {
+                    const teacherRes = await fetch(`/api/teachers/${encodeURIComponent(teacherIdParam)}`, { credentials: "include" });
+                    if (!teacherRes.ok) throw new Error("Teacher not found for teacherId parameter");
+                    teacher = await teacherRes.json();
+                } else {
+                    if (role === "ADMIN" || role === "REGISTRAR") {
+                        throw new Error("Add teacherId in URL to view a teacher record.");
+                    }
+
+                    const teacherRes = await fetch(`/api/teachers/details/${userId}`, { credentials: "include" });
+                    if (!teacherRes.ok) throw new Error("Teacher not found");
+                    teacher = await teacherRes.json();
+                }
+
+                if (!teacher || !teacher.id) {
+                    throw new Error("Invalid teacher record");
+                }
+
+                window.currentTeacherId = teacher.id;
+                console.log("Current teacher ID:", teacher.id);
+
+                const scheduleUrl = `/api/schedules/teacher/${teacher.id}`
+                    + `?schoolYear=${encodeURIComponent(activeSchoolYear())}`;
+                const scheduleRes = await fetch(scheduleUrl, { credentials: "include" });
+                if (!scheduleRes.ok) throw new Error("No schedules found");
+                const schedules = await scheduleRes.json();
+
+                scheduleTableBody.innerHTML = "";
+
+                const excludedSubjects = [
+                    "Admission to Class",
+                    "Recess/Nap Time",
+                    "Activity/Play Time",
+                    "Wrap-up Time",
+                    "Flag Ceremony",
+                    "Class Admission",
+                    "Lunch",
+                    "Recess",
+                    "HOMEROOM",
+                    "Vacant"
+                ];
+
+                const uniqueSchedules = [];
+                const seen = new Set();
+
+                schedules
+                    .filter(schedule => !excludedSubjects.includes(schedule.subjectName))
+                    .forEach(schedule => {
+                        const key = `${schedule.level}-${schedule.section}-${schedule.subjectId}`;
+                        if (!seen.has(key)) {
+                            seen.add(key);
+                            uniqueSchedules.push(schedule);
+                        }
+                    });
+
+                const normalize = value => (value || "")
+                    .toString()
+                    .trim()
+                    .toUpperCase()
+                    .replace(/_/g, " ")
+                    .replace(/\s+/g, " ");
+
+                const advisoryLevel = normalize(teacher.advisoryLevel);
+                const advisorySection = normalize(teacher.advisorySection);
+
+                if (!uniqueSchedules.length) {
+                    scheduleTableBody.innerHTML = emptyState("No teaching schedules have been assigned to this teacher yet.");
+                    setHeroAndStats(teacher, uniqueSchedules, 0, 0, 0);
+                    return;
+                }
+
+                // Remarks, Traits, and Attendance are teacher-level actions, so they
+                // should appear only once per section. Grading and Summary remain
+                // per subject row.
+                let teacherActionsRendered = false;
+                let lastEarlySection = null;
+                let advisorySections = 0;
+
+                uniqueSchedules.forEach(schedule => {
+                    const row = document.createElement("tr");
+
+                    const normalizedLevel = normalize(schedule.level);
+                    const isEarlyLevel = normalizedLevel === "PRESCHOOL" || normalizedLevel === "KINDERGARTEN";
+
+                    const isAdvisoryRow = advisoryLevel
+                        && advisorySection
+                        && normalizedLevel === advisoryLevel
+                        && normalize(schedule.section) === advisorySection;
+
+                    // Reset teacherActionsRendered if section changes for early levels
+                    if (isEarlyLevel) {
+                        if (lastEarlySection !== schedule.section) {
+                            teacherActionsRendered = false;
+                            lastEarlySection = schedule.section;
+                        }
+                    }
+
+                    const canShowAdvisoryActions = isAdvisoryRow || isEarlyLevel;
+
+                    // Render teacher-level actions only on the first qualifying row per section
+                    const renderTeacherActions = canShowAdvisoryActions && !teacherActionsRendered;
+                    if (renderTeacherActions) {
+                        teacherActionsRendered = true;
+                        advisorySections++;
+                    }
+
+                    row.setAttribute("data-search",
+                        `${schedule.subjectName} ${schedule.level} ${schedule.section}`.toLowerCase());
+
+                    row.innerHTML = `
+                        <td>
+                            <div class="la-subject-cell">
+                                <div class="la-avatar" style="background:${laColorFor(schedule.subjectName)}">${laInitials(schedule.subjectName)}</div>
+                                <span class="la-subject-name">${laEscape(schedule.subjectName).toUpperCase()}</span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="la-class-badge">
+                                <i class="ri-school-line"></i>
+                                ${laEscape(String(schedule.level).replace(/_/g, " "))}${schedule.section ? ` - ${laEscape(schedule.section)}` : ""}
+                            </span>
+                        </td>
+                        <td class="text-end">
+                            ${renderTeacherActions ? `
+                                <button class="la-action-btn btn-attendance attendance-btn"><i class="ri-user-add-line"></i>Attendance</button>
+                                <button class="la-action-btn btn-remarks remarks-btn"><i class="ri-chat-3-line"></i>Remarks</button>
+                                <button class="la-action-btn btn-traits traits-btn"><i class="ri-emotion-happy-line"></i>Traits</button>
+                            ` : ""}
+                            <button class="la-action-btn btn-grading grading-btn"><i class="ri-draft-line"></i>Grading</button>
+                            <button class="la-action-btn btn-summary summary-btn"><i class="ri-bar-chart-line"></i>Summary</button>
+                        </td>
+                    `;
+                    scheduleTableBody.appendChild(row);
+
+                    // Button handlers...
+                    row.querySelector(".grading-btn").addEventListener("click", () => {
+                        const url = `grading-list.html?teacherId=${schedule.teacherId}`
+                            + `&level=${schedule.level}`
+                            + `&Section=${schedule.section}`
+                            + `&subjectId=${schedule.subjectId}`
+                            + `&subject=${encodeURIComponent(schedule.subjectName)}`;
+                        window.location.href = url;
+                    });
+
+                    row.querySelector(".summary-btn").addEventListener("click", () => {
+                        const url = `initial-grades.html?teacherId=${schedule.teacherId}`
+                            + `&level=${schedule.level}`
+                            + `&Section=${schedule.section}`
+                            + `&subjectId=${schedule.subjectId}`
+                            + `&subject=${encodeURIComponent(schedule.subjectName)}`;
+                        window.location.href = url;
+                    });
+
+                    if (renderTeacherActions) {
+                        row.querySelector(".remarks-btn").addEventListener("click", () => {
+                            const url = `quarterly-remarks.html?teacherId=${schedule.teacherId}`
+                                + `&level=${schedule.level}`
+                                + `&Section=${schedule.section}`
+                                + `&subjectId=${schedule.subjectId}`
+                                + `&subject=${encodeURIComponent(schedule.subjectName)}`;
+                            window.location.href = url;
+                        });
+
+                        row.querySelector(".traits-btn").addEventListener("click", () => {
+                            const url = `character-traits.html?teacherId=${schedule.teacherId}`
+                                + `&level=${schedule.level}`
+                                + `&Section=${schedule.section}`
+                                + `&subjectId=${schedule.subjectId}`
+                                + `&subject=${encodeURIComponent(schedule.subjectName)}`;
+                            window.location.href = url;
+                        });
+
+                        row.querySelector(".attendance-btn").addEventListener("click", () => {
+                            const url = `attendance-list.html?teacherId=${schedule.teacherId}`
+                                + `&level=${schedule.level}`
+                                + `&Section=${schedule.section}`
+                                + `&subjectId=${schedule.subjectId}`
+                                + `&subject=${encodeURIComponent(schedule.subjectName)}`;
+                            window.location.href = url;
+                        });
+                    }
+                });
+
+                // --- Update hero + summary cards + footer ---
+                const sectionSet = new Set(uniqueSchedules.map(s => `${s.level}|${s.section}`));
+                const totalTasks = uniqueSchedules.length * 2 + advisorySections * 3;
+                setHeroAndStats(teacher, uniqueSchedules, sectionSet.size, advisorySections, totalTasks);
+                applyFilter();
+            } catch (err) {
+                console.error(err);
+                scheduleTableBody.innerHTML = `<tr><td colspan="3" class="text-center p-20 text-danger">${err.message || "No schedules found."}</td></tr>`;
+            }
+        }
+
+        // Convert "HH:mm:ss" to "h:mm AM/PM"
+        function formatTimeToAMPM(timeStr) {
+            if (!timeStr) return "";
+            const [hours, minutes] = timeStr.split(":").map(Number);
+            const date = new Date();
+            date.setHours(hours);
+            date.setMinutes(minutes);
+
+            return date.toLocaleTimeString("en-US", {
+                hour: "numeric",
+                minute: "2-digit",
+                hour12: true
+            });
+        }
+
+        // ===== Helpers for the Learning Areas UI =====
+        function laEscape(value) {
+            return String(value == null ? "" : value)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        const LA_PALETTE = [
+            "linear-gradient(135deg,#5d8def,#3b6ef5)",
+            "linear-gradient(135deg,#14b8a6,#0d9488)",
+            "linear-gradient(135deg,#f59e0b,#f97316)",
+            "linear-gradient(135deg,#8b5cf6,#6d28d9)",
+            "linear-gradient(135deg,#ec4899,#db2777)",
+            "linear-gradient(135deg,#0ea5e9,#0284c7)",
+            "linear-gradient(135deg,#f43f5e,#e11d48)",
+            "linear-gradient(135deg,#10b981,#059669)"
+        ];
+
+        function laColorFor(name) {
+            const s = String(name || "");
+            let h = 0;
+            for (let i = 0; i < s.length; i++) {
+                h = (h * 31 + s.charCodeAt(i)) >>> 0;
+            }
+            return LA_PALETTE[h % LA_PALETTE.length];
+        }
+
+        function laInitials(name) {
+            const letters = String(name || "")
+                .trim()
+                .split(/\s+/)
+                .slice(0, 2)
+                .map(w => (w[0] || "").toUpperCase())
+                .join("");
+            return letters || "LA";
+        }
+
+        function emptyState(message) {
+            return `
+                <tr>
+                    <td colspan="3">
+                        <div class="empty-state">
+                            <div class="empty-icon"><i class="ri-book-open-line"></i></div>
+                            <h6 class="fw-semibold mb-2">No learning areas found</h6>
+                            <p class="text-muted fs-14 mb-0">${message}</p>
+                        </div>
+                    </td>
+                </tr>`;
+        }
+
+        function setHeroAndStats(teacher, schedules, sectionCount, advisorySections, taskCount) {
+            const heroBadge = document.getElementById("heroTotalBadge");
+            const heroLine = document.getElementById("heroTeacherLine");
+            const teacherName = [teacher.firstName, teacher.lastName].filter(Boolean).join(" ") || "Teacher";
+            const advisoryLabel = [
+                String(teacher.advisoryLevel || "").replace(/_/g, " "),
+                teacher.advisorySection || ""
+            ].filter(Boolean).join(" - ");
+
+            if (heroBadge) heroBadge.textContent = schedules.length;
+            if (heroLine) {
+                heroLine.innerHTML = `<i class="ri-user-3-line me-1"></i>${laEscape(teacherName)}`
+                    + (advisoryLabel
+                        ? ` <span class="opacity-50 mx-1">•</span> Advisory: ${laEscape(advisoryLabel)}`
+                        : "");
+            }
+
+            const setVal = (id, value) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = value;
+            };
+            setVal("statSubjects", schedules.length);
+            setVal("statSections", sectionCount);
+            setVal("statAdvisory", advisorySections > 0 ? advisorySections : "—");
+            setVal("statTasks", taskCount);
+        }
+
+        function applyFilter() {
+            const input = document.getElementById("learningSearch");
+            const info = document.getElementById("showingInfo");
+            const query = (input && input.value ? input.value.toLowerCase() : "");
+            const rows = document.querySelectorAll("#scheduleTableBody tr[data-search]");
+            let visible = 0;
+            rows.forEach(row => {
+                const match = !query || (row.getAttribute("data-search") || "").indexOf(query) !== -1;
+                row.style.display = match ? "" : "none";
+                if (match) visible++;
+            });
+            if (info) info.textContent = `${visible} of ${rows.length} learning areas`;
+        }
+
+        // Wire up search + refresh + school year
+        (function initLearningAreasControls() {
+            const search = document.getElementById("learningSearch");
+            const refresh = document.getElementById("refreshBtn");
+            const schoolYear = document.getElementById("schoolYearFilter");
+            if (search) search.addEventListener("input", applyFilter);
+            if (refresh) refresh.addEventListener("click", () => window.location.reload());
+            if (schoolYear) {
+                schoolYear.value = DEFAULT_SCHOOL_YEAR;
+                // Learning areas come from the teacher's schedules, so switching year has
+                // to re-fetch and rebuild the table rather than just hide rows.
+                schoolYear.addEventListener("change", () => loadLearningAreas());
+            }
+        })();
+        </script>
+
+        </body>
+</html>
