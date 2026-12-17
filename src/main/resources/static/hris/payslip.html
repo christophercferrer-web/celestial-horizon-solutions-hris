@@ -332,7 +332,7 @@
                                         <label class="mb-0 fw-medium fs-14 text-secondary">Year</label>
                                         <select class="form-select form-select-sm" id="payslipYearFilter" style="width: auto; max-width: 130px;">
                                             
-                                            <option value="2027">2027</option>
+                                            <option value="2027" selected>2027</option>
                                             <option value="2028">2028</option>
                                         </select>
                                     </div>
@@ -407,7 +407,7 @@
             // Base label for the payslip list heading; switched to "Payslips for <number>"
             // when an admin opens the page with ?employeeNumber=...
             let payslipListBaseTitle = "My Payslips";
-            let selectedYear = 2026;
+            let selectedYear = 2027;
 
             function formatCurrency(value) {
                 const number = Number(value || 0);
@@ -623,6 +623,9 @@
                 // Wire the year filter once; changing it re-renders the YTD
                 // summary and payslip list for the selected year.
                 const yearFilter = document.getElementById("payslipYearFilter");
+                if (yearFilter) {
+                    selectedYear = Number(yearFilter.value);
+                }
                 if (yearFilter && !yearFilter.dataset.bound) {
                     yearFilter.dataset.bound = "true";
                     yearFilter.addEventListener("change", (e) => {
