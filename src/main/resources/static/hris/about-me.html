@@ -116,19 +116,24 @@
                     </div>
                     
                     <!-- Employee profile card: identity header + HR detail sections -->
-                    <div class="card bg-white rounded-10 border border-white mb-4 shadow-sm">
-                        <div class="p-20 d-flex flex-wrap align-items-center gap-3">
-                            <div id="aboutAvatar" class="avatar-dt avatar-dt-male rounded-circle" style="width:64px;height:64px;font-size:20px;flex-shrink:0;">?</div>
-                            <div class="flex-grow-1" style="min-width:220px;">
-                                <h4 class="fw-semibold mb-1" id="aboutName">Loading...</h4>
-                                <div class="d-flex align-items-center flex-wrap gap-2">
-                                    <span class="soa-chip" id="aboutEmployeeNo">-</span>
-                                    <span class="role-badge badge-role-default" id="aboutRole">-</span>
-                                    <span class="status-badge status-badge-empty" id="aboutStatus">-</span>
+                    <div class="social-profile">
+                    <div class="card border-0 bg-white rounded-10 mb-4 shadow-sm">
+                        <div class="position-relative"><img src="assets/images/profile-big-cover.jpg" class="rounded-top-3 w-100" alt="Profile cover"></div>
+                        <div class="card border-0 rounded-10 p-20 pb-0 rounded-top-0 profile-info" style="background-color: transparent !important;">
+                            <div class="d-flex justify-content-between align-items-end flex-wrap gap-3">
+                                <div class="d-flex align-items-end flex-grow-1" style="min-width:260px;">
+                                    <div class="flex-shrink-0 position-relative"><div class="avatar-upload"><div class="avatar-preview"><div id="aboutAvatar" style="background-image: url(assets/images/default-profile.jpg);"></div></div></div></div>
+                                    <div class="flex-grow-1 ms-20" style="min-width:0; margin-bottom:0;">
+                                        <h3 class="fw-semibold mb-2" id="aboutName">Loading...</h3>
+                                        <div class="d-flex align-items-center flex-wrap gap-2">
+                                            <span class="soa-chip" id="aboutEmployeeNo">-</span>
+                                            <span class="role-badge badge-role-default" id="aboutRole">-</span>
+                                            <span class="status-badge status-badge-empty" id="aboutStatus">-</span>
+                                        </div>
+                                        <div class="fs-13 text-muted mt-1" id="aboutSubtitle"></div>
+                                    </div>
                                 </div>
-                                <div class="fs-13 text-muted mt-1" id="aboutSubtitle"></div>
-                            </div>
-                            <div class="d-flex gap-2 flex-wrap">
+                                <div class="d-flex gap-2 flex-wrap align-self-end mb-sm-4" style="max-width:100%;">
                                 <button type="button" id="editMyDetailsBtn" class="btn btn-outline-primary btn-sm px-3 py-2 rounded-3 d-none" onclick="openEditMyDetails()">
                                     <i class="material-symbols-outlined fs-16">edit</i>Edit My Details
                                 </button>
@@ -140,6 +145,8 @@
                                 </button>
                             </div>
                         </div>
+                        </div>
+                    </div>
                     </div>
 
                     <div id="aboutNote" class="alert alert-secondary d-none fs-14" role="alert"></div>
@@ -812,9 +819,9 @@
             }
 
             const avatar = document.getElementById("aboutAvatar");
-            const isMale = String(emp.gender || "").toUpperCase() === "MALE";
-            avatar.className = `avatar-dt rounded-circle ${isMale ? "avatar-dt-male" : "avatar-dt-female"}`;
-            avatar.textContent = initialsOf(emp);
+            const gender = String(emp.gender || "").toUpperCase();
+            const profileImage = gender === "MALE" ? "assets/images/profile.jpg" : gender === "FEMALE" ? "assets/images/user2.jpg" : "assets/images/default-profile.jpg";
+            avatar.style.backgroundImage = `url('${profileImage}')`;
 
             const isAdminView = !!viewedEmployee;
             document.getElementById("aboutSubtitle").textContent =

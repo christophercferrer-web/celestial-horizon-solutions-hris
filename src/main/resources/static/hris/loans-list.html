@@ -491,7 +491,7 @@
                     currentPage = page;
                     pageSize = size;
                     try {
-                        const response = await fetch(`${LOANS_API_URL}?page=${page}&size=${size}&sort=employeeName,asc&loanType=SCA`, {
+                        const response = await fetch(`${LOANS_API_URL}?page=${page}&size=${size}&sort=employeeName,asc&loanType=COMPANY`, {
                             method: "GET",
                             credentials: "include"
                         });

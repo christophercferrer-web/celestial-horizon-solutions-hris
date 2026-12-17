@@ -70,6 +70,18 @@
                     <nav class="payroll-page-breadcrumb" style="flex-shrink:0;padding:10px 16px;border-radius:999px;background:#f4f7fb;" aria-label="breadcrumb"><ol class="breadcrumb align-items-center mb-0 lh-1"><li class="breadcrumb-item active" aria-current="page"><a href="employees-list.html" class="text-decoration-none text-primary">Employment</a></li><li class="breadcrumb-item active" aria-current="page"><span class="text-secondary">My Late/Substitution</span></li></ol></nav>
                 </div>
 
+                <div class="social-profile">
+                    <div class="card border-0 bg-white rounded-10 mb-4">
+                        <div class="position-relative"><img src="assets/images/profile-big-cover.jpg" class="rounded-top-3 w-100" alt="Profile cover"></div>
+                        <div class="card border-0 rounded-10 p-20 pb-0 rounded-top-0 profile-info" style="background-color: transparent !important;">
+                            <div class="d-flex justify-content-between align-items-end flex-wrap gap-3">
+                                <div class="d-flex align-items-end"><div class="flex-shrink-0 position-relative"><div class="avatar-upload"><div class="avatar-preview"><div id="lateProfilePicture" style="background-image: url(assets/images/default-profile.jpg);"></div></div></div></div><div class="flex-grow-1 ms-20 mb-45"><h3 class="mb-1" id="lateProfileName">Loading...</h3></div></div>
+                                <div class="d-flex align-items-center mb-sm-4"><a href="about-me.html" class="btn btn-outline-border-color-70 text-secondary fw-normal fs-16 hover-bg" style="padding: 12px 15px;">My Info</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <div id="employeeInfo" class="employee-info mb-3" style="display:none;">
                     <i class="ri-user-line"></i>
                     <span id="empName"></span>
@@ -251,10 +263,16 @@
                 const res = await fetch("/api/auth/me", { credentials: "include" });
                 if (res.ok) {
                     const data = await res.json();
+                    var fullName = [data.firstName, data.middleName, data.lastName].filter(Boolean).join(" ");
+                    var profileNameEl = document.getElementById("lateProfileName");
+                    if (profileNameEl) profileNameEl.textContent = fullName || data.email || "Employee";
+                    var gender = String(data.gender || "").toUpperCase();
+                    var profileImage = gender === "MALE" ? "assets/images/profile.jpg" : gender === "FEMALE" ? "assets/images/user2.jpg" : "assets/images/default-profile.jpg";
+                    var profilePicture = document.getElementById("lateProfilePicture");
+                    if (profilePicture) profilePicture.style.backgroundImage = "url('" + profileImage + "')";
                     var el = document.getElementById("employeeInfo");
                     var nameEl = document.getElementById("empName");
                     if (el && nameEl) {
-                        var fullName = [data.firstName, data.middleName, data.lastName].filter(Boolean).join(" ");
                         nameEl.textContent = fullName || data.email || "Employee";
                         el.style.display = "";
                     }

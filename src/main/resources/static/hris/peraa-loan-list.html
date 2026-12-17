@@ -514,7 +514,7 @@
                         const data = await response.json();
                         // The ?loanType=PERAA param above is the real gate. This
                         // client-side pass additionally keeps only rows whose stored
-                        // type is PERAA (blank legacy types are treated as SCA
+                        // type is PERAA (blank legacy types are treated as COMPANY
                         // server-side, so they never reach this page anyway).
                         const loans = sortBySurnameFirst(data.content || [])
                             .filter(loan => (loan.loanType || "").trim().toUpperCase() === "PERAA");

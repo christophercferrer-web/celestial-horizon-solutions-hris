@@ -103,6 +103,18 @@
                     </nav>
                 </div>
 
+                <div class="social-profile">
+                    <div class="card border-0 bg-white rounded-10 mb-4">
+                        <div class="position-relative"><img src="assets/images/profile-big-cover.jpg" class="rounded-top-3 w-100" alt="Profile cover"></div>
+                        <div class="card border-0 rounded-10 p-20 pb-0 rounded-top-0 profile-info" style="background-color: transparent !important;">
+                            <div class="d-flex justify-content-between align-items-end flex-wrap gap-3">
+                                <div class="d-flex align-items-end"><div class="flex-shrink-0 position-relative"><div class="avatar-upload"><div class="avatar-preview"><div id="leaveProfilePicture" style="background-image: url(assets/images/default-profile.jpg);"></div></div></div></div><div class="flex-grow-1 ms-20 mb-45"><h3 class="mb-1" id="leaveProfileName">Loading...</h3></div></div>
+                                <div class="d-flex align-items-center mb-sm-4"><a href="about-me.html" class="btn btn-outline-border-color-70 text-secondary fw-normal fs-16 hover-bg" style="padding: 12px 15px;">My Info</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Stat Cards -->
                 <div class="row g-3 mb-4">
                     <div class="col-sm-6 col-xl-3">
@@ -190,9 +202,21 @@
     <script>
         let allMyLeaves = [];
 
+        function renderLeaveProfile(user) {
+            if (!user) return;
+            const fullName = [user.firstName, user.middleName, user.lastName].filter(Boolean).join(" ");
+            document.getElementById("leaveProfileName").textContent = fullName || user.email || "Employee";
+            const gender = String(user.gender || "").toUpperCase();
+            const profileImage = gender === "MALE" ? "assets/images/profile.jpg" : gender === "FEMALE" ? "assets/images/user2.jpg" : "assets/images/default-profile.jpg";
+            document.getElementById("leaveProfilePicture").style.backgroundImage = `url('${profileImage}')`;
+        }
+
         document.addEventListener("DOMContentLoaded", () => {
             loadMyLeaves();
-            document.addEventListener("userReady", () => loadMyLeaves());
+            document.addEventListener("userReady", (event) => {
+                renderLeaveProfile(event.detail);
+                loadMyLeaves();
+            });
         });
 
         async function api(path, opts = {}) {
@@ -246,10 +270,8 @@
                     <td><span class="badge ${badge}">${l.status || '-'}</span></td>
                     <td class="text-end">${l.createdAt || l.appliedDate || '-'}</td>
                     <td class="text-end">
-                        <div class="btn-group">
-                            <button class="btn btn-sm btn-outline-primary" title="Edit" data-action="edit" data-id="${l.id}"><i class="material-symbols-outlined">edit</i></button>
-                            <button class="btn btn-sm btn-outline-danger" title="Delete" data-action="delete" data-id="${l.id}"><i class="material-symbols-outlined">delete</i></button>
-                        </div>
+                        <button type="button" class="bg-transparent p-0 border-0 hover-text-success me-2" title="Edit" aria-label="Edit leave request" data-action="edit" data-id="${l.id}"><i class="material-symbols-outlined fs-16 fw-normal text-body">edit</i></button>
+                        <button type="button" class="bg-transparent p-0 border-0 hover-text-danger" title="Delete" aria-label="Delete leave request" data-action="delete" data-id="${l.id}"><i class="material-symbols-outlined fs-16 fw-normal text-body">delete</i></button>
                     </td>`;
                 tbody.appendChild(row);
             });
