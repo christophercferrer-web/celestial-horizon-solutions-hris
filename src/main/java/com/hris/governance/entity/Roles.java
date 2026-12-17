@@ -1,0 +1,21 @@
+package com.hris.governance.entity;
+
+public enum Roles {
+	ADMIN,
+	CASHIER,
+	TEACHER,
+	STAFF,
+	MAINTENANCE,
+	NURSE,
+	STUDENT,
+	REGISTRAR,
+	PARENT,
+	GUARDIAN,
+	LIBRARIAN,
+	GUIDANCE,
+	ACCOUNTANT,
+	PRINCIPAL,
+	SECRETARY,
+	FINANCE
+
+}

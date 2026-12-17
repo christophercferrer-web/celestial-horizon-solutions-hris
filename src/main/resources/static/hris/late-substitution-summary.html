@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zxx">
+<head>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/alert.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="assets/css/sidebar-menu.css">
+    <link rel="stylesheet" href="assets/css/simplebar.css">
+    <link rel="stylesheet" href="assets/css/remixicon.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/images/logo-icon3.png">
+    <title>My Late/Substitution - Celestial Horizon Solutions</title>
+    <style>
+        .main-content { min-height: 100vh; }
+        .main-content-container { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+        .summary-panel { background: #fff; border: 1px solid #eef2f7; border-radius: 10px; height: 100%; }
+        .summary-panel .panel-header { padding: 16px 20px; border-bottom: 1px solid #eef2f7; background: #f8fafc; border-radius: 10px 10px 0 0; }
+        .summary-panel .panel-title { font-size: 15px; font-weight: 700; color: #1e293b; margin: 0 0 4px 0; display: flex; align-items: center; gap: 8px; }
+        .summary-panel .panel-subtitle { font-size: 12px; color: #64748b; margin: 0; }
+        .summary-panel .panel-body { padding: 16px 20px; overflow-y: auto; }
+        .summary-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .summary-table th { background: #f1f5f9; color: #475569; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; padding: 10px 12px; text-align: left; border-bottom: 1px solid #e2e8f0; font-weight: 600; }
+        .summary-table td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; color: #334155; }
+        .summary-table tr:last-child td { border-bottom: none; }
+        .summary-table tr:hover td { background: #f8fafc; }
+        .summary-table .text-end { text-align: right; }
+        .badge-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+        .badge-late { background: #fef2f2; color: #991b1b; }
+        .badge-substitution { background: #fffbeb; color: #92400e; }
+        .empty-state { text-align: center; padding: 40px 16px; color: #64748b; }
+        .empty-state i { font-size: 34px; display: block; margin-bottom: 10px; color: #94a3b8; }
+        .employee-info { display: flex; align-items: center; gap: 12px; padding: 8px 16px; background: #f8fafc; border: 1px solid #eef2f7; border-radius: 8px; font-size: 14px; color: #334155; }
+        .employee-info strong { color: #1e293b; }
+        [data-theme="dark"] .summary-panel { background: #1b232d; border-color: #334155; }
+        [data-theme="dark"] .summary-panel .panel-header { background: #131920; border-bottom-color: #334155; }
+        [data-theme="dark"] .summary-panel .panel-title { color: #f8fafc; }
+        [data-theme="dark"] .summary-panel .panel-subtitle { color: #94a3b8; }
+        [data-theme="dark"] .summary-table th { background: #131920; color: #cbd5e1; border-bottom-color: #334155; }
+        [data-theme="dark"] .summary-table td { color: #e2e8f0; border-bottom-color: #334155; }
+        [data-theme="dark"] .summary-table tr:hover td { background: #202a35; }
+        [data-theme="dark"] .employee-info { background: #131920; border-color: #334155; color: #e2e8f0; }
+        [data-theme="dark"] .empty-state { color: #94a3b8; }
+        #diag { background: #f8fafc; color: #64748b; border: 1px solid #eef2f7; }
+        [data-theme="dark"] #diag { background: #131920; color: #94a3b8; border-color: #334155; }
+    </style>
+</head>
+<body class="bg-body-bg">
+        <script src="assets/js/fragments.js"></script>
+        <div id="preloader-fragment"></div>
+
+    <div class="sidebar-area" id="sidebar-area">
+        <div class="logo position-relative d-flex align-items-center justify-content-between"><a href="hr-dashboard.html" class="d-block text-decoration-none position-relative"><img src="assets/images/logo-icon.png" alt="logo-icon"><span class="logo-text text-secondary fw-semibold">HRIS</span></a><button class="sidebar-burger-menu-close bg-transparent py-3 border-0 opacity-0 z-n1 position-absolute top-50 end-0 translate-middle-y" id="sidebar-burger-menu-close"><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;transform:rotate(45deg);"></span><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;transform:rotate(-45deg);"></span></button><button class="sidebar-burger-menu bg-transparent p-0 border-0" id="sidebar-burger-menu"><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;"></span><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;margin:6px 0;"></span><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;"></span></button></div>
+        <aside id="layout-menu" class="layout-menu menu-vertical menu active" data-simplebar><div class="menu-inner"></div></aside>
+    </div>
+    <div class="container-fluid">
+        <div class="main-content d-flex flex-column">
+            <header class="header-area bg-white mb-4 rounded-10 border border-white" id="header-area">
+                <div class="row align-items-center">
+                    <div class="col-md-6"><div class="left-header-content"><ul class="d-flex align-items-center ps-0 mb-0 list-unstyled"><li class="d-xl-none"><button class="header-burger-menu bg-transparent p-0 border-0" id="header-burger-menu"><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;transform:rotate(45deg);"></span><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;transform:rotate(-45deg);"></span></button></li><li><div class="brand-lockup"><span class="brand-mark">HRIS</span><span class="brand-copy"><strong>CELESTIAL HORIZON SOLUTIONS</strong><small>Human Resource Information System</small></span></div></li></ul></div></div>
+                    <div class="col-md-6" id="navMenu"></div>
+                </div>
+            </header>
+            <div class="main-content-container overflow-hidden">
+                <div class="payroll-page-heading mb-4 mt-1" style="display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 24px;background:#fff;border:1px solid #fff;border-radius:10px;box-shadow:0 8px 24px rgba(30,58,95,.06);">
+                    <div class="payroll-page-heading-content" style="display:flex;align-items:center;gap:16px;min-width:0;">
+                        <div class="payroll-page-heading-icon" style="display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;flex-shrink:0;border-radius:10px;background:#eef2ff;color:#6f3ff5;font-size:26px;"><i class="material-symbols-outlined">access_time</i></div>
+                        <div><h3 class="mb-1 fw-semibold">My Late/Substitution</h3><p class="mb-0 fs-14">Summary of your late and substitution minutes per month</p></div>
+                    </div>
+                    <nav class="payroll-page-breadcrumb" style="flex-shrink:0;padding:10px 16px;border-radius:999px;background:#f4f7fb;" aria-label="breadcrumb"><ol class="breadcrumb align-items-center mb-0 lh-1"><li class="breadcrumb-item active" aria-current="page"><a href="employees-list.html" class="text-decoration-none text-primary">Employment</a></li><li class="breadcrumb-item active" aria-current="page"><span class="text-secondary">My Late/Substitution</span></li></ol></nav>
+                </div>
+
+                <div id="employeeInfo" class="employee-info mb-3" style="display:none;">
+                    <i class="ri-user-line"></i>
+                    <span id="empName"></span>
+                </div>
+                <div id="diag" style="font-size:11px;color:#64748b;border-radius:6px;padding:8px 16px;margin-bottom:12px;display:none;"></div>
+
+                <div class="row g-4">
+                    <div class="col-12 col-lg-6">
+                        <div class="summary-panel">
+                            <div class="panel-header">
+                                <h6 class="panel-title"><i class="ri-alarm-warning-line" style="color:#ef4444;"></i> Late Summary</h6>
+                                <p class="panel-subtitle">Total late minutes per month</p>
+                            </div>
+                            <div class="panel-body">
+                                <table class="summary-table">
+                                    <thead>
+                                        <tr>
+                                            <th style="width:30%;">Month</th>
+                                            <th class="text-end" style="width:20%;">Year</th>
+                                            <th class="text-end" style="width:25%;">Total Minutes</th>
+                                            <th class="text-end" style="width:25%;">Days Late</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="lateSummaryBody"></tbody>
+                                </table>
+                                <div id="lateEmptyState" class="empty-state" style="display:none;">
+                                    <i class="ri-file-empty-line"></i>
+                                    <p>No late records found.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6">
+                        <div class="summary-panel">
+                            <div class="panel-header">
+                                <h6 class="panel-title"><i class="ri-exchange-fill" style="color:#d97706;"></i> Substitution Summary</h6>
+                                <p class="panel-subtitle">Total substitution minutes per month</p>
+                            </div>
+                            <div class="panel-body">
+                                <table class="summary-table">
+                                    <thead>
+                                        <tr>
+                                            <th style="width:30%;">Month</th>
+                                            <th class="text-end" style="width:20%;">Year</th>
+                                            <th class="text-end" style="width:25%;">Total Minutes</th>
+                                            <th class="text-end" style="width:25%;">Days Substituted</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="substitutionSummaryBody"></tbody>
+                                </table>
+                                <div id="substitutionEmptyState" class="empty-state" style="display:none;">
+                                    <i class="ri-file-empty-line"></i>
+                                    <p>No substitution records found.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-grow-1"></div>
+                <div id="footer-fragment"></div>
+            </div>
+        </div>
+    </div>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/sidebar-menu.js"></script>
+    <script src="assets/js/custom/custom.js"></script>
+    <script>
+        const monthNames = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+        function fmt(v) {
+            if (v === null || v === undefined) return "0";
+            return Number(v).toLocaleString("en-US");
+        }
+
+        async function api(path) {
+            const res = await fetch(path, { headers: { "Content-Type": "application/json" }, credentials: "include" });
+            if (res.status === 403) throw new Error("Access denied. HR role required.");
+            if (res.status === 401) throw new Error("Session expired. Please log in again.");
+            if (!res.ok) { const t = await res.text().catch(() => ""); throw new Error(t || "Request failed (" + res.status + ")"); }
+            return res.json();
+        }
+
+        function showDiagnostics(msg) {
+            var d = document.getElementById("diag");
+            if (d) { d.textContent = msg; d.style.display = ""; }
+            console.log(msg);
+        }
+
+        function sumMinutes(record) {
+            let total = 0;
+            let days = 0;
+            for (let d = 1; d <= 31; d++) {
+                const val = record["d" + d];
+                if (val && val > 0) {
+                    total += val;
+                    days++;
+                }
+            }
+            return { total: total, days: days };
+        }
+
+        async function loadLateSummary() {
+            try {
+                showDiagnostics("Loading late records...");
+                const records = await api("/api/late/me");
+                showDiagnostics("Late API returned " + (records ? records.length : 0) + " records");
+                const tbody = document.getElementById("lateSummaryBody");
+                const empty = document.getElementById("lateEmptyState");
+
+                if (!records || records.length === 0) {
+                    tbody.innerHTML = "";
+                    empty.style.display = "";
+                    return;
+                }
+                empty.style.display = "none";
+
+                const grouped = {};
+                records.forEach(function(r) {
+                    var key = r.year + "-" + r.month;
+                    if (!grouped[key]) grouped[key] = r;
+                });
+
+                tbody.innerHTML = Object.values(grouped).map(function(r) {
+                    var s = sumMinutes(r);
+                    return "<tr>" +
+                        "<td>" + (monthNames[r.month] || r.month) + "</td>" +
+                        "<td class=\"text-end\">" + r.year + "</td>" +
+                        "<td class=\"text-end\">" + fmt(s.total) + " min</td>" +
+                        "<td class=\"text-end\"><span class=\"badge-pill badge-late\">" + s.days + " day" + (s.days !== 1 ? "s" : "") + "</span></td>" +
+                        "</tr>";
+                }).join("");
+            } catch (err) {
+                console.error("Error loading late summary:", err);
+                showDiagnostics("Late error: " + err.message);
+                document.getElementById("lateSummaryBody").innerHTML = "<tr><td colspan=\"4\" class=\"text-center text-danger\">" + err.message + "</td></tr>";
+            }
+        }
+
+        async function loadSubstitutionSummary() {
+            try {
+                showDiagnostics("Loading substitution records...");
+                const records = await api("/api/substitution/me");
+                showDiagnostics("Substitution API returned " + (records ? records.length : 0) + " records");
+                const tbody = document.getElementById("substitutionSummaryBody");
+                const empty = document.getElementById("substitutionEmptyState");
+
+                if (!records || records.length === 0) {
+                    tbody.innerHTML = "";
+                    empty.style.display = "";
+                    return;
+                }
+                empty.style.display = "none";
+
+                const grouped = {};
+                records.forEach(function(r) {
+                    var key = r.year + "-" + r.month;
+                    if (!grouped[key]) grouped[key] = r;
+                });
+
+                tbody.innerHTML = Object.values(grouped).map(function(r) {
+                    var s = sumMinutes(r);
+                    return "<tr>" +
+                        "<td>" + (monthNames[r.month] || r.month) + "</td>" +
+                        "<td class=\"text-end\">" + r.year + "</td>" +
+                        "<td class=\"text-end\">" + fmt(s.total) + " min</td>" +
+                        "<td class=\"text-end\"><span class=\"badge-pill badge-substitution\">" + s.days + " day" + (s.days !== 1 ? "s" : "") + "</span></td>" +
+                        "</tr>";
+                }).join("");
+            } catch (err) {
+                console.error("Error loading substitution summary:", err);
+                showDiagnostics("Substitution error: " + err.message);
+                document.getElementById("substitutionSummaryBody").innerHTML = "<tr><td colspan=\"4\" class=\"text-center text-danger\">" + err.message + "</td></tr>";
+            }
+        }
+
+        async function loadEmployeeInfo() {
+            try {
+                const res = await fetch("/api/auth/me", { credentials: "include" });
+                if (res.ok) {
+                    const data = await res.json();
+                    var el = document.getElementById("employeeInfo");
+                    var nameEl = document.getElementById("empName");
+                    if (el && nameEl) {
+                        var fullName = [data.firstName, data.middleName, data.lastName].filter(Boolean).join(" ");
+                        nameEl.textContent = fullName || data.email || "Employee";
+                        el.style.display = "";
+                    }
+                }
+            } catch (err) { console.error(err); }
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            loadEmployeeInfo();
+            loadLateSummary();
+            loadSubstitutionSummary();
+        });
+    </script>
+</body>
+</html>

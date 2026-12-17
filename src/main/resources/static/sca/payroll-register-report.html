@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="assets/css/sidebar-menu.css">
     <link rel="stylesheet" href="assets/css/simplebar.css">
     <link rel="stylesheet" href="assets/css/style.css">
-    <title>St. Cyr Academy - Payroll Register</title>
+    <title>Celestial Horizon Solutions - Payroll Register</title>
         <link rel="stylesheet" href="assets/css/remixicon.css">
     <style>
         .register-paper { background: #fff; padding: 30px; color: #111827; font-family: Arial, sans-serif; font-size: 14px; }
@@ -50,9 +50,10 @@
     </style>
 </head>
 <body class="bg-body-bg">
-    <div class="sidebar-area" id="sidebar-area"><div class="logo position-relative d-flex align-items-center justify-content-between"><a href="school-dashboard.html" class="d-block text-decoration-none position-relative"><img src="assets/images/logo-icon.png" alt="logo-icon"><span class="logo-text text-secondary fw-semibold">SMS</span></a><button class="sidebar-burger-menu bg-transparent p-0 border-0" id="sidebar-burger-menu" type="button"><span></span><span></span><span></span></button></div><aside id="layout-menu" class="layout-menu menu-vertical menu active" data-simplebar><div class="menu-inner"></div></aside></div>
+    <script src="assets/js/fragments.js"></script>
+    <div class="sidebar-area" id="sidebar-area"><div class="logo position-relative d-flex align-items-center justify-content-between"><a href="hr-dashboard.html" class="d-block text-decoration-none position-relative"><img src="assets/images/logo-icon.png" alt="logo-icon"><span class="logo-text text-secondary fw-semibold">HRIS</span></a><button class="sidebar-burger-menu bg-transparent p-0 border-0" id="sidebar-burger-menu" type="button"><span></span><span></span><span></span></button></div><aside id="layout-menu" class="layout-menu menu-vertical menu active" data-simplebar><div class="menu-inner"></div></aside></div>
     <div class="container-fluid"><div class="main-content d-flex flex-column">
-        <header class="header-area bg-white mb-4 rounded-10 border border-white" id="header-area"><div class="row align-items-center"><div class="col-md-6"><div class="brand-lockup" aria-label="ST. CYR ACADEMY School Management System"><span class="brand-mark">SCA</span><span class="brand-copy"><strong>ST. CYR ACADEMY</strong><small>School Management System</small></span></div></div><div class="col-md-6" id="navMenu"></div></div></header>
+        <header class="header-area bg-white mb-4 rounded-10 border border-white" id="header-area"><div class="row align-items-center"><div class="col-md-6"><div class="brand-lockup" aria-label="Celestial Horizon Solutions - Human Resource Information System"><span class="brand-mark">CHS</span><span class="brand-copy"><strong>CELESTIAL HORIZON SOLUTIONS</strong><small>Human Resource Information System</small></span></div></div><div class="col-md-6" id="navMenu"></div></div></header>
         <div class="main-content-container overflow-hidden"><div class="payroll-page-heading mb-4 mt-1">
                 <div class="payroll-page-heading-content">
                     <div class="payroll-page-heading-icon"><i class="ri-file-list-3-line"></i></div>
@@ -62,7 +63,7 @@
             </div>
             <div id="batchPicker" class="card bg-white rounded-10 border border-white mb-4 p-20"></div>
             <div id="reportCard" class="card bg-white rounded-10 border border-white mb-4"><div class="report-actions d-flex justify-content-end p-20 pb-0"><button type="button" class="btn btn-primary" onclick="window.print()">Print Report</button></div><div id="reportContent" class="register-paper">Select a payroll batch to generate the report.</div></div>
-        </div><div class="flex-grow-1"></div><footer class="footer-area bg-white text-center rounded-10 rounded-bottom-0"><p class="fs-16 text-body">© <span class="text-secondary">School Management System</span> is Owned by <a href="https://stcyracademy.cloud/" target="_blank" class="text-decoration-none text-primary">St. Cyr Academy</a></p></footer>
+        </div><div class="flex-grow-1"></div><div id="footer-fragment"></div>
     </div></div>
     <script src="assets/js/bootstrap.bundle.min.js"></script><script src="assets/js/sidebar-menu.js"></script><script src="assets/js/simplebar.min.js"></script><script src="assets/js/custom/custom.js"></script>
     <script>
@@ -72,7 +73,7 @@
         let paymentDate = params.get("paymentDate");
         let salaryType = params.get("salaryType");
         document.addEventListener("userReady", () => {
-            if (!["ADMIN", "FINANCE", "ACCOUNTANT"].includes(String(window.currentUser?.role || "").toUpperCase())) { location.href = "student-list.html"; return; }
+            if (!["ADMIN", "FINANCE", "ACCOUNTANT"].includes(String(window.currentUser?.role || "").toUpperCase())) { location.href = "hr-dashboard.html"; return; }
             paymentDate && salaryType ? loadReport() : loadBatches();
         });
         async function getJson(url) { const response = await fetch(url, { credentials: "include" }); if (!response.ok) throw new Error(`Request failed (${response.status})`); return response.json(); }
@@ -102,7 +103,7 @@
                 const basicSalary = earnings.find(item => String(item.itemName || "").trim().toLowerCase() === "basic salary")?.amount || 0;
                 return `<tr><td class="employee"><strong>${escapeHtml(record.employeeNumber || "")}</strong><span>${escapeHtml(formatEmployeeName(record.employeeName || ""))}</span><span>Basic Rate: ${formatCurrency(basicSalary)}</span></td><td><ul>${list(earnings)}</ul></td><td><ul>${list(deductions)}</ul></td><td><ul><li><span>Earnings</span><span>${formatCurrency(record.grossPay)}</span></li><li><span>Deductions</span><span>${formatCurrency(totalDeductions)}</span></li><li><span>Net Pay</span><span>${formatCurrency(record.netPay)}</span></li></ul></td></tr>`;
             }).join("");
-            content.innerHTML = `<div class="register-header"><strong>PAYROLL REGISTER</strong><br><strong>ST CYR ACADEMY</strong><br><span>Period: ${escapeHtml(paymentDate)} | ${escapeHtml(salaryType)}</span><br><span>Print Date: ${new Date().toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" })}</span></div><table class="register-table"><thead><tr><th>Employee</th><th>Earnings<br><small><span>Item</span><span>Amount</span></small></th><th>Deductions<br><small><span>Item</span><span>Amount</span></small></th><th>Totals<br><small><span>Item</span><span>Amount</span></small></th></tr></thead><tbody>${rows || '<tr><td colspan="4">No payroll records found.</td></tr>'}</tbody></table>`;
+            content.innerHTML = `<div class="register-header"><strong>PAYROLL REGISTER</strong><br><strong>CELESTIAL HORIZON SOLUTIONS</strong><br><span>Period: ${escapeHtml(paymentDate)} | ${escapeHtml(salaryType)}</span><br><span>Print Date: ${new Date().toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" })}</span></div><table class="register-table"><thead><tr><th>Employee</th><th>Earnings<br><small><span>Item</span><span>Amount</span></small></th><th>Deductions<br><small><span>Item</span><span>Amount</span></small></th><th>Totals<br><small><span>Item</span><span>Amount</span></small></th></tr></thead><tbody>${rows || '<tr><td colspan="4">No payroll records found.</td></tr>'}</tbody></table>`;
         }
         function sortRecordsByLastName(records) {
             return [...records].sort((first, second) => {

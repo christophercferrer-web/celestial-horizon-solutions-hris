@@ -1,0 +1,595 @@
+﻿<!DOCTYPE html>
+<html lang="zxx">
+    <head>
+		<script src="assets/js/auth.js"></script>
+		<script src="assets/js/alert.js"></script>
+		<!-- Required meta tags -->
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+		<!-- Links Of CSS File -->
+		<link rel="stylesheet" href="assets/css/sidebar-menu.css">
+		<link rel="stylesheet" href="assets/css/simplebar.css">
+		<link rel="stylesheet" href="assets/css/prism.css">
+        <link rel="stylesheet" href="assets/css/quill.snow.css">
+        <link rel="stylesheet" href="assets/css/remixicon.css">
+        <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+        <link rel="stylesheet" href="assets/css/jsvectormap.min.css">
+		<link rel="stylesheet" href="assets/css/style.css">
+		
+		<!-- Favicon -->
+		<link rel="icon" type="image/png" href="assets/images/logo-icon3.png">
+        
+		<!-- Title -->
+		<title>Celestial Horizon Solutions - Human Resource Information System</title>
+        <style>
+            /* ===== Enhanced user edit page styling (mirrors edit-student.html) ===== */
+            .payroll-page-heading { display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; padding:20px 24px; background:#fff; border:1px solid #fff; border-radius:10px; box-shadow:0 8px 24px rgba(30,58,95,.06); margin-top:4px; }
+            .payroll-page-heading-content { display:flex; align-items:center; gap:16px; min-width:0; }
+            .payroll-page-heading-icon { display:inline-flex; align-items:center; justify-content:center; width:54px; height:54px; flex-shrink:0; border-radius:10px; background:#eaf3ff; color:#0f79f3; font-size:26px; }
+            .enroll-page-breadcrumb { flex-shrink:0; padding:10px 16px; border-radius:999px; background:#f4f7fb; }
+            .enroll-section-header { display:flex; align-items:center; gap:14px; }
+            .enroll-section-icon { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; flex-shrink:0; border-radius:12px; font-size:22px; color:#fff; }
+            .enroll-step-badge { margin-left:auto; flex-shrink:0; border-radius:999px; padding:6px 13px; font-size:11px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; }
+            .guide-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:14px; }
+            .guide-list li { display:flex; gap:12px; }
+            .guide-step { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; flex-shrink:0; border-radius:50%; font-size:12px; font-weight:700; color:#fff; background:linear-gradient(135deg,#2f8fe8,#1d6fd1); }
+            .doc-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px; }
+            .doc-list li { display:flex; align-items:center; gap:10px; }
+            .doc-icon { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:8px; flex-shrink:0; font-size:15px; background:rgba(245,158,11,.12); color:#b45309; }
+            .submit-bar { border-top:1px dashed #e2e8f0; padding-top:18px; }
+            [data-theme="dark"] .payroll-page-heading,
+            [data-theme="dark"] .payroll-page-heading .enroll-page-breadcrumb,
+            [data-theme="dark"] .card { background:#131920; border-color:#1f2937; }
+            [data-theme="dark"] .payroll-page-heading h3 { color:#f8fafc; }
+            [data-theme="dark"] .enroll-page-breadcrumb .breadcrumb-item span,
+            [data-theme="dark"] .enroll-page-breadcrumb .breadcrumb-item a { color:#dbe5ef; }
+            [data-theme="dark"] .submit-bar { border-top-color:#1f2937; }
+        </style>
+    </head>
+    <body class="bg-body-bg">
+        
+        <script src="assets/js/fragments.js"></script>
+        <div id="preloader-fragment"></div>
+
+        <!-- Start Sidebar Area -->
+        <div class="sidebar-area" id="sidebar-area">
+            <div class="logo position-relative d-flex align-items-center justify-content-between">
+                <a href="hr-dashboard.html" class="d-block text-decoration-none position-relative">
+                    <img src="assets/images/logo-icon.png" alt="logo-icon">
+                    <span class="logo-text text-secondary fw-semibold">HRIS</span>
+                </a> 
+                <button class="sidebar-burger-menu-close bg-transparent py-3 border-0 opacity-0 z-n1 position-absolute top-50 end-0 translate-middle-y" id="sidebar-burger-menu-close">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(45deg);"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(-45deg);"></span>
+                </button>
+                <button class="sidebar-burger-menu bg-transparent p-0 border-0" id="sidebar-burger-menu">
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                </button>
+            </div>
+
+            <aside id="layout-menu" class="layout-menu menu-vertical menu active" data-simplebar>
+                <div class="menu-inner">
+                    <!-- your menu items here -->
+                </div>
+            </aside>
+        </div>
+        <!-- End Sidebar Area -->
+
+        <!-- Start Main Content Area -->
+        <div class="container-fluid">
+            <div class="main-content d-flex flex-column">
+                <!-- Start Header Area -->
+                <header class="header-area bg-white mb-4 rounded-10 border border-white" id="header-area">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="left-header-content">
+                                <ul class="d-flex align-items-center ps-0 mb-0 list-unstyled justify-content-center justify-content-md-start">
+                                    <li class="d-xl-none">
+                                        <button class="header-burger-menu bg-transparent p-0 border-0 position-relative top-3" id="header-burger-menu">
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                                            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <form class="src-form position-relative">
+                                            <!-- <input type="text" class="form-control" placeholder="Search here..."> -->
+                                             <div class="brand-lockup" aria-label="Celestial Horizon Solutions - Human Resource Information System"><span class="brand-mark">CHS</span><span class="brand-copy"><strong>CELESTIAL HORIZON SOLUTIONS</strong><small>Human Resource Information System</small></span></div>
+                                            <div class="src-btn position-absolute top-50 start-0 translate-middle-y bg-transparent p-0 border-0">
+                                                
+                                            </div>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6" id="navMenu">
+                            
+                        </div>
+                    </div>
+                </header>
+                <!-- End Header Area -->
+
+                <div class="main-content-container overflow-hidden">
+                    <!-- Page Heading (mirrors edit-student.html) -->
+                    <div class="payroll-page-heading mb-4">
+                        <div class="payroll-page-heading-content">
+                            <div class="payroll-page-heading-icon"><i class="ri-user-settings-line"></i></div>
+                            <div>
+                                <h3 class="mb-1 fw-semibold">Edit User</h3>
+                                <p class="mb-0 fs-14">Update the selected user's account details</p>
+                            </div>
+                        </div>
+
+                        <nav class="payroll-page-breadcrumb" style="flex-shrink:0;padding:10px 16px;border-radius:999px;background:#f4f7fb;" aria-label="breadcrumb">
+                            <ol class="breadcrumb align-items-center mb-0 lh-1">
+                                <li class="breadcrumb-item active" aria-current="page"><span>Users</span></li>
+                                <li class="breadcrumb-item active" aria-current="page"><span class="text-secondary">Edit User</span></li>
+                            </ol>
+                        </nav>
+                    </div>
+
+                    <form id="userForm">
+                    <div class="row g-4">
+                        <div class="col-lg-8">
+
+                            <!-- ===== Personal Information ===== -->
+                            <div class="card bg-white p-20 rounded-10 border border-white mb-4">
+                                <div class="enroll-section-header mb-4">
+                                    <div class="enroll-section-icon" style="background:linear-gradient(135deg,#2f8fe8,#1d6fd1);box-shadow:0 6px 18px rgba(47,143,232,.28);">
+                                        <i class="ri-user-3-line"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="fs-18 fw-semibold mb-1">Personal Information</h3>
+                                        <p class="fs-14 text-secondary mb-0">Identity and contact details</p>
+                                    </div>
+                                    <span class="enroll-step-badge" style="background:rgba(47,143,232,.12);color:#2f8fe8;">Step 1</span>
+                                </div>
+
+                                <div class="row g-3">
+                                    <div class="col-lg-6"><div><label class="label fs-15 mb-2">First Name</label><div class="form-floating"><input type="text" class="form-control" id="userfirstName" name="userfirstName" placeholder="First name"><label for="userfirstName">First name</label></div></div></div>
+                                    <div class="col-lg-6"><div><label class="label fs-15 mb-2">Middle Name</label><div class="form-floating"><input type="text" class="form-control" id="middleName" name="middleName" placeholder="Middle name"><label for="middleName">Middle name</label></div></div></div>
+                                    <div class="col-lg-6"><div><label class="label fs-15 mb-2">Last Name</label><div class="form-floating"><input type="text" class="form-control" id="lastName" name="lastName" placeholder="Last name"><label for="lastName">Last name</label></div></div></div>
+
+                                    <div class="col-lg-6"><div><label class="label fs-15 mb-2">Gender</label><div class="form-floating"><select class="form-select form-control" id="gender" name="gender" aria-label="Floating label select example"><option value="">Select</option><option value="Male">Male</option><option value="Female">Female</option></select><label for="gender">Select</label></div></div></div>
+                                    <div class="col-lg-6"><div><label class="label fs-15 mb-2">Phone No</label><div class="form-floating"><input type="text" class="form-control" id="phone" name="phone" placeholder="Phone no"><label for="phone">Phone no</label></div></div></div>
+                                    <div class="col-lg-6"><div><label class="label fs-15 mb-2">Address</label><div class="form-floating"><input type="text" class="form-control" id="address" name="address" placeholder="Address"><label for="address">Address</label></div></div></div>
+                                </div>
+                            </div>
+
+                            <!-- ===== Account Details ===== -->
+                            <div class="card bg-white p-20 rounded-10 border border-white mb-4">
+                                <div class="enroll-section-header mb-4">
+                                    <div class="enroll-section-icon" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9);box-shadow:0 6px 18px rgba(139,92,246,.28);">
+                                        <i class="ri-shield-user-line"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="fs-18 fw-semibold mb-1">Account Details</h3>
+                                        <p class="fs-14 text-secondary mb-0">Credentials, role and system information</p>
+                                    </div>
+                                    <span class="enroll-step-badge" style="background:rgba(139,92,246,.12);color:#6d28d9;">Step 2</span>
+                                </div>
+
+                                <div class="row g-3">
+                                    <div class="col-lg-6"><div><label class="label fs-15 mb-2">User ID</label><div class="form-floating"><input type="text" class="form-control" id="id" name="id" placeholder="User ID" disabled><label for="id">User ID</label></div></div></div>
+                                    <div class="col-lg-6"><div><label class="label fs-15 mb-2">User Key</label><div class="form-floating"><input type="text" class="form-control" id="userKey" name="userKey" placeholder="User key" disabled><label for="userKey">User key</label></div></div></div>
+
+                                        <!-- Email -->
+                                        <div class="col-lg-6"><div><label class="label fs-15 mb-2">Email Address</label><div class="form-floating"><input type="text" class="form-control" id="email" name="email" placeholder="Email address" disabled><label for="email">Email address</label></div></div></div>
+
+                                        <!-- Role -->
+                                        <div class="col-lg-6"><div><label class="label fs-15 mb-2">Role</label><div class="form-floating"><select class="form-select form-control" id="userRole" name="userRole" aria-label="Floating label select example"><option value="">Select</option><option value="ADMIN">ADMIN</option><option value="TEACHER">TEACHER</option><option value="NURSE">NURSE</option><option value="CASHIER">CASHIER</option><option value="STAFF">STAFF</option><option value="STUDENT">STUDENT</option><option value="SECRETARY">SECRETARY</option><option value="REGISTRAR">REGISTRAR</option><option value="PRINCIPAL">PRINCIPAL</option><option value="ACCOUNTANT">ACCOUNTANT</option><option value="LIBRARIAN">LIBRARIAN</option><option value="GUIDANCE">GUIDANCE</option><option value="MAINTENANCE">MAINTENANCE</option><option value="FINANCE">FINANCE</option><option value="PARENT">PARENT</option><option value="GUARDIAN">GUARDIAN</option></select><label for="userRole">Select</label></div></div></div>
+
+                                        <!-- Created Date -->
+                                    <div class="col-lg-6"><div><label class="label fs-15 mb-2">Created Date</label><div class="form-floating"><input type="text" class="form-control" id="createdDate" name="createdDate" placeholder="Created Date" disabled><label for="createdDate">Created Date</label></div></div></div>
+                                    <div class="col-lg-6"><div><label class="label fs-15 mb-2">Verified</label><div class="form-floating"><select class="form-select form-control" id="verified" name="verified" aria-label="Floating label select example" disabled><option value="true">Yes</option><option value="false">No</option></select><label for="verified">Verified</label></div></div></div>
+
+                                    <div class="col-lg-6" id="isEmployeeSection" style="display: none;">
+                                        <div class="mb-20">
+                                            <label class="label fs-15 mb-2" for="isEmployee">Employee Flag</label>
+                                            <div class="form-check mt-2">
+                                                <input class="form-check-input" type="checkbox" id="isEmployee" name="isEmployee">
+                                                <label class="form-check-label" for="isEmployee">
+                                                    Is Employee
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-6" id="statusSection" style="display: none;"><div><label class="label fs-15 mb-2">Status</label><div class="form-floating"><select class="form-select form-control" id="status" name="status" aria-label="Floating label select example"><option value="ACTIVE">ACTIVE</option><option value="INACTIVE">INACTIVE</option></select><label for="status">Status</label></div></div></div>
+
+                                    <div class="col-lg-6" id="employeeNumberSection" style="display: none;"><div><label class="label fs-15 mb-2">Employee Number</label><div class="form-floating"><input type="text" class="form-control" id="employeeNumber" name="employeeNumber" placeholder="Employee Number"><label for="employeeNumber">Employee Number</label></div></div></div>
+
+                                    <div class="col-lg-6" id="accountNumberSection" style="display: none;"><div><label class="label fs-15 mb-2">Account Number</label><div class="form-floating"><input type="text" class="form-control" id="accountNumber" name="accountNumber" placeholder="Account Number"><label for="accountNumber">Account Number</label></div></div></div>
+
+                                </div>
+                            </div>
+
+                            <!-- ===== Save Changes ===== -->
+                            <div class="card bg-white p-20 rounded-10 border border-white mb-4">
+                                <div class="enroll-section-header mb-4">
+                                    <div class="enroll-section-icon" style="background:linear-gradient(135deg,#0f79f3,#5a9ef0);box-shadow:0 6px 18px rgba( 15, 121, 243,.28);">
+                                        <i class="ri-save-3-line"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="fs-18 fw-semibold mb-1">Save Changes</h3>
+                                        <p class="fs-14 text-secondary mb-0">Review the details, then update the user</p>
+                                    </div>
+                                    <span class="enroll-step-badge" style="background:rgba( 15, 121, 243,.12);color:#0f79f3;">Save</span>
+                                </div>
+
+                                <div class="submit-bar d-flex flex-wrap align-items-center gap-2">
+                                    <button type="submit" id="updateUserBtn" class="btn btn-primary fw-normal text-white px-4"><i class="ri-user-settings-line me-1"></i> Update User</button>
+                                    <a id="cancelEditBtn" class="btn btn-outline-danger fw-normal" href="hr-dashboard.html">Cancel</a>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- ===== Right Sidebar ===== -->
+                        <div class="col-lg-4">
+
+                            <div class="card bg-white p-20 rounded-10 border border-white mb-4">
+                                <h6 class="fs-15 fw-semibold mb-3 d-flex align-items-center gap-2"><i class="ri-lightbulb-line text-warning fs-18"></i> Update Guide</h6>
+                                <ul class="guide-list">
+                                    <li><span class="guide-step">1</span><span class="fs-14 text-body">Review and update the user's personal details.</span></li>
+                                    <li><span class="guide-step">2</span><span class="fs-14 text-body">Adjust the role and account settings if permitted.</span></li>
+                                    <li><span class="guide-step">3</span><span class="fs-14 text-body">Admin-only fields unlock for employee management.</span></li>
+                                    <li><span class="guide-step">4</span><span class="fs-14 text-body">Save the changes to update the user account.</span></li>
+                                </ul>
+                            </div>
+
+                            <div class="card bg-white p-20 rounded-10 border border-white mb-4">
+                                <h6 class="fs-15 fw-semibold mb-3 d-flex align-items-center gap-2"><i class="ri-lock-2-line text-primary fs-18"></i> Notes</h6>
+                                <ul class="doc-list">
+                                    <li><span class="doc-icon"><i class="ri-information-line"></i></span><span class="fs-14 text-body">User ID, User Key and Email are read-only.</span></li>
+                                    <li><span class="doc-icon"><i class="ri-information-line"></i></span><span class="fs-14 text-body">Role changes are limited to Admin users.</span></li>
+                                    <li><span class="doc-icon"><i class="ri-information-line"></i></span><span class="fs-14 text-body">Employee, status &amp; account fields unlock for Admin.</span></li>
+                                </ul>
+                            </div>
+
+                            <div class="card need-help-card p-20 rounded-10 mb-4" style="background:linear-gradient(135deg,#2f8fe8,#1d6fd1);border:none;">
+                                <div class="d-flex align-items-center gap-2 mb-2 text-white"><i class="ri-information-line fs-20"></i><h6 class="fs-15 fw-semibold mb-0">Need Help?</h6></div>
+                                <p class="fs-14 text-white mb-0" style="opacity:.8;">Reach the system administrator for assistance with user accounts and access management.</p>
+                            </div>
+
+                        </div>
+                    </div>
+                    </form>
+                </div>
+
+                <div class="flex-grow-1"></div>
+
+				<div id="footer-fragment"></div>
+            </div>
+        </div>
+        <!-- Start Main Content Area -->
+
+        <button class="btn btn-primary theme-settings-btn p-0 position-fixed z-2 text-center rounded-circle" style="bottom: 24px; right: 24px; width: 56px; height: 56px; line-height: 54px;" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling">
+            <i class="text-white ri-settings-3-fill fs-28" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Click On Theme Settings"></i>
+        </button>
+
+        <!-- Start Theme Setting Area -->
+        <div class="offcanvas offcanvas-end bg-white border-0" data-bs-scroll="true" data-bs-backdrop="true" tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel" style="box-shadow: 0 4px 20px #2f8fe812 !important; max-width: 300px;">
+            <div class="offcanvas-header bg-light p-20">
+                <h5 class="offcanvas-title fs-18 fw-medium" id="offcanvasScrollingLabel">Configuration Panel</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body p-0 overflow-hidden">
+                <div class="last-child-none" style="max-height: 858px;" data-simplebar>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">RTL Mode</h4>
+                        <div class="rtl-btn">
+                            <label id="switch">
+                                <input type="checkbox" onchange="toggleTheme()" class="toggle-switch rtl-switch" id="slider">
+                            </label>
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Only Sidebar Dark</h4>
+                        <div class="sidebar-light-dark" id="sidebar-light-dark">
+                            <input type="checkbox" class="toggle-switch sidebar-dark-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Only Header Dark</h4>
+                        <div class="header-light-dark" id="header-light-dark">
+                            <input type="checkbox" class="toggle-switch header-dark-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Right Sidebar</h4>
+                        <div class="right-sidebar" id="right-sidebar">
+                            <input type="checkbox" class="toggle-switch right-sidebar-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Hide Sidebar</h4>
+                        <div class="icon-sidebar" id="icon-sidebar">
+                            <input type="checkbox" class="toggle-switch icon-sidebar-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Bordered Card</h4>
+                        <div class="card-border" id="card-border">
+                            <input type="checkbox" class="toggle-switch border-switch">
+                        </div>
+                    </div>
+                    <div class="p-20 border-bottom child">
+                        <h4 class="fs-15 fw-medium mb-12">Card Border Radius</h4>
+                        <div class="card-radius-square" id="card-radius-square">
+                            <input type="checkbox" class="toggle-switch border-radius-switch">
+                        </div>
+                    </div>
+                    
+                    <div class="p-20 border-bottom child">
+                        <a href="#" class="btn btn-primary text-white">
+                            SMS
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Theme Setting Area -->
+         
+        <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <script src="assets/js/sidebar-menu.js"></script>
+        <script src="assets/js/quill.min.js"></script>
+        <script src="assets/js/data-table.js"></script>
+        <script src="assets/js/prism.js"></script>
+        <script src="assets/js/clipboard.min.js"></script>
+        <script src="assets/js/simplebar.min.js"></script>
+        <script src="assets/js/apexcharts.min.js"></script>
+        <script src="assets/js/echarts.min.js"></script>
+        <script src="assets/js/swiper-bundle.min.js"></script>
+        <script src="assets/js/fullcalendar.main.js"></script>
+        <script src="assets/js/jsvectormap.min.js"></script>
+        <script src="assets/js/world-merc.js"></script>
+        <script src="assets/js/custom/apexcharts.js"></script>
+        <script src="assets/js/custom/echarts.js"></script>
+        <script src="assets/js/custom/maps.js"></script>
+        <script src="assets/js/custom/custom.js"></script>
+        <script>
+        function getUserIdFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get("id");
+        }
+
+        function formatDate(isoString) {
+            if (!isoString) return "";
+            const date = new Date(isoString);
+            return date.toLocaleString("en-US", {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+            });
+        }
+
+        function setStatusFieldFromDb(statusValue) {
+            const statusSelect = document.getElementById("status");
+            if (!statusSelect) return;
+
+            statusSelect.innerHTML = `
+                <option value="ACTIVE">ACTIVE</option>
+                <option value="INACTIVE">INACTIVE</option>
+            `;
+
+            if (statusValue == null || String(statusValue).trim() === "") {
+                const nullOption = document.createElement("option");
+                nullOption.value = "";
+                nullOption.textContent = "NULL";
+                statusSelect.appendChild(nullOption);
+                statusSelect.value = "";
+                return;
+            }
+
+            const normalized = String(statusValue).trim().toUpperCase();
+            const hasKnownOption = ["ACTIVE", "INACTIVE"].includes(normalized);
+
+            if (!hasKnownOption) {
+                const customOption = document.createElement("option");
+                customOption.value = normalized;
+                customOption.textContent = normalized;
+                statusSelect.appendChild(customOption);
+            }
+
+            statusSelect.value = normalized;
+        }
+
+        let loggedInUserId = null;
+        let loggedInUserRole = null; // ✅ capture logged-in role
+
+        function configureVerifiedField() {
+            const verifiedField = document.getElementById("verified");
+            const role = (loggedInUserRole || window.currentUser?.role || "")
+                .toUpperCase()
+                .replace(/^ROLE_/, "");
+            if (verifiedField) verifiedField.disabled = role !== "ADMIN";
+        }
+
+        // Capture logged-in user ID and role from userReady
+        document.addEventListener("userReady", (e) => {
+            const userData = e.detail;
+            loggedInUserId = userData.id;
+            loggedInUserRole = userData.role; // ✅ confirmed field
+            configureVerifiedField();
+            updateCancelDestination();
+
+            // Now load the user for edit once we have the ID
+            loadUserForEdit();
+        });
+
+        async function loadUserForEdit() {
+            const userId = getUserIdFromUrl() || loggedInUserId;
+            if (!userId) return;
+
+            try {
+            const response = await fetch(`/api/users/${userId}`, {
+                method: "GET",
+                headers: { Accept: "application/json" }
+            });
+            if (!response.ok) throw new Error("Failed to fetch user");
+
+            const user = await response.json();
+
+            // Populate form fields
+            document.getElementById("id").value = user.id || "";
+            document.getElementById("userKey").value = user.userKey || "";
+            document.getElementById("userfirstName").value = user.firstName || "";
+            document.getElementById("middleName").value = user.middleName || "";
+            document.getElementById("lastName").value = user.lastName || "";
+            document.getElementById("email").value = user.email || "";
+            document.getElementById("userRole").value = user.role || "";
+            document.getElementById("gender").value = user.gender || "";
+            document.getElementById("phone").value = user.phone || "";
+            document.getElementById("address").value = user.address || "";
+            document.getElementById("employeeNumber").value = user.employeeNumber || "";
+            document.getElementById("accountNumber").value = user.accountNumber || "";
+            document.getElementById("createdDate").value = formatDate(user.createdDate);
+            document.getElementById("verified").value = String(user.verified).toLowerCase() === "true" ? "true" : "false";
+            document.getElementById("isEmployee").checked = Boolean(user.isEmployee);
+            setStatusFieldFromDb(user.status);
+
+            const roleSelect = document.getElementById("userRole");
+            roleSelect.value = user.role || "";
+
+            // ✅ Disable role field only if logged-in user is NOT ADMIN
+            if ((loggedInUserRole || "").toUpperCase() !== "ADMIN") {
+                roleSelect.disabled = true;
+            } else {
+                roleSelect.disabled = false;
+            }
+
+            const isAdmin = (loggedInUserRole || "").toUpperCase() === "ADMIN";
+            // Account Number is editable by ADMIN, ACCOUNTANT, and FINANCE
+            const isAccountNumberUser = ["ADMIN", "ACCOUNTANT", "FINANCE"].includes((loggedInUserRole || "").toUpperCase());
+            const isEmployeeSection = document.getElementById("isEmployeeSection");
+            const isEmployeeCheckbox = document.getElementById("isEmployee");
+            const statusSection = document.getElementById("statusSection");
+            const statusField = document.getElementById("status");
+            const employeeNumberSection = document.getElementById("employeeNumberSection");
+            const employeeNumberField = document.getElementById("employeeNumber");
+            const accountNumberSection = document.getElementById("accountNumberSection");
+            const accountNumberField = document.getElementById("accountNumber");
+            if (isEmployeeSection) {
+                isEmployeeSection.style.display = isAdmin ? "block" : "none";
+            }
+            if (isEmployeeCheckbox) {
+                isEmployeeCheckbox.disabled = !isAdmin;
+            }
+            if (statusSection) {
+                statusSection.style.display = isAdmin ? "block" : "none";
+            }
+            if (statusField) {
+                statusField.disabled = !isAdmin;
+            }
+            if (employeeNumberSection) {
+                employeeNumberSection.style.display = isAdmin ? "block" : "none";
+            }
+            if (employeeNumberField) {
+                employeeNumberField.disabled = !isAdmin;
+            }
+            if (accountNumberSection) {
+                accountNumberSection.style.display = isAccountNumberUser ? "block" : "none";
+            }
+            if (accountNumberField) {
+                accountNumberField.disabled = !isAccountNumberUser;
+            }
+            } catch (error) {
+            console.error(error);
+            alert(`Failed to load user: ${error.message}`);
+            }
+        }
+
+        async function saveUserChanges() {
+            const userId = getUserIdFromUrl() || loggedInUserId;
+            if (!userId) {
+            alert("No user ID available to save changes.");
+            return;
+            }
+
+            const verifiedValue = document.getElementById("verified").value;
+            const verified = verifiedValue === "true";
+
+            const updatedUser = {
+            firstName: document.getElementById("userfirstName").value,
+            middleName: document.getElementById("middleName").value,
+            lastName: document.getElementById("lastName").value,
+            role: document.getElementById("userRole").value,
+            gender: document.getElementById("gender").value,
+            phone: document.getElementById("phone").value,
+            address: document.getElementById("address").value,
+            verified: verified,
+            status: document.getElementById("status")?.value || "",
+            isEmployee: document.getElementById("isEmployee").checked
+            };
+
+            if ((loggedInUserRole || "").toUpperCase() === "ADMIN") {
+                updatedUser.isEmployee = document.getElementById("isEmployee").checked;
+                updatedUser.employeeNumber = document.getElementById("employeeNumber").value.trim();
+            }
+
+            // Account Number is editable by ADMIN, ACCOUNTANT, and FINANCE
+            if (["ADMIN", "ACCOUNTANT", "FINANCE"].includes((loggedInUserRole || "").toUpperCase())) {
+                updatedUser.accountNumber = document.getElementById("accountNumber").value.trim();
+            }
+
+            try {
+            const response = await fetch(`/api/users/${userId}`, {
+                method: "PUT",
+                headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json"
+                },
+                body: JSON.stringify(updatedUser)
+            });
+
+            if (!response.ok) throw new Error("Failed to update user");
+
+            alert("User updated successfully!");
+
+            // Redirect based on the logged-in user's role.
+            const currentRole = (loggedInUserRole || "").toUpperCase().replace(/^ROLE_/, "");
+            if (currentRole === "ADMIN") {
+                window.location.href = "user-list.html";
+            } else {
+                window.location.href = "hr-dashboard.html";
+            }
+            } catch (error) {
+            console.error(error);
+            alert(`Failed to save changes: ${error.message}`);
+            }
+        }
+
+        function cancelEdit() {
+            const currentRole = (loggedInUserRole || window.currentUser?.role || "").toUpperCase().replace(/^ROLE_/, "");
+            window.location.href = currentRole === "ADMIN" ? "user-list.html" : "hr-dashboard.html";
+        }
+
+        function updateCancelDestination() {
+            const currentRole = (loggedInUserRole || window.currentUser?.role || "").toUpperCase().replace(/^ROLE_/, "");
+            const cancelButton = document.getElementById("cancelEditBtn");
+            if (cancelButton) cancelButton.href = currentRole === "ADMIN" ? "user-list.html" : "hr-dashboard.html";
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            if (window.currentUser) {
+                loggedInUserId = window.currentUser.id;
+                loggedInUserRole = window.currentUser.role;
+            }
+            configureVerifiedField();
+            updateCancelDestination();
+            document.getElementById("userForm")?.addEventListener("submit", event => {
+                event.preventDefault();
+                saveUserChanges();
+            });
+        });
+        </script>
+    </body>
+</html>

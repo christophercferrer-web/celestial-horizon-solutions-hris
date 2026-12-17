@@ -205,25 +205,18 @@
         </style>
 
         <link rel="icon" type="image/png" href="assets/images/logo-icon3.png">
-        <title>St. Cyr Academy - My Payslip</title>
+        <title>Celestial Horizon Solutions - My Payslip</title>
     </head>
     <body class="bg-body-bg">
+        <script src="assets/js/fragments.js"></script>
+        <div id="preloader-fragment"></div>
 
-        <div class="preloader" id="preloader">
-            <div class="preloader">
-                <div class="waviy position-relative">
-                    <span class="d-inline-block">S</span>
-                    <span class="d-inline-block">M</span>
-                    <span class="d-inline-block">S</span>
-                </div>
-            </div>
-        </div>
 
         <div class="sidebar-area" id="sidebar-area">
             <div class="logo position-relative d-flex align-items-center justify-content-between">
-                <a href="student-list.html" class="d-block text-decoration-none position-relative">
+                <a href="hr-dashboard.html" class="d-block text-decoration-none position-relative">
                     <img src="assets/images/logo-icon.png" alt="logo-icon">
-                    <span class="logo-text text-secondary fw-semibold">SMS</span>
+                    <span class="logo-text text-secondary fw-semibold">HRIS</span>
                 </a>
                 <button class="sidebar-burger-menu-close bg-transparent py-3 border-0 opacity-0 z-n1 position-absolute top-50 end-0 translate-middle-y" id="sidebar-burger-menu-close">
                     <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(45deg);"></span>
@@ -257,7 +250,7 @@
                                     </li>
                                     <li>
                                         <form class="src-form position-relative">
-                                            <div class="brand-lockup" aria-label="ST. CYR ACADEMY School Management System"><span class="brand-mark">SCA</span><span class="brand-copy"><strong>ST. CYR ACADEMY</strong><small>School Management System</small></span></div>
+                                            <div class="brand-lockup" aria-label="Celestial Horizon Solutions - Human Resource Information System"><span class="brand-mark">CHS</span><span class="brand-copy"><strong>CELESTIAL HORIZON SOLUTIONS</strong><small>Human Resource Information System</small></span></div>
                                             <div class="src-btn position-absolute top-50 start-0 translate-middle-y bg-transparent p-0 border-0"></div>
                                         </form>
                                     </li>
@@ -338,7 +331,7 @@
                                     <div class="d-flex align-items-center gap-2">
                                         <label class="mb-0 fw-medium fs-14 text-secondary">Year</label>
                                         <select class="form-select form-select-sm" id="payslipYearFilter" style="width: auto; max-width: 130px;">
-                                            <option value="2026" selected>2026</option>
+                                            
                                             <option value="2027">2027</option>
                                             <option value="2028">2028</option>
                                         </select>
@@ -367,9 +360,7 @@
                     </div>
                 </div>
                 <div class="flex-grow-1"></div>
-                <footer class="footer-area bg-white text-center rounded-10 rounded-bottom-0">
-                    <p class="fs-16 text-body">© <span class="text-secondary">School Management System</span> is Owned by <a href="https://stcyracademy.cloud/" target="_blank" class="text-decoration-none text-primary">St. Cyr Academy</a></p>
-                </footer>
+                <div id="footer-fragment"></div>
             </div>
         </div>
 
@@ -580,7 +571,7 @@
                     .label { color:#64748b; display:block; font-size:10px; font-weight:bold; margin-bottom:4px; text-transform:uppercase; }
                     table { border-collapse:collapse; width:100%; } th, td { border-bottom:1px solid #dbe3ee; padding:9px 8px; text-align:left; } th { background:#e7effd; color:#334155; font-size:11px; text-transform:uppercase; } .amount { text-align:right; }
                     .totals { display:flex; gap:10px; margin:18px 0; } .total { border:1px solid; border-radius:4px; color:#111827; font-size:14px; font-weight:700; padding:8px 12px; print-color-adjust:exact; -webkit-print-color-adjust:exact; } .gross { background:#e2e8f0; border-color:#94a3b8; } .tax { background:#ffedd5; border-color:#fb923c; } .net { background:#dcfce7; border-color:#4ade80; }
-                </style></head><body><div class="header"><h1>St. Cyr Academy</h1><strong>Payslip Details</strong><p>Payment Date: ${escapeHtml(payslip.paymentDate || "-")}</p></div>
+                </style></head><body><div class="header"><h1>Celestial Horizon Solutions</h1><strong>Payslip Details</strong><p>Payment Date: ${escapeHtml(payslip.paymentDate || "-")}</p></div>
                     <div class="details"><div class="detail"><span class="label">Employee</span>${escapeHtml(payslip.employeeName || "-")}</div><div class="detail"><span class="label">Employee Number</span>${escapeHtml(payslip.employeeNumber || "-")}</div><div class="detail"><span class="label">Position</span>${escapeHtml(payslip.position || "-")}</div><div class="detail"><span class="label">Salary Type</span>${escapeHtml(payslip.salaryType || "-")}</div><div class="detail"><span class="label">Status</span>${escapeHtml(payslip.status || "-")}</div><div class="detail"><span class="label">Payroll ID</span>${escapeHtml(String(payslip.payrollId || "-"))}</div></div>
                     <div class="totals"><span class="total gross">Gross: ${formatCurrency(payslip.grossPay)}</span><span class="total tax">Tax: ${formatCurrency(payslip.taxAmount)}</span><span class="total net">Net Pay: ${formatCurrency(payslip.netPay)}</span></div>
                     <h2>Payslip Items</h2><table><thead><tr><th>Item</th><th>Entry</th><th class="amount">Amount</th></tr></thead><tbody>${lineItems}</tbody></table></body></html>`);

@@ -5,7 +5,7 @@
     <script src="assets/js/alert.js"></script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>St. Cyr Academy - Payroll Alphalist</title>
+    <title>Celestial Horizon Solutions - Payroll Alphalist</title>
     <link rel="stylesheet" href="assets/css/sidebar-menu.css">
     <link rel="stylesheet" href="assets/css/simplebar.css">
     <link rel="stylesheet" href="assets/css/remixicon.css">
@@ -69,10 +69,12 @@
     </style>
 </head>
 <body class="bg-body-bg">
-    <div class="preloader" id="preloader"><div class="preloader"><div class="waviy position-relative"><span class="d-inline-block">S</span><span class="d-inline-block">M</span><span class="d-inline-block">S</span></div></div></div>
+        <script src="assets/js/fragments.js"></script>
+        <div id="preloader-fragment"></div>
+
     <div class="sidebar-area" id="sidebar-area">
         <div class="logo position-relative d-flex align-items-center justify-content-between">
-            <a href="student-list.html" class="d-block text-decoration-none position-relative"><img src="assets/images/logo-icon.png" alt="logo-icon"><span class="logo-text text-secondary fw-semibold">SMS</span></a>
+            <a href="hr-dashboard.html" class="d-block text-decoration-none position-relative"><img src="assets/images/logo-icon.png" alt="logo-icon"><span class="logo-text text-secondary fw-semibold">HRIS</span></a>
             <button type="button" class="sidebar-burger-menu-close bg-transparent py-3 border-0 opacity-0 z-n1 position-absolute top-50 end-0 translate-middle-y" id="sidebar-burger-menu-close" aria-label="Close navigation"><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;transform:rotate(45deg);"></span><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;transform:rotate(-45deg);"></span></button>
             <button type="button" class="sidebar-burger-menu bg-transparent p-0 border-0" id="sidebar-burger-menu" aria-label="Open navigation"><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;"></span><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;margin:6px 0;"></span><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;"></span></button>
         </div>
@@ -92,7 +94,7 @@
                                         <span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;"></span>
                                     </button>
                                 </li>
-                                <li><div class="brand-lockup" aria-label="ST. CYR ACADEMY School Management System"><span class="brand-mark">SCA</span><span class="brand-copy"><strong>ST. CYR ACADEMY</strong><small>School Management System</small></span></div></li>
+                                <li><div class="brand-lockup" aria-label="Celestial Horizon Solutions - Human Resource Information System"><span class="brand-mark">CHS</span><span class="brand-copy"><strong>CELESTIAL HORIZON SOLUTIONS</strong><small>Human Resource Information System</small></span></div></li>
                             </ul>
                         </div>
                     </div>
@@ -115,7 +117,7 @@
                             <button type="submit" class="btn btn-primary"><i class="ri-search-line me-1" aria-hidden="true"></i>Search</button>
                             <label for="yearFilter" class="mb-0 fs-14 fw-medium text-secondary">Year</label>
                             <select id="yearFilter" class="form-select" aria-label="Filter by year">
-                                <option value="2026" selected>2026</option>
+                                
                                 <option value="2027">2027</option>
                                 <option value="2028">2028</option>
                             </select>
@@ -153,7 +155,7 @@
                 </section>
             </main>
             <div class="flex-grow-1"></div>
-            <footer class="footer-area bg-white text-center rounded-10 rounded-bottom-0"><p class="fs-16 text-body">© <span class="text-secondary">School Management System</span> is Owned by <a href="https://stcyracademy.cloud/" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-primary">St. Cyr Academy</a></p></footer>
+            <div id="footer-fragment"></div>
         </div>
     </div>
     <script src="assets/js/bootstrap.bundle.min.js"></script>
@@ -180,7 +182,7 @@
             accessInitialized = true;
             const role = String(window.currentUser?.role || "").toUpperCase();
             if (!["ADMIN", "FINANCE", "ACCOUNTANT"].includes(role)) {
-                window.location.href = "student-list.html";
+                window.location.href = "hr-dashboard.html";
                 return;
             }
             loadAlphalist();

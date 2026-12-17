@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zxx">
+<head>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/alert.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <style>
+        .p-20 { padding: 20px; }
+        .stat-card { background: #fff; border: 1px solid #f1f5f9; border-radius: 10px; padding: 18px; height: 100%; }
+        .stat-icon { width: 46px; height: 46px; color: #fff; flex-shrink: 0; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+        .stat-icon-blue { background: #3b82f6; }
+        .stat-icon-green { background: #22c55e; }
+        .stat-icon-orange { background: #f59e0b; }
+        .stat-icon-red { background: #ef444c; }
+        .stat-icon .material-symbols-outlined { font-size: 22px; }
+        .stat-label { font-size: 13px; color: #64748b; display: block; margin-bottom: 4px; }
+        .stat-value { font-size: 24px; font-weight: 700; color: #1e293b; margin: 0; }
+        .quick-actions-card { background: #fff; border: 1px solid #f1f5f9; border-radius: 10px; padding: 20px; }
+        .quick-actions-card h5 { margin-bottom: 16px; font-size: 16px; font-weight: 600; }
+        .quick-actions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+        .quick-action-btn { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; text-decoration: none; color: #334155; font-size: 14px; font-weight: 500; transition: all 0.2s; }
+        .quick-action-btn:hover { background: #eef2ff; border-color: #6366f1; color: #4338ca; }
+        .quick-action-btn i { font-size: 18px; width: 20px; }
+        .widget-card { background: #fff; border: 1px solid #f1f5f9; border-radius: 10px; padding: 20px; margin-bottom: 20px; height: 100%; }
+        .widget-card h6 { margin: 0 0 16px 0; font-size: 15px; font-weight: 600; color: #1e293b; display: flex; align-items: center; gap: 8px; }
+        .widget-card h6 i { font-size: 16px; color: #6366f1; }
+        .acct-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f1f5f9; }
+        .acct-row:last-child { border-bottom: none; }
+        .acct-name { font-size: 14px; color: #334155; font-weight: 500; }
+        .acct-value { font-size: 14px; font-weight: 700; color: #1e293b; text-align: right; }
+        .journal-item { display: flex; align-items: start; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
+        .journal-item:last-child { border-bottom: none; }
+        .journal-date { font-size: 12px; color: #64748b; min-width: 90px; }
+        .journal-ref { font-size: 13px; font-weight: 600; color: #1e293b; }
+        .journal-desc { font-size: 13px; color: #64748b; flex: 1; }
+        .journal-amount { font-size: 13px; font-weight: 700; min-width: 70px; text-align: right; }
+        .alert-item { display: flex; align-items: start; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
+        .alert-item:last-child { border-bottom: none; }
+        .alert-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 16px; color: #fff; }
+        .alert-icon-red { background: #fee2e2; color: #dc2626; }
+        .alert-icon-orange { background: #fff7ed; color: #ea580c; }
+        .alert-content { flex: 1; }
+        .alert-title { font-size: 13px; font-weight: 600; color: #1e293b; margin-bottom: 2px; }
+        .alert-meta { font-size: 12px; color: #64748b; }
+        .empty-state { text-align: center; padding: 30px 20px; color: #94a3b8; }
+        .empty-state i { font-size: 32px; margin-bottom: 12px; opacity: 0.5; }
+        body[data-theme="dark"] .stat-card, body[data-theme="dark"] .widget-card, body[data-theme="dark"] .acct-row, body[data-theme="dark"] .journal-item, body[data-theme="dark"] .alert-item { border-color: rgba(255,255,255,.12); background: #1b232d; }
+        body[data-theme="dark"] .quick-actions-card { border-color: rgba(255,255,255,.12); background: #1b232d; }
+        body[data-theme="dark"] .quick-action-btn { background: #222d39; border-color: rgba(255,255,255,.12); color: #cbd5e1; }
+        body[data-theme="dark"] .stat-label { color: #94a3b8; }
+        body[data-theme="dark"] .stat-value { color: #f8fafc; }
+        body[data-theme="dark"] .acct-name { color: #cbd5e1; }
+        body[data-theme="dark"] .acct-value { color: #f8fafc; }
+        body[data-theme="dark"] .journal-date { color: #94a3b8; }
+        body[data-theme="dark"] .journal-ref { color: #f8fafc; }
+        body[data-theme="dark"] .journal-desc { color: #94a3b8; }
+        body[data-theme="dark"] .alert-title { color: #f8fafc; }
+        body[data-theme="dark"] .alert-meta { color: #94a3b8; }
+    </style>
+    <link rel="stylesheet" href="assets/css/sidebar-menu.css">
+    <link rel="stylesheet" href="assets/css/simplebar.css">
+    <link rel="stylesheet" href="assets/css/remixicon.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/images/logo-icon3.png">
+    <title>Accounting Dashboard - Celestial Horizon Solutions</title>
+</head>
+<body class="bg-body-bg">
+        <script src="assets/js/fragments.js"></script>
+        <div id="preloader-fragment"></div>
+
+    <div class="sidebar-area no-print" id="sidebar-area">
+        <div class="logo position-relative d-flex align-items-center justify-content-between">
+            <a href="hr-dashboard.html" class="d-block text-decoration-none position-relative"><img src="assets/images/logo-icon.png" alt="logo-icon"><span class="logo-text text-secondary fw-semibold">HRIS</span></a>
+            <button class="sidebar-burger-menu-close bg-transparent py-3 border-0 opacity-0 z-n1 position-absolute top-50 end-0 translate-middle-y" id="sidebar-burger-menu-close"><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;transform:rotate(45deg);"></span><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;transform:rotate(-45deg);"></span></button>
+            <button class="sidebar-burger-menu bg-transparent p-0 border-0" id="sidebar-burger-menu"><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;"></span><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;margin:6px 0;"></span><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;"></span></button>
+        </div>
+        <aside id="layout-menu" class="layout-menu menu-vertical menu active" data-simplebar><div class="menu-inner"></div></aside>
+    </div>
+</body>
+    <div class="container-fluid">
+        <div class="main-content d-flex flex-column">
+            <header class="header-area bg-white mb-4 rounded-10 border border-white no-print" id="header-area">
+                <div class="row align-items-center">
+                    <div class="col-md-6"><div class="left-header-content"><ul class="d-flex align-items-center ps-0 mb-0 list-unstyled"><li class="d-xl-none"><button class="header-burger-menu bg-transparent p-0 border-0" id="header-burger-menu"><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;"></span><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;margin:6px 0;"></span><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;"></span></button></li><li><form class="src-form position-relative"><div class="brand-lockup"><span class="brand-mark">HRIS</span><span class="brand-copy"><strong>CELESTIAL HORIZON SOLUTIONS</strong><small>Human Resource Information System</small></span></div></form></li></ul></div></div>
+                    <div class="col-md-6" id="navMenu"></div>
+                </div>
+            </header>
+            <div class="main-content-container overflow-hidden">
+                <div class="payroll-page-heading mb-4 mt-1" style="display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 24px;background:#fff;border:1px solid #fff;border-radius:10px;box-shadow:0 8px 24px rgba(30,58,95,.06);">
+                    <div class="payroll-page-heading-content" style="display:flex;align-items:center;gap:16px;min-width:0;">
+                        <div class="payroll-page-heading-icon" style="display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;flex-shrink:0;border-radius:10px;background:#eef2ff;color:#6f3ff5;font-size:26px;"><i class="material-symbols-outlined">account_balance</i></div>
+                        <div><h3 class="mb-1 fw-semibold">Accounting Dashboard</h3><p class="mb-0 fs-14">Overview of your accounting activity</p></div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2" style="flex-shrink:0;">
+                        <select id="yearFilter" class="form-select w-auto" aria-label="Filter dashboard by year" style="height:42px;min-height:42px;min-width:110px;">
+                            
+                            <option value="2027">2027</option>
+                            <option value="2028">2028</option>
+                        </select>
+                        <nav class="payroll-page-breadcrumb" style="display:flex;align-items:center;flex-shrink:0;height:42px;padding:0 16px;border-radius:999px;background:#f4f7fb;" aria-label="breadcrumb"><ol class="breadcrumb align-items-center mb-0 lh-1"><li class="breadcrumb-item active" aria-current="page"><a href="journal-entries.html" class="text-decoration-none text-primary">Accounting</a></li><li class="breadcrumb-item active" aria-current="page"><span class="text-secondary">Dashboard</span></li></ol></nav>
+                    </div>
+                </div>
+                <div class="row g-4 mb-4">
+                    <div class="col-sm-6 col-xl-2">
+                        <div class="stat-card d-flex align-items-center gap-3">
+                            <div class="stat-icon stat-icon-blue rounded-3 d-flex align-items-center justify-content-center">
+                                <i class="material-symbols-outlined">account_balance</i>
+                            </div>
+                            <div>
+                                <span class="stat-label">Total Assets</span>
+                                <h4 class="stat-value mb-0" id="statTotalAssets">0.00</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-2">
+                        <div class="stat-card d-flex align-items-center gap-3">
+                            <div class="stat-icon stat-icon-orange rounded-3 d-flex align-items-center justify-content-center">
+                                <i class="material-symbols-outlined">credit_card</i>
+                            </div>
+                            <div>
+                                <span class="stat-label">Total Liabilities</span>
+                                <h4 class="stat-value mb-0" id="statTotalLiabilities">0.00</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-2">
+                        <div class="stat-card d-flex align-items-center gap-3">
+                            <div class="stat-icon stat-icon-green rounded-3 d-flex align-items-center justify-content-center">
+                                <i class="material-symbols-outlined">trending_up</i>
+                            </div>
+                            <div>
+                                <span class="stat-label">Net Income (YTD)</span>
+                                <h4 class="stat-value mb-0" id="statNetIncome">0.00</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-2">
+                        <div class="stat-card d-flex align-items-center gap-3">
+                            <div class="stat-icon stat-icon-red rounded-3 d-flex align-items-center justify-content-center">
+                                <i class="material-symbols-outlined">receipt_long</i>
+                            </div>
+                            <div>
+                                <span class="stat-label">Open Vendor Bills</span>
+                                <h4 class="stat-value mb-0" id="statOpenBills">0</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-2">
+                        <div class="stat-card d-flex align-items-center gap-3">
+                            <div class="stat-icon stat-icon-green rounded-3 d-flex align-items-center justify-content-center">
+                                <i class="material-symbols-outlined">payment</i>
+                            </div>
+                            <div>
+                                <span class="stat-label">Open Customer Invoices</span>
+                                <h4 class="stat-value mb-0" id="statOpenInvoices">0</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-2">
+                        <div class="stat-card d-flex align-items-center gap-3">
+                            <div class="stat-icon stat-icon-red rounded-3 d-flex align-items-center justify-content-center">
+                                <i class="material-symbols-outlined">warning</i>
+                            </div>
+                            <div>
+                                <span class="stat-label">Overdue (AP + AR)</span>
+                                <h4 class="stat-value mb-0" id="statOverdue">0.00</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="quick-actions-card mb-4">
+                    <h5>Quick Actions</h5>
+                    <div class="quick-actions-grid">
+                        <a href="journal-entries.html" class="quick-action-btn"><i class="material-symbols-outlined">edit_note</i>New Journal Entry</a>
+                        <a href="vendor-bills.html" class="quick-action-btn"><i class="material-symbols-outlined">receipt_long</i>Vendor Bills</a>
+                        <a href="customer-invoices.html" class="quick-action-btn"><i class="material-symbols-outlined">payment</i>Customer Invoices</a>
+                        <a href="payments.html" class="quick-action-btn"><i class="material-symbols-outlined">payments</i>Payments</a>
+                        <a href="general-ledger.html" class="quick-action-btn"><i class="material-symbols-outlined">book</i>General Ledger</a>
+                        <a href="accounting-reports.html" class="quick-action-btn"><i class="material-symbols-outlined">assessment</i>Reports</a>
+                    </div>
+                </div>
+                <div class="row g-4 mb-4">
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="widget-card">
+                            <h6><i class="material-symbols-outlined">category</i> Accounts by Type</h6>
+                            <div id="acctSummary" class="pt-2"><div class="empty-state"><i class="material-symbols-outlined">refresh</i><div>Loading accounts...</div></div></div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="widget-card">
+                            <h6><i class="material-symbols-outlined">receipt_long</i> Recent Journal Entries</h6>
+                            <div id="journalList" class="pt-2"><div class="empty-state"><i class="material-symbols-outlined">refresh</i><div>Loading entries...</div></div></div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="widget-card">
+                            <h6><i class="material-symbols-outlined">warning</i> Aging Alerts</h6>
+                            <div id="agingAlerts" class="pt-2"><div class="empty-state"><i class="material-symbols-outlined">refresh</i><div>Loading alerts...</div></div></div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="widget-card">
+                            <h6><i class="material-symbols-outlined">account_balance_wallet</i> Cash Position</h6>
+                            <div id="cashPosition" class="pt-2"><div class="empty-state"><i class="material-symbols-outlined">refresh</i><div>Loading bank accounts...</div></div></div>
+                        </div>
+                    </div>
+                <!-- Start Accounting Graph & Additional Widgets -->
+                <div class="row g-4 mb-4">
+                    <!-- Monthly Income vs Expense Graph -->
+                    <div class="col-lg-8 col-xl-9">
+                        <div class="widget-card">
+                            <h6><i class="material-symbols-outlined">trending_up</i> Monthly Income vs Expense</h6>
+                            <div id="revenueChart" class="pt-2" style="height: 320px;"><div class="empty-state"><i class="material-symbols-outlined">refresh</i><div>Loading chart...</div></div></div>
+                        </div>
+                    </div>
+                    <!-- Income vs Expense Donut -->
+                    <div class="col-lg-4 col-xl-3">
+                        <div class="widget-card">
+                            <h6><i class="material-symbols-outlined">pie_chart</i> Income vs Expense</h6>
+                            <div id="ieDonut" class="pt-2" style="height: 260px;"><div class="empty-state"><i class="material-symbols-outlined">refresh</i><div>Loading...</div></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-4 mb-4">
+                    <!-- Monthly Summary -->
+                    <div class="col-sm-6 col-xl-4">
+                        <div class="widget-card">
+                            <h6><i class="material-symbols-outlined">summary</i> Monthly Summary</h6>
+                            <div id="monthlySummary" class="pt-2"><div class="empty-state"><i class="material-symbols-outlined">refresh</i><div>Loading summary...</div></div></div>
+                        </div>
+                    </div>
+                    <!-- Top Accounts by Balance -->
+                    <div class="col-sm-6 col-xl-4">
+                        <div class="widget-card">
+                            <h6><i class="material-symbols-outlined">account_balance</i> Top Accounts by Balance</h6>
+                            <div id="topAccounts" class="pt-2"><div class="empty-state"><i class="material-symbols-outlined">refresh</i><div>Loading accounts...</div></div></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Accounting Graph & Additional Widgets -->
+            </div>
+            <div class="flex-grow-1"></div>
+            <div id="footer-fragment"></div>
+        </div>
+    </div>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/sidebar-menu.js"></script>
+    <script src="assets/js/custom/custom.js"></script>
+    <script src="assets/js/apexcharts.min.js"></script>
+    <script>
+        let allChartAccounts = [];
+        let allJournalEntries = [];
+        let allOpenBills = [];
+        let allOpenInvoices = [];
+        let allOverdueBills = [];
+        let allOverdueInvoices = [];
+        let allBankAccounts = [];
+
+        async function api(path) {
+            const res = await fetch(path, { headers: { "Content-Type": "application/json", credentials: "include" } });
+            if (res.status === 403) throw new Error("Access denied. ADMIN, ACCOUNTANT or FINANCE role required.");
+            if (res.status === 401) throw new Error("Session expired. Please log in again.");
+            if (!res.ok) { const text = await res.text().catch(() => ""); throw new Error(text || "Request failed."); }
+            const ct = res.headers.get("content-type") || "";
+            if (ct.includes("application/json")) return res.json();
+            return res.text();
+        }
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("yearFilter")?.addEventListener("change", loadDashboard);
+            loadDashboard();
+        async function loadDashboard() {
+            const now = new Date();
+            const selectedYear = document.getElementById("yearFilter")?.value || String(now.getFullYear());
+            const yearStart = `${selectedYear}-01-01`;
+            const yearEnd = `${selectedYear}-12-31`;
+
+            try {
+                const d = await api(`/api/accounting/balance-sheet?asOfDate=${yearEnd}`);
+                document.getElementById('statTotalAssets').textContent = (d.totalAssets || 0).toFixed(2);
+                document.getElementById('statTotalLiabilities').textContent = (d.totalLiabilities || 0).toFixed(2);
+            } catch (e) { console.error("Failed to load balance sheet:", e); }
+
+            try {
+                const d = await api(`/api/accounting/income-statement?startDate=${yearStart}&endDate=${yearEnd}`);
+                document.getElementById('statNetIncome').textContent = (d.netIncome || 0).toFixed(2);
+            } catch (e) { console.error("Failed to load income statement:", e); }
+
+            try {
+                const d = await api("/api/accounting/vendor-bills/open");
+                allOpenBills = d || [];
+                document.getElementById('statOpenBills').textContent = allOpenBills.length;
+            } catch (e) { console.error("Failed to load open vendor bills:", e); }
+
+            try {
+                const d = await api("/api/accounting/customer-invoices/open");
+                allOpenInvoices = d || [];
+                document.getElementById('statOpenInvoices').textContent = allOpenInvoices.length;
+            } catch (e) { console.error("Failed to load open customer invoices:", e); }
+
+            try {
+                const bills = await api("/api/accounting/vendor-bills/overdue");
+                const invoices = await api("/api/accounting/customer-invoices/overdue");
+                allOverdueBills = bills || [];
+                allOverdueInvoices = invoices || [];
+                const overdueTotal = (allOverdueBills.reduce((s, b) => s + (parseFloat(b.amountDue || b.amount || 0)), 0)) +
+                                    (allOverdueInvoices.reduce((s, i) => s + (parseFloat(i.amountDue || i.amount || 0)), 0));
+                document.getElementById('statOverdue').textContent = overdueTotal.toFixed(2);
+            } catch (e) { console.error("Failed to load overdue:", e); }
+
+            try {
+                const d = await api("/api/accounting/accounts");
+                allChartAccounts = d || [];
+            } catch (e) { console.error("Failed to load chart of accounts:", e); }
+
+            try {
+                const d = await api(`/api/accounting/journal-entries?page=0&size=1000&startDate=${yearStart}&endDate=${yearEnd}`);
+                allJournalEntries = d.content || [];
+            } catch (e) { console.error("Failed to load journal entries:", e); }
+
+            try {
+                const d = await api("/api/accounting/bank-accounts/active");
+                allBankAccounts = d || [];
+            } catch (e) { console.error("Failed to load bank accounts:", e); }
+
+            renderDashboard();
+        }
+            document.addEventListener("userReady", () => loadDashboard());
+        function renderDashboard() {
+            renderAccountSummary();
+            renderJournalEntries();
+            renderAgingAlerts();
+            renderCashPosition();
+            renderRevenueChart();
+            renderIEDonut();
+            renderMonthlySummary();
+            renderTopAccounts();
+        }
+
+        function renderRevenueChart() {
+            const el = document.getElementById('revenueChart');
+            if (!el) return;
+            const byMonth = {};
+            allJournalEntries.forEach(j => {
+                const m = j.entryDate ? j.entryDate.slice(0, 7) : '';
+                if (!m) return;
+                if (!byMonth[m]) byMonth[m] = { income: 0, expense: 0 };
+                byMonth[m].income += parseFloat(j.totalCredit || 0);
+                byMonth[m].expense += parseFloat(j.totalDebit || 0);
+            });
+            const labels = Object.keys(byMonth).sort();
+            if (labels.length === 0) {
+                el.innerHTML = '<div class="empty-state"><i class="material-symbols-outlined">trending_flat</i><div>No journal data</div></div>';
+                return;
+            }
+            el.innerHTML = '';
+            const income = labels.map(m => byMonth[m].income);
+            const expense = labels.map(m => byMonth[m].expense);
+            const isDark = document.body.dataset.theme === 'dark';
+            const options = {
+                series: [
+                    { name: 'Income', data: income },
+                    { name: 'Expense', data: expense }
+                ],
+                chart: {
+                    type: 'line',
+                    height: 320,
+                    toolbar: { show: false },
+                    zoom: { enabled: false },
+                    theme: { mode: isDark ? 'dark' : 'light' }
+                },
+                colors: ['#22c55e', '#ef444c'],
+                dataLabels: { enabled: false },
+                stroke: { curve: 'smooth', width: 2 },
+                xaxis: { categories: labels },
+                yaxis: { labels: { formatter: (v) => money(v) } },
+                tooltip: { y: { formatter: (v) => money(v) } },
+                legend: { position: 'top', horizontalAlign: 'left' }
+            };
+            new ApexCharts(el, options).render();
+        }
+
+        function renderIEDonut() {
+            const el = document.getElementById('ieDonut');
+            if (!el) return;
+            let income = 0, expense = 0;
+            allJournalEntries.forEach(j => {
+                income += parseFloat(j.totalCredit || 0);
+                expense += parseFloat(j.totalDebit || 0);
+            });
+            if (income === 0 && expense === 0) {
+                el.innerHTML = '<div class="empty-state"><i class="material-symbols-outlined">pie_chart</i><div>No data</div></div>';
+                return;
+            }
+            el.innerHTML = '';
+            const isDark = document.body.dataset.theme === 'dark';
+            const options = {
+                series: [income, expense],
+                chart: { type: 'donut', height: 260, theme: { mode: isDark ? 'dark' : 'light' } },
+                labels: ['Income', 'Expense'],
+                colors: ['#22c55e', '#ef444c'],
+                dataLabels: { enabled: false },
+                legend: { position: 'bottom' },
+                tooltip: { y: { formatter: (v) => money(v) } }
+            };
+            new ApexCharts(el, options).render();
+        }
+
+        function renderMonthlySummary() {
+            const el = document.getElementById('monthlySummary');
+            if (!el) return;
+            let income = 0, expense = 0;
+            allJournalEntries.forEach(j => {
+                income += parseFloat(j.totalCredit || 0);
+                expense += parseFloat(j.totalDebit || 0);
+            });
+            const net = income - expense;
+            el.innerHTML = `<div class="acct-row"><span class="acct-name">Total Income</span><span class="acct-value">${money(income)}</span></div>
+                <div class="acct-row"><span class="acct-name">Total Expense</span><span class="acct-value">${money(expense)}</span></div>
+                <div class="acct-row"><span class="acct-name">Net Profit</span><span class="acct-value">${money(net)}</span></div>
+                <div class="acct-row"><span class="acct-name">Journal Entries</span><span class="acct-value">${allJournalEntries.length}</span></div>`;
+        }
+
+        function renderTopAccounts() {
+            const el = document.getElementById('topAccounts');
+            if (!el) return;
+            const sorted = [...allChartAccounts].sort((a, b) => (parseFloat(b.currentBalance || b.openingBalance || 0)) - (parseFloat(a.currentBalance || a.openingBalance || 0))).slice(0, 5);
+            if (sorted.length === 0) {
+                el.innerHTML = '<div class="empty-state"><i class="material-symbols-outlined">account_balance</i><div>No accounts</div></div>';
+                return;
+            }
+            el.innerHTML = sorted.map(a => `<div class="acct-row"><span class="acct-name">${escapeHtml(a.accountName || a.name || 'Account')}</span><span class="acct-value">${money(a.currentBalance || a.openingBalance || 0)}</span></div>`).join('');
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function money(val) {
+            return (parseFloat(val) || 0).toFixed(2);
+        }
+
+        function renderAccountSummary() {
+            const container = document.getElementById('acctSummary');
+            if (!container) return;
+            const byType = {};
+            allChartAccounts.forEach(a => {
+                const type = a.accountType || 'Other';
+                if (!byType[type]) byType[type] = { count: 0, balance: 0 };
+                byType[type].count++;
+                byType[type].balance += parseFloat(a.currentBalance || a.openingBalance || 0);
+            });
+            const entries = Object.entries(byType).sort((a, b) => b[1].count - a[1].count);
+            if (entries.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i class="material-symbols-outlined">category</i><div>No accounts</div></div>';
+                return;
+            }
+            container.innerHTML = entries.map(([type, data]) => `
+                <div class="acct-row"><span class="acct-name">${escapeHtml(type)}</span><span class="acct-value">${money(data.balance)}</span></div>
+            `).join('');
+        }
+
+        function renderJournalEntries() {
+            const container = document.getElementById('journalList');
+            if (!container) return;
+            if (allJournalEntries.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i class="material-symbols-outlined">receipt_long</i><div>No journal entries</div></div>';
+                return;
+            }
+            container.innerHTML = allJournalEntries.slice(0, 5).map(j => `
+                <div class="journal-item">
+                    <span class="journal-date">${j.entryDate ? j.entryDate.slice(0, 10) : ''}</span>
+                    <span class="journal-ref">${escapeHtml(j.referenceNumber || j.reference || '-')}</span>
+                    <span class="journal-desc">${escapeHtml(j.description || '')}</span>
+                    <span class="journal-amount">${money(j.totalCredit - j.totalDebit)}</span>
+                </div>
+            `).join('');
+        }
+
+        function renderAgingAlerts() {
+            const container = document.getElementById('agingAlerts');
+            if (!container) return;
+            const alerts = [];
+            allOverdueBills.slice(0, 3).forEach(b => {
+                alerts.push({ title: `Overdue Bill: ${escapeHtml(b.vendorName || b.vendor || 'Unknown')}`, meta: `Bill #${b.billNumber || '-'} · Due ${b.dueDate ? b.dueDate.slice(0, 10) : '-'}`, type: 'red' });
+            });
+            allOverdueInvoices.slice(0, 3).forEach(i => {
+                alerts.push({ title: `Overdue Invoice: ${escapeHtml(i.customerName || i.customer || 'Unknown')}`, meta: `Invoice #${i.invoiceNumber || '-'} · Due ${i.dueDate ? i.dueDate.slice(0, 10) : '-'}`, type: 'orange' });
+            });
+            if (alerts.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i class="material-symbols-outlined">check_circle</i><div>No overdue items</div></div>';
+                return;
+            }
+            container.innerHTML = alerts.slice(0, 6).map(a => `
+                <div class="alert-item">
+                    <div class="alert-icon alert-icon-${a.type}"><i class="material-symbols-outlined">${a.type === 'red' ? 'receipt_long' : 'payment'}</i></div>
+                    <div class="alert-content"><div class="alert-title">${a.title}</div><div class="alert-meta">${a.meta}</div></div>
+                </div>
+            `).join('');
+        }
+
+        function renderCashPosition() {
+            const container = document.getElementById('cashPosition');
+            if (!container) return;
+            if (allBankAccounts.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i class="material-symbols-outlined">account_balance_wallet</i><div>No bank accounts</div></div>';
+                return;
+            }
+            const totalCash = allBankAccounts.reduce((s, b) => s + (parseFloat(b.currentBalance || b.balance || 0)), 0);
+            container.innerHTML = `<div class="acct-row"><span class="acct-name">Total Cash</span><span class="acct-value">${money(totalCash)}</span></div>` +
+                allBankAccounts.slice(0, 4).map(b => `<div class="acct-row"><span class="acct-name">${escapeHtml(b.accountName || b.name || 'Account')}</span><span class="acct-value">${money(b.currentBalance || b.balance || 0)}</span></div>`).join('');
+        }
+    </script>
+</body>
+</html>
+        });

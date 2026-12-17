@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zxx">
+<head>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/alert.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="assets/css/sidebar-menu.css">
+    <link rel="stylesheet" href="assets/css/simplebar.css">
+    <link rel="stylesheet" href="assets/css/remixicon.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/images/logo-icon3.png">
+    <title>Departments - Celestial Horizon Solutions</title>
+    <style>
+        .p-20 { padding: 20px; }
+        .table-src-form .search-prefix { position: absolute; top: 50%; left: 15px; transform: translateY(-50%); color: #64748b; font-size: 20px; pointer-events: none; }
+        .w-350 { max-width: 350px; width: 100%; }
+        #deptIsActive { height: 56px; }
+        body[data-theme="dark"] .billing-table tbody td,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] .billing-table tbody td { color: #f1f5f9 !important; }
+    </style>
+</head>
+<body class="bg-body-bg">
+    <script src="assets/js/fragments.js"></script>
+    <div class="sidebar-area" id="sidebar-area"><div class="logo position-relative d-flex align-items-center justify-content-between"><a href="hr-dashboard.html" class="d-block text-decoration-none position-relative"><img src="assets/images/logo-icon.png" alt="logo-icon"><span class="logo-text text-secondary fw-semibold">HRIS</span></a></div><aside id="layout-menu" class="layout-menu menu-vertical menu active" data-simplebar><div class="menu-inner"></div></aside></div>
+    <div class="container-fluid"><div class="main-content d-flex flex-column"><header class="header-area bg-white mb-4 rounded-10 border border-white" id="header-area"><div class="row align-items-center"><div class="col-md-6"><div class="left-header-content"><ul class="d-flex align-items-center ps-0 mb-0 list-unstyled justify-content-center justify-content-md-start"><li class="d-xl-none"><button class="header-burger-menu bg-transparent p-0 border-0 position-relative top-3" id="header-burger-menu"><span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span><span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span><span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span></button></li><li><div class="brand-lockup"><span class="brand-mark">HRIS</span><span class="brand-copy"><strong>CELESTIAL HORIZON SOLUTIONS</strong><small>Human Resource Information System</small></span></div></li></ul></div></div><div class="col-md-6" id="navMenu"></div></div></header>
+    <div class="main-content-container overflow-hidden"><div class="payroll-page-heading mb-4 mt-1" style="display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 24px;background:#fff;border:1px solid #fff;border-radius:10px;box-shadow:0 8px 24px rgba(30,58,95,.06);"><div class="payroll-page-heading-content" style="display:flex;align-items:center;gap:16px;min-width:0;"><div class="payroll-page-heading-icon" style="display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;flex-shrink:0;border-radius:10px;background:#eef2ff;color:#6f3ff5;font-size:26px;"><i class="material-symbols-outlined">groups</i></div><div><h3 class="mb-1 fw-semibold">Departments</h3><p class="mb-0 fs-14">Manage organizational departments</p></div></div><nav class="payroll-page-breadcrumb" style="flex-shrink:0;padding:10px 16px;border-radius:999px;background:#f4f7fb;" aria-label="breadcrumb"><ol class="breadcrumb align-items-center mb-0 lh-1"><li class="breadcrumb-item active" aria-current="page"><a href="employees-list.html" class="text-decoration-none text-primary">Employment</a></li><li class="breadcrumb-item active" aria-current="page"><span class="text-secondary">Departments</span></li></ol></nav></div><div class="card bg-white rounded-10 border border-white mb-4"><div class="d-flex justify-content-between align-items-center flex-wrap gap-3 p-20 border-bottom"><form class="table-src-form position-relative m-0" onsubmit="return false;"><span class="material-symbols-outlined search-prefix">search</span><input type="text" id="deptSearch" class="form-control w-350 ps-5" placeholder="Search department name or code..."></form><div class="d-flex align-items-center flex-wrap gap-2"><button type="button" class="btn btn-primary fs-15 rounded-3 px-3" onclick="openDeptModal()"><i class="material-symbols-outlined fs-16 me-1">add</i> Add Department</button></div></div><div class="default-table-area mx-minus-1 table-contact-list"><div class="table-responsive"><table class="table align-middle billing-table"><thead><tr><th scope="col" class="fw-medium pe-0 rtl-pe">Department Code</th><th scope="col" class="fw-medium">Department Name</th><th scope="col" class="fw-medium text-end">Status</th><th scope="col" class="fw-medium text-end">Action</th></tr></thead><tbody id="deptTableBody"></tbody></table></div></div></div></div>
+    <div class="flex-grow-1"></div>
+    <div id="footer-fragment"></div>
+    </div></div>
+    <div class="modal fade" id="deptModal" tabindex="-1" aria-labelledby="deptModalTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><form id="deptForm"><div class="modal-header"><h5 class="modal-title fw-semibold" id="deptModalTitle">New Department</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><input type="hidden" id="deptId"><div class="row g-3"><div class="col-12"><label class="form-label fw-medium">Department Code <span class="text-danger">*</span></label><input type="text" id="deptCode" class="form-control" placeholder="e.g. HR" required></div><div class="col-12"><label class="form-label fw-medium">Department Name <span class="text-danger">*</span></label><input type="text" id="deptName" class="form-control" placeholder="e.g. Human Resources" required></div><div class="col-md-6"><label class="form-label fw-medium">Status</label><select id="deptIsActive" class="form-select"><option value="true">Active</option><option value="false">Inactive</option></select></div></div></div><div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary" id="deptSaveBtn">Save Department</button></div></form></div></div></div>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/sidebar-menu.js"></script>
+    <script src="assets/js/custom/custom.js"></script>
+    <script>let allDept = [];
+let currentPage = 0;
+const pageSize = 50;
+document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById('deptForm').addEventListener('submit', saveDept);
+    document.getElementById('deptSearch').addEventListener('input', renderTable);
+    loadDept();
+});
+async function api(path, opts = {}) {
+    const res = await fetch(path, { headers: { "Content-Type": "application/json", ...opts.headers }, ...opts });
+    if (res.status === 403) throw new Error("Access denied.");
+    if (res.status === 401) throw new Error("Session expired.");
+    if (!res.ok) { const text = await res.text().catch(() => ""); throw new Error(text || `Request failed (${res.status})`); }
+    const ct = res.headers.get("content-type") || "";
+    if (ct.includes("application/json")) return res.json();
+    return res.text();
+}
+async function loadDept() {
+    try { const data = await api("/api/departments?page=0&size=9999"); allDept = data.content || []; currentPage = 0; renderTable(); }
+    catch (err) { console.error(err); alert("Error loading departments: " + err.message); }
+}
+function renderTable() {
+    const search = document.getElementById('deptSearch').value.trim().toLowerCase();
+    let filtered = allDept.filter(d => { const matchSearch = !search || String(d.deptName ?? '').toLowerCase().includes(search) || String(d.deptCode ?? '').toLowerCase().includes(search); return matchSearch; });
+    const totalPages = Math.ceil(filtered.length / pageSize);
+    if (currentPage >= totalPages) currentPage = Math.max(totalPages - 1, 0);
+    const pageDept = filtered.slice(currentPage * pageSize, (currentPage + 1) * pageSize);
+    const tbody = document.getElementById('deptTableBody');
+    tbody.innerHTML = '';
+    pageDept.forEach(d => {
+        const badge = d.isActive !== false ? 'text-bg-success' : 'text-bg-secondary';
+        const label = d.isActive !== false ? 'Active' : 'Inactive';
+        const row = `<tr><td class="text-center">${d.deptCode ?? '-'}</td><td>${d.deptName ?? '-'}</td><td class="text-end"><span class="badge ${badge}">${label}</span></td><td class="text-end"><button type="button" class="bg-transparent p-0 border-0 hover-text-success me-2" onclick="editDept(${d.id})" title="Edit"><i class="material-symbols-outlined fs-16 fw-normal text-body">edit</i></button><button type="button" class="bg-transparent p-0 border-0 hover-text-danger" onclick="confirmDeleteDept(${d.id})" title="Delete"><i class="material-symbols-outlined fs-16 fw-normal text-body">delete</i></button></td></tr>`;
+        tbody.innerHTML += row;
+    });
+    const entriesEl = document.getElementById('entriesCount');
+    if (entriesEl) entriesEl.textContent = 'Showing ' + (currentPage * pageSize + 1) + '\u2013' + Math.min((currentPage + 1) * pageSize, filtered.length) + ' of ' + filtered.length;
+}
+function changePage(delta) { currentPage += delta; renderTable(); }
+function openDeptModal(d = null) {
+    const form = document.getElementById('deptForm');
+    form.reset();
+    document.getElementById('deptId').value = '';
+    document.getElementById('deptIsActive').value = 'true';
+    if (d) {
+        document.getElementById('deptModalTitle').textContent = 'Edit Department';
+        document.getElementById('deptId').value = d.id;
+        document.getElementById('deptCode').value = d.deptCode || '';
+        document.getElementById('deptName').value = d.deptName || '';
+        document.getElementById('deptIsActive').value = String(d.isActive);
+    } else {
+        document.getElementById('deptModalTitle').textContent = 'New Department';
+    }
+    new bootstrap.Modal(document.getElementById('deptModal')).show();
+}
+function editDept(id) { const d = allDept.find(x => x.id === id); if (d) openDeptModal(d); }
+async function saveDept(e) {
+    e.preventDefault();
+    const id = document.getElementById('deptId').value;
+    const dept = { deptCode: document.getElementById('deptCode').value.trim(), deptName: document.getElementById('deptName').value.trim(), isActive: document.getElementById('deptIsActive').value === 'true' };
+    try {
+        const url = id ? `/api/departments/${id}` : '/api/departments';
+        const method = id ? 'PUT' : 'POST';
+        await api(url, { method, body: JSON.stringify(dept) });
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('deptModal')).hide();
+        loadDept();
+        window.smsAlert.success('Department saved successfully.');
+    } catch (err) { alert('Error saving department: ' + err.message); }
+}
+function confirmDeleteDept(id) { if (confirm('Delete this department? This cannot be undone.')) deleteDept(id); }
+async function deleteDept(id) {
+    try { await api(`/api/departments/${id}`, { method: 'DELETE' }); loadDept(); window.smsAlert.success('Department deleted successfully.'); }
+    catch (err) { alert('Error deleting department: ' + err.message); }
+}</script>
+</body>
+</html>
