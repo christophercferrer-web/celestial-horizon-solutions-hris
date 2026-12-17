@@ -1,7 +1,7 @@
-# St. Cyr Academy — School ERP
+# Celestial Horizon Solutions — ERP
 
 **System:** Student & School Management System (SMS)
-**Organization:** St. Cyr Academy (`https://stcyracademy.cloud`)
+**Organization:** Celestial Horizon Solutions (`https://celestialhorizon.solutions`)
 **Document type:** Project overview and technical presentation
 **Date:** September 2026
 
@@ -9,7 +9,7 @@
 
 ## 1. Executive Summary
 
-St. Cyr Academy SMS is an **integrated Enterprise Resource Planning (ERP) system for a private school**. Where a typical school system handles one or two functions — say, attendance and grades — an ERP unifies *every* administrative function that consumes money, people, or time into a single database and a single interface.
+Celestial Horizon Solutions HRIS is an **integrated Enterprise Resource Planning (ERP) system for a private school**. Where a typical school system handles one or two functions — say, attendance and grades — an ERP unifies *every* administrative function that consumes money, people, or time into a single database and a single interface.
 
 This system covers the full institutional lifecycle:
 
@@ -64,7 +64,7 @@ service, persistence, entity, and DTO packages, making related code easier to
 locate and change together:
 
 ```
-com.sms.main
+com.hris
 ├── academics/   — grading, subjects, teachers, and schedules
 ├── finance/     — fees, payments, accounting, customers, and vendors
 ├── governance/  — authentication, users, and system configuration
@@ -248,7 +248,7 @@ Security is implemented across the stack:
 ## 8. Current Status and Future Work
 
 ### Delivered
-All modules above are implemented and covered by an automated test suite. The system is deployed and in use at St. Cyr Academy.
+All modules above are implemented and covered by an automated test suite. The system is deployed and in use at Celestial Horizon Solutions.
 
 ### Recommended next steps
 
@@ -268,7 +268,7 @@ All modules above are implemented and covered by an automated test suite. The sy
 
 ## 9. Conclusion
 
-St. Cyr Academy SMS demonstrates that a school ERP is not merely a database with forms attached. Its value lies in the integration itself: a single LRN threads grades, fees, attendance, medical history, and payroll adjustments into one coherent institutional record; role-based access lets fifteen distinct job functions share that record safely; and reversible, snapshot-backed workflows mean that consequential financial changes are both auditable and undoable.
+Celestial Horizon Solutions HRIS demonstrates that a school ERP is not merely a database with forms attached. Its value lies in the integration itself: a single LRN threads grades, fees, attendance, medical history, and payroll adjustments into one coherent institutional record; role-based access lets fifteen distinct job functions share that record safely; and reversible, snapshot-backed workflows mean that consequential financial changes are both auditable and undoable.
 
 The architecture — Spring Boot, JPA, MySQL, layered services, and 384 passing tests — is engineered to extend. Each module is independently maintainable, and the enumeration-driven domain model means new grade levels or sections integrate without structural change.
 

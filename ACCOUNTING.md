@@ -1,6 +1,6 @@
 # Accounting Feature — User Guide
 
-**System:** St. Cyr Academy School Management System (SMS)
+**System:** Celestial Horizon Solutions - Human Resource Information System (HRIS)
 **Module:** Accounting / Finance
 **Applicable Roles:** ADMIN, ACCOUNTANT, FINANCE
 **Last Updated:** 2026-10-20
@@ -9,7 +9,7 @@
 
 ## 1. Overview
 
-The Accounting module provides double-entry bookkeeping capabilities for St. Cyr Academy. It enables authorized finance staff to:
+The Accounting module provides double-entry bookkeeping capabilities for Celestial Horizon Solutions. It enables authorized finance staff to:
 
 - Maintain the **Chart of Accounts** (assets, liabilities, equity, revenue, expense)
 - Record **Journal Entries** with balanced debit/credit lines
@@ -42,7 +42,7 @@ const accountingPages = ["chart-of-accounts.html", "journal-entries.html", "gene
 const accountingRoles = ["ADMIN", "ACCOUNTANT", "FINANCE"];
 `
 
-If a user without one of these roles attempts to open an accounting page directly, they are redirected to student-list.html.
+If a user without one of these roles attempts to open an accounting page directly, they are redirected to hr-dashboard.html.
 
 ### Server-Side Guards
 

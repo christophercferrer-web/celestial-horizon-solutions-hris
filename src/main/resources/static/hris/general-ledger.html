@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zxx">
+    <head>
+		<script src="assets/js/auth.js"></script>
+		<script src="assets/js/alert.js"></script>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<link rel="stylesheet" href="assets/css/sidebar-menu.css">
+		<link rel="stylesheet" href="assets/css/simplebar.css">
+		<link rel="stylesheet" href="assets/css/remixicon.css">
+		<link rel="stylesheet" href="assets/css/style.css">
+		<link rel="icon" type="image/png" href="assets/images/logo-icon3.png">
+		<title>General Ledger - Celestial Horizon Solutions</title>
+		<style>
+			.p-20 { padding:20px; }
+			.fs-14 { font-size:14px; }
+			input.form-control:not([type="hidden"]), select.form-select { height:40px; }
+			.gl-filter-actions .btn { height:40px; min-height:40px; box-sizing:border-box; }
+			body[data-theme="dark"] .default-table-area .table thead th { background: #131920; color: #f8fafc; border-color: rgba(255,255,255,.12); }
+			body[data-theme="dark"] .default-table-area .table tbody td { background: #1b232d !important; color: #e2e8f0 !important; border-color: rgba(255,255,255,.08); }
+			body[data-theme="dark"] .default-table-area .table tbody tr:nth-child(even) td { background: #202a35 !important; }
+			body[data-theme="dark"] .default-table-area .table tbody tr:hover td { background: #293746 !important; }
+			body[data-theme="dark"] .default-table-area .table tfoot td { background: #1b232d !important; color: #f8fafc !important; border-color: rgba(255,255,255,.12); }
+            .card > .d-flex:first-child input.form-control:not([type="hidden"]), .card > .d-flex:first-child select.form-select, .card > .d-flex:first-child button:not(.btn-sm), .card > .d-flex:first-child .badge { height:40px; min-height:40px; box-sizing:border-box; }
+            .card > .d-flex:first-child button:not(.btn-sm), .card > .d-flex:first-child .badge { display:inline-flex; align-items:center; }
+        </style>
+    </head>
+    <body class="bg-body-bg">
+        <script src="assets/js/fragments.js"></script>
+        <div id="preloader-fragment"></div>
+
+        <div class="sidebar-area" id="sidebar-area">
+            <div class="logo position-relative d-flex align-items-center justify-content-between">
+                <a href="hr-dashboard.html" class="d-block text-decoration-none position-relative"><img src="assets/images/logo-icon.png" alt="logo-icon"><span class="logo-text text-secondary fw-semibold">HRIS</span></a>
+                <button class="sidebar-burger-menu-close bg-transparent py-3 border-0 opacity-0 z-n1 position-absolute top-50 end-0 translate-middle-y" id="sidebar-burger-menu-close"><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;transform:rotate(45deg);"></span><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;transform:rotate(-45deg);"></span></button>
+                <button class="sidebar-burger-menu bg-transparent p-0 border-0" id="sidebar-burger-menu"><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;"></span><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;margin:6px 0;"></span><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;"></span></button>
+            </div>
+            <aside id="layout-menu" class="layout-menu menu-vertical menu active" data-simplebar><div class="menu-inner"></div></aside>
+        </div>
+        <div class="container-fluid">
+            <div class="main-content d-flex flex-column">
+                <header class="header-area bg-white mb-4 rounded-10 border border-white" id="header-area">
+                    <div class="row align-items-center">
+                        <div class="col-md-6"><div class="left-header-content"><ul class="d-flex align-items-center ps-0 mb-0 list-unstyled"><li class="d-xl-none"><button class="header-burger-menu bg-transparent p-0 border-0" id="header-burger-menu"><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;"></span><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;margin:6px 0;"></span><span class="border-1 d-block for-dark-burger" style="border-bottom:1px solid #475569;height:1px;width:25px;"></span></button></li><li><form class="src-form position-relative"><div class="brand-lockup"><span class="brand-mark">HRIS</span><span class="brand-copy"><strong>CELESTIAL HORIZON SOLUTIONS</strong><small>Human Resource Information System</small></span></div></form></li></ul></div></div>
+                        <div class="col-md-6" id="navMenu"></div>
+                    </div>
+                </header>
+                <div class="main-content-container overflow-hidden">
+                    <div class="payroll-page-heading mb-4 mt-1" style="display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 24px;background:#fff;border:1px solid #fff;border-radius:10px;box-shadow:0 8px 24px rgba(30,58,95,.06);">
+                        <div class="payroll-page-heading-content" style="display:flex;align-items:center;gap:16px;min-width:0;">
+                            <div class="payroll-page-heading-icon" style="display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;flex-shrink:0;border-radius:10px;background:#eef2ff;color:#6f3ff5;font-size:26px;"><i class="material-symbols-outlined">library_books</i></div>
+                            <div><h3 class="mb-1 fw-semibold">General Ledger</h3><p class="mb-0 fs-14">Running balance per account, chronological</p></div>
+                        </div>
+                        <nav class="payroll-page-breadcrumb" style="flex-shrink:0;padding:10px 16px;border-radius:999px;background:#f4f7fb;" aria-label="breadcrumb"><ol class="breadcrumb align-items-center mb-0 lh-1"><li class="breadcrumb-item active" aria-current="page"><a href="chart-of-accounts.html" class="text-decoration-none text-primary">Accounting</a></li><li class="breadcrumb-item active" aria-current="page"><span class="text-secondary">General Ledger</span></li></ol></nav>
+                    </div>
+                    <div class="card bg-white rounded-10 border border-white mb-4 shadow-sm">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 p-20 border-bottom">
+                            <div class="gl-filter-actions d-flex gap-2 flex-wrap align-items-center">
+                                <select id="glAccount" class="form-select w-auto" style="min-width:260px;"><option value="">-- select account --</option></select>
+                                <input type="date" id="glStart" class="form-control w-auto" style="min-width:135px;">
+                                <input type="date" id="glEnd" class="form-control w-auto" style="min-width:135px;">
+                                <button type="button" class="btn btn-primary fw-medium px-3 py-2 rounded-3 d-inline-flex align-items-center gap-2" onclick="loadLedger()"><i class="material-symbols-outlined fs-5">search</i>View</button>
+                            </div>
+                            <button type="button" class="btn btn-outline-secondary fw-medium px-3 py-2 rounded-3 d-inline-flex align-items-center gap-2" onclick="window.print()"><i class="material-symbols-outlined fs-5">print</i>Print</button>
+                        </div>
+                        <div class="default-table-area mx-minus-1"><div class="table-responsive"><table class="table align-middle"><thead><tr><th class="fw-medium">Account</th><th class="fw-medium">Entry #</th><th class="fw-medium">Date</th><th class="fw-medium">Description</th><th class="fw-medium text-end">Credit</th><th class="fw-medium text-end">Debit</th><th class="fw-medium text-end">Running Balance</th></tr></thead><tbody id="glBody"></tbody><tfoot><tr><td colspan="4" class="fw-semibold text-end">Totals</td><td class="text-end fw-semibold" id="glTotalCredit">0.00</td><td class="text-end fw-semibold" id="glTotalDebit">0.00</td><td></td></tr></tfoot></table></div></div>
+                    </div>
+                    <div class="text-center py-5" id="emptyState"><i class="material-symbols-outlined text-secondary" style="font-size:48px;opacity:.5;">library_books</i><p class="text-secondary mt-2 mb-0">Select an account and date range, then click View.</p></div>
+                    </div>
+                    <div class="flex-grow-1"></div>
+                    <div id="footer-fragment"></div>
+                </div>
+            </div>
+        </div>
+        <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <script src="assets/js/sidebar-menu.js"></script>
+        <script src="assets/js/custom/custom.js"></script>
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                const now = new Date();
+                document.getElementById('glStart').value = now.getFullYear() + '-01-01';
+                document.getElementById('glEnd').value = now.toISOString().slice(0, 10);
+                loadAccounts();
+                document.addEventListener("userReady", () => loadAccounts());
+            });
+
+            async function api(path, opts = {}) {
+                const res = await fetch(path, { headers: { "Content-Type": "application/json", ...opts.headers }, ...opts });
+                if (res.status === 403) throw new Error("Access denied. ADMIN, ACCOUNTANT or FINANCE role required.");
+                if (res.status === 401) throw new Error("Session expired. Please log in again.");
+                if (!res.ok) { const t = await res.text().catch(() => ""); throw new Error(t || `Request failed (${res.status})`); }
+                return res.json();
+            }
+
+            let allAccounts = [];
+            let childrenMap = new Map();
+
+            function fmt(v) { if (v === null || v === undefined) return '-'; return Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+            async function loadAccounts() {
+                try {
+                    const accounts = await api("/api/accounting/accounts/active");
+                    allAccounts = accounts;
+                    childrenMap.clear();
+                    accounts.forEach(a => {
+                        if (a.parentCode) {
+                            if (!childrenMap.has(a.parentCode)) childrenMap.set(a.parentCode, []);
+                            childrenMap.get(a.parentCode).push(a.code);
+                        }
+                    });
+                    document.getElementById('glAccount').innerHTML = '<option value="">-- select account --</option>' + accounts.map(a => `<option value="${a.code}">${a.code} — ${a.name}</option>`).join('');
+                } catch (err) { console.error(err); }
+            }
+
+            async function loadLedger() {
+                const code = document.getElementById('glAccount').value;
+                const start = document.getElementById('glStart').value;
+                const end = document.getElementById('glEnd').value;
+                if (!code) { alert("Select an account first"); return; }
+                if (!start || !end) { alert("Select a date range"); return; }
+                try {
+                    // Build list of account codes: selected account + all its children
+                    const codes = [code];
+                    const children = childrenMap.get(code);
+                    if (children) children.forEach(c => codes.push(c));
+
+                    // Fetch ledger for each account code and tag with account code
+                    const allRows = [];
+                    for (const acctCode of codes) {
+                        const rows = await api(`/api/accounting/ledger?accountCode=${encodeURIComponent(acctCode)}&startDate=${start}&endDate=${end}`);
+                        if (rows) {
+                            rows.forEach(r => { r._accountCode = acctCode; });
+                            allRows.push(...rows);
+                        }
+                    }
+
+                    const tbody = document.getElementById('glBody');
+                    if (!allRows || allRows.length === 0) {
+                        tbody.innerHTML = '';
+                        document.getElementById('emptyState').style.display = '';
+                        document.getElementById('glTotalDebit').textContent = '0.00';
+                        document.getElementById('glTotalCredit').textContent = '0.00';
+                        return;
+                    }
+                    document.getElementById('emptyState').style.display = 'none';
+
+                    // Sort all entries chronologically by entry date
+                    allRows.sort((a, b) => {
+                        const da = a.entryDate ? new Date(a.entryDate).getTime() : 0;
+                        const db = b.entryDate ? new Date(b.entryDate).getTime() : 0;
+                        return da - db;
+                    });
+
+                    // Recompute a unified running balance across all accounts
+                    let running = 0;
+                    let td = 0, tc = 0;
+                    tbody.innerHTML = allRows.map(r => {
+                        const debit = Number(r.debit || 0);
+                        const credit = Number(r.credit || 0);
+                        td += debit; tc += credit;
+                        running = running + debit - credit;
+                        const acct = allAccounts.find(a => a.code === r._accountCode);
+                        const acctLabel = acct ? `${acct.code} — ${acct.name}` : r._accountCode;
+                        return `<tr><td class="fw-semibold">${acctLabel}</td><td class="fw-semibold">${r.entryNumber || ''}</td><td>${r.entryDate || ''}</td><td>${r.description || '-'}</td><td class="text-end">${fmt(credit)}</td><td class="text-end">${fmt(debit)}</td><td class="text-end fw-semibold">${fmt(running)}</td></tr>`;
+                    }).join('');
+                    document.getElementById('glTotalDebit').textContent = td.toLocaleString('en-US', { minimumFractionDigits: 2 });
+                    document.getElementById('glTotalCredit').textContent = tc.toLocaleString('en-US', { minimumFractionDigits: 2 });
+                } catch (err) { alert("Error loading ledger: " + err.message); }
+            }
+        </script>
+    </body>
+</html>

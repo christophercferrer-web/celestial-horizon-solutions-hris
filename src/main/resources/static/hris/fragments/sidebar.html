@@ -1,0 +1,193 @@
+<style>
+    .menu-sub { display: none; }
+    .menu-item.open > .menu-sub { display: block; }
+</style>
+<ul class="menu-inner">
+    
+    <!-- Employment -->
+    <li class="menu-item" id="menuEmployment">
+        <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <span class="material-symbols-outlined menu-icon">work</span>
+            <span class="title">Employment</span>
+        </a>
+        <ul class="menu-sub">
+            <li class="menu-item"><a href="hr-dashboard.html" id="hr-dashboard" class="menu-link">HR Dashboard</a></li>
+            <li class="menu-item"><a href="employees-list.html" id="employees-list" class="menu-link">Employees</a></li>
+            <li class="menu-item"><a href="employee-attendance-list.html" id="employee-attendance-list" class="menu-link">Attendance</a></li>
+            <li class="menu-item"><a href="late.html" id="late" class="menu-link">Late</a></li>
+            <li class="menu-item"><a href="leave-management.html" id="leave-management" class="menu-link">Leaves</a></li>
+            <li class="menu-item"><a href="leave-types.html" id="leave-types" class="menu-link">Leave Types</a></li>
+            <li class="menu-item"><a href="performance-evaluations.html" id="performance-evaluations" class="menu-link">Performance Evaluations</a></li>
+            <li class="menu-item"><a href="training-records.html" id="training-records" class="menu-link">Training Records</a></li>
+            <li class="menu-item"><a href="disciplinary-actions.html" id="disciplinary-actions" class="menu-link">Disciplinary Actions</a></li>
+            <li class="menu-item"><a href="employee-separation.html" id="employee-separation" class="menu-link">Employee Separation</a></li>
+            <li class="menu-item"><a href="departments.html" id="departments" class="menu-link">Departments</a></li>
+            <li class="menu-item"><a href="job-positions.html" id="job-positions" class="menu-link">Job Positions</a></li>
+            <li class="menu-item"><a href="about-me.html" id="about-me" class="menu-link">My Info</a></li>
+            <li class="menu-item"><a href="employee-attendance.html" id="employee-attendance" class="menu-link">My Attendance</a></li>
+            <li class="menu-item"><a href="late-substitution-summary.html" id="late-substitution-summary" class="menu-link">My Late/Substitution</a></li>
+            <li class="menu-item"><a href="my-leave-requests.html" id="my-leave-requests" class="menu-link">My Leave Requests</a></li>
+        </ul>
+    </li>
+
+    <!-- Payroll -->
+    <li class="menu-item" id="menuPayroll">
+        <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <span class="material-symbols-outlined menu-icon">account_balance_wallet</span>
+            <span class="title">Payroll</span>
+        </a>
+        <ul class="menu-sub">
+            <li class="menu-item">
+                <a href="payroll-dashboard.html" id="payroll-dashboard" class="menu-link">
+                    Dashboard
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="payroll.html" id="payroll" class="menu-link">
+                    Payroll
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="payroll-employees.html" id="payroll-employees" class="menu-link">
+                    Employees
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="payroll-credit-debit.html" id="payroll-credit-debit" class="menu-link">
+                    Credit/Debit
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="credit-debit-reference.html" id="credit-debit-reference" class="menu-link">
+                    Reference
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="payslip.html" id="payslip" class="menu-link">
+                    PaySlip
+                </a>
+            </li>
+            <!--
+            <li class="menu-item">
+                <a href="alphalist.html" id="alphalist" class="menu-link">
+                    Alphalist
+                </a>
+            </li>
+            -->
+        </ul>
+    </li>
+
+    <!-- Loans -->
+    <li class="menu-item" id="menuLoans">
+        <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <span class="material-symbols-outlined menu-icon">account_balance</span>
+            <span class="title">Loans</span>
+        </a>
+        <ul class="menu-sub">
+            <li class="menu-item"><a href="loans-list.html" id="loans-list" class="menu-link">Company Loans</a></li>
+            <li class="menu-item after-sub-menu menu-level" id="sss-loans-list">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <span class="title">SSS</span>
+                </a>
+                <ul class="menu-sub">
+                    <li class="menu-item"><a href="sss-loans-list.html?category=SALARY" class="menu-link">Salary</a></li>
+                    <li class="menu-item"><a href="sss-loans-list.html?category=CALAMITY" class="menu-link">Calamity</a></li>
+                    <li class="menu-item"><a href="sss-loans-list.html?category=EMERGENCY" class="menu-link">Emergency</a></li>
+                </ul>
+            </li>
+            <li class="menu-item"><a href="peraa-loan-list.html" id="peraa-loan-list" class="menu-link">PERAA Loan</a></li>
+            <li class="menu-item after-sub-menu menu-level" id="pagibig-loan-list">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <span class="title">Pag-ibig</span>
+                </a>
+                <ul class="menu-sub">
+                    <li class="menu-item"><a href="pagibig-loan-list.html?category=SALARY" class="menu-link">Salary</a></li>
+                    <li class="menu-item"><a href="pagibig-loan-list.html?category=CALAMITY" class="menu-link">Calamity</a></li>
+                </ul>
+            </li>
+        </ul>
+    </li>
+
+    <!-- Reports -->
+    <li class="menu-item" id="menuReports">
+        <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <span class="material-symbols-outlined menu-icon">content_paste</span>
+            <span class="title">Reports</span>
+        </a>
+        <ul class="menu-sub">
+            <li class="menu-item">
+                <a href="payroll-summary-report.html" id="payroll-summary-report" class="menu-link">
+                    Payroll Summary Report
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="payroll-transaction-prooflist.html" id="payroll-transaction-prooflist" class="menu-link">
+                    Transaction Prooflist
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="payroll-register-report.html" id="payroll-register-report" class="menu-link">
+                    Payroll Register
+                </a>
+            </li>
+        </ul>
+    </li>
+
+    <li class="menu-item" id="menuUsers">
+        <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <span class="material-symbols-outlined menu-icon">person</span>
+            <span class="title">Users</span>
+        </a>
+        <ul class="menu-sub">
+            <li class="menu-item">
+                <a href="user-list.html" id="user-list" class="menu-link">
+                    Users
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="add-user.html" id="add-user" class="menu-link">
+                    Add User
+                </a>
+        </ul>
+    </li>
+
+    <li class="menu-item" id="system-configuration-item">
+        <a href="system-configuration.html" id="system-configuration" class="menu-link">
+            <span class="material-symbols-outlined menu-icon">settings</span>
+            <span class="title">Configuration</span>
+        </a>
+    </li>
+    <li class="menu-item">
+        <a href="javascript:void(0)" id="side-logout" class="menu-link" data-logout="true">
+            <span class="material-symbols-outlined menu-icon">logout</span>
+            <span class="title">Logout</span>
+        </a>
+    </li>
+</ul>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const el = document.getElementById("layout-menu");
+    if (el) {
+        new Menu(el, {
+        animate: true,       // keep animation
+        accordion: false,    // allow multiple top-level menus open
+        closeChildren: false // don’t auto-close nested children
+        });
+    }
+  
+    const logoutBtn = document.getElementById("side-logout");
+    if (logoutBtn) {
+        logoutBtn.addEventListener("click", function(e) {
+        e.preventDefault();
+        fetch("/api/auth/logout", { method: "POST", credentials: "include" })
+            .then(response => {
+            if (response.ok) {
+                window.location.href = "sign-in.html";
+            }
+            })
+            .catch(err => console.error("Logout failed", err));
+        });
+    }
+    });
+</script>

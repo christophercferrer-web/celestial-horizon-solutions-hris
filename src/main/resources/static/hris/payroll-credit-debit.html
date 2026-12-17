@@ -1,0 +1,982 @@
+﻿<!DOCTYPE html>
+<html lang="zxx">
+<head>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/alert.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link rel="stylesheet" href="assets/css/sidebar-menu.css">
+    <link rel="stylesheet" href="assets/css/simplebar.css">
+    <link rel="stylesheet" href="assets/css/prism.css">
+    <link rel="stylesheet" href="assets/css/quill.snow.css">
+    <link rel="stylesheet" href="assets/css/remixicon.css">
+    <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+    <link rel="stylesheet" href="assets/css/jsvectormap.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        /* ============ Page heading ============ */
+        .page-heading-wrap {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .page-heading-icon {
+            width: 46px;
+            height: 46px;
+            flex: 0 0 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            font-size: 22px;
+            color: #fff;
+            background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+            box-shadow: 0 10px 22px rgba(37, 99, 235, 0.28);
+        }
+
+        .page-heading-title {
+            margin: 0;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: -0.01em;
+        }
+
+        .page-heading-subtitle {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        /* ============ Cards ============ */
+        .cd-card {
+            border-radius: 18px;
+            box-shadow: 0 16px 38px rgba(15, 23, 42, 0.08);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+        }
+
+        .cd-form-card {
+            background: linear-gradient(150deg, rgba(37, 99, 235, 0.05), rgba(14, 165, 233, 0.02));
+            border: 1px solid rgba(59, 130, 246, 0.12);
+        }
+
+        .card-title-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title-bar .title-icon {
+            width: 34px;
+            height: 34px;
+            flex: 0 0 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 17px;
+        }
+
+        .title-icon-blue { color: #2563eb; background: rgba(37, 99, 235, 0.1); }
+        .title-icon-sky  { color: #0284c7; background: rgba(14, 165, 233, 0.12); }
+
+        /* ---- Form inputs ---- */
+        .cd-form-card .label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .cd-form-card .label i {
+            margin-right: 6px;
+            color: #64748b;
+            vertical-align: -1px;
+        }
+
+        .cd-form-card .form-control,
+        .cd-form-card .form-select {
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            border-radius: 10px;
+            padding: 0.55rem 0.8rem;
+            font-size: 14px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .cd-form-card .form-control:focus,
+        .cd-form-card .form-select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+        }
+
+        /* ---- Buttons ---- */
+        .btn-main {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            border: none;
+            border-radius: 10px;
+            padding: 9px 20px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+            box-shadow: 0 6px 14px rgba(37, 99, 235, 0.22);
+            transition: all 0.2s ease;
+        }
+
+        .btn-main:hover {
+            transform: translateY(-2px);
+            color: #fff;
+            box-shadow: 0 10px 22px rgba(37, 99, 235, 0.32);
+        }
+
+        .btn-reload {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            border-radius: 10px;
+            padding: 8px 15px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            background: #fff;
+            transition: all 0.2s ease;
+        }
+
+        .btn-reload:hover {
+            color: #2563eb;
+            border-color: #2563eb;
+            transform: translateY(-1px);
+        }
+
+        .btn-cancel {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            border-radius: 10px;
+            padding: 8px 15px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            background: #fff;
+            transition: all 0.2s ease;
+        }
+
+        .btn-cancel:hover {
+            color: #b91c1c;
+            border-color: rgba(239, 68, 68, 0.4);
+            background: #fef2f2;
+        }
+
+        /* ---- Credit / Debit badges ---- */
+        .entry-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 11px;
+            line-height: 1;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .entry-badge::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .entry-credit { background: rgba(22, 163, 74, 0.12); color: #15803d; }
+        .entry-debit  { background: rgba(239, 68, 68, 0.12); color: #b91c1c; }
+
+        /* ---- Summary pills ---- */
+        .entry-summary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .sum-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border-radius: 999px;
+            padding: 6px 13px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .sum-pill-credit { background: rgba(22, 163, 74, 0.1); color: #15803d; }
+        .sum-pill-debit  { background: rgba(239, 68, 68, 0.1); color: #b91c1c; }
+        .sum-pill-net    { background: rgba(37, 99, 235, 0.1); color: #1d4ed8; }
+        .sum-pill-empty  { background: rgba(148, 163, 184, 0.12); color: #64748b; }
+
+        /* ---- Period pill ---- */
+        .period-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border-radius: 8px;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            background: rgba(100, 116, 139, 0.1);
+            color: #475569;
+            white-space: nowrap;
+        }
+
+        .period-pill i { color: #94a3b8; }
+
+        /* ---- Amount cells ---- */
+        .amount-credit { color: #15803d; font-weight: 700; white-space: nowrap; }
+        .amount-debit  { color: #b91c1c; font-weight: 700; white-space: nowrap; }
+
+        /* ---- Table ---- */
+        .cd-table-wrap {
+            border-radius: 0 0 18px 18px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .cd-table { min-width: 780px; width: 100%; }
+
+        .cd-table thead th {
+            background: linear-gradient(180deg, #f1f5f9 0%, #e8effc 100%);
+            color: #334155;
+            font-size: 11px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+            white-space: nowrap;
+        }
+
+        .cd-table tbody td {
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            vertical-align: middle;
+            color: #334155;
+            font-size: 13.5px;
+        }
+
+        .cd-table tbody tr:last-child td { border-bottom: none; }
+        .cd-table tbody tr { transition: background-color 0.2s ease, box-shadow 0.2s ease; }
+
+        #employeeEntriesTable tbody tr:nth-child(even) td { background-color: rgba(248, 250, 252, 0.6); }
+        #employeeEntriesTable tbody tr:hover td { background-color: #f5f9ff; }
+        #employeeEntriesTable tbody tr:hover { box-shadow: inset 3px 0 0 #2563eb; }
+
+        /* ---- Row action buttons ---- */
+        .btn-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            border-radius: 8px;
+            padding: 6px 11px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-row i { font-size: 13px; }
+
+        .btn-edit {
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            color: #2563eb;
+            background: #fff;
+        }
+
+        .btn-edit:hover { background: #eff6ff; transform: translateY(-1px); }
+
+        .btn-delete {
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #b91c1c;
+            background: #fff;
+        }
+
+        .btn-delete:hover { background: #fef2f2; transform: translateY(-1px); }
+
+        /* ---- Empty / loading state ---- */
+        .empty-state {
+            text-align: center;
+            padding: 40px 16px;
+            color: #94a3b8;
+        }
+
+        .empty-state i {
+            font-size: 34px;
+            display: block;
+            margin-bottom: 10px;
+            color: #cbd5e1;
+        }
+
+        .empty-state i.ri-spin {
+            display: inline-block;
+            animation: cd-spin 1s linear infinite;
+            vertical-align: middle;
+            margin-bottom: 0;
+            margin-right: 4px;
+        }
+
+        @keyframes cd-spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Keep the Employee Entries table background consistent with the
+           Add Additional / Deductible Entry card (solid white) in LIGHT mode.
+           In night mode ([data-theme="dark"]) it remains transparent so the
+           dark theme shows through. */
+        body:not([data-theme="dark"]) #employeeEntriesTable thead th,
+        body:not([data-theme="dark"]) #employeeEntriesTable tbody td {
+            background-color: #ffffff;
+        }
+
+        body[data-theme="dark"] #employeeEntriesTable {
+            --bs-table-bg: #1b232d;
+            --bs-table-color: #e2e8f0;
+            --bs-table-striped-bg: #202a35;
+            --bs-table-hover-bg: #263443;
+            color: #e2e8f0;
+        }
+
+        body[data-theme="dark"] #employeeEntriesTable thead th {
+            background: #131920 !important;
+            border-color: rgba(255, 255, 255, .12) !important;
+            color: #cbd5e1 !important;
+            box-shadow: none !important;
+        }
+
+        body[data-theme="dark"] #employeeEntriesTable tbody td {
+            background: #1b232d !important;
+            border-color: rgba(255, 255, 255, .08) !important;
+            color: #e2e8f0 !important;
+            box-shadow: none !important;
+        }
+
+        body[data-theme="dark"] #employeeEntriesTable tbody tr:nth-child(even) td {
+            background: #202a35 !important;
+        }
+
+        body[data-theme="dark"] #employeeEntriesTable tbody tr:hover td {
+            background: #263443 !important;
+        }
+
+        body[data-theme="dark"] #employeeEntriesTable .amount-credit {
+            color: #4ade80 !important;
+        }
+
+        body[data-theme="dark"] #employeeEntriesTable .amount-debit {
+            color: #f87171 !important;
+        }
+
+        body[data-theme="dark"] #employeeEntriesTable .entry-credit {
+            background: rgba(74, 222, 128, .14);
+            color: #4ade80;
+        }
+
+        body[data-theme="dark"] #employeeEntriesTable .entry-debit {
+            background: rgba(248, 113, 113, .14);
+            color: #f87171;
+        }
+
+        body[data-theme="dark"] #employeeEntriesTable .period-pill {
+            background: #2a3543;
+            color: #d5deea;
+        }
+
+        body[data-theme="dark"] #employeeEntriesTable .period-pill i {
+            color: #93a4b8;
+        }
+
+        body[data-theme="dark"] #employeeEntriesTable .btn-edit {
+            border-color: rgba(96, 165, 250, .5);
+            background: rgba(37, 99, 235, .12);
+            color: #93c5fd;
+        }
+
+        body[data-theme="dark"] #employeeEntriesTable .btn-edit:hover {
+            background: #2563eb;
+            color: #ffffff;
+        }
+
+        body[data-theme="dark"] #employeeEntriesTable .btn-delete {
+            border-color: rgba(248, 113, 113, .5);
+            background: rgba(239, 68, 68, .1);
+            color: #fca5a5;
+        }
+
+        body[data-theme="dark"] #employeeEntriesTable .btn-delete:hover {
+            background: #dc2626;
+            color: #ffffff;
+        }
+
+        body[data-theme="dark"] #employeeEntriesTable .empty-state,
+        body[data-theme="dark"] #employeeEntriesTable .empty-state i {
+            color: #94a3b8;
+        }
+
+        body[data-theme="dark"] .cd-form-card .label,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] .cd-form-card .label {
+            color: #cbd5e1;
+        }
+
+        body[data-theme="dark"] .cd-form-card .label i,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] .cd-form-card .label i {
+            color: #93c5fd;
+        }
+
+        body[data-theme="dark"] .payroll-page-heading,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] .payroll-page-heading {
+            background: #1b232d !important;
+            border-color: rgba(255, 255, 255, .1) !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .18) !important;
+        }
+
+        body[data-theme="dark"] .page-heading-title,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] .page-heading-title {
+            color: #f8fafc;
+        }
+
+        body[data-theme="dark"] .page-heading-subtitle,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] .page-heading-subtitle {
+            color: #cbd5e1;
+        }
+
+        .payroll-page-breadcrumb .breadcrumb {
+            padding: 0;
+            background: transparent;
+            border: 0;
+            box-shadow: none;
+        }
+
+        body[data-theme="dark"] .payroll-page-breadcrumb,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] .payroll-page-breadcrumb {
+            background: #263241 !important;
+            border: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        body[data-theme="dark"] .payroll-page-breadcrumb .text-body,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] .payroll-page-breadcrumb .text-body {
+            color: #93c5fd !important;
+        }
+
+        body[data-theme="dark"] .payroll-page-breadcrumb .text-secondary,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] .payroll-page-breadcrumb .text-secondary {
+            color: #cbd5e1 !important;
+        }
+        body[data-theme="dark"] .payroll-page-breadcrumb,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] .payroll-page-breadcrumb {
+            background: #263241 !important;
+            border: 0 !important;
+            box-shadow: none !important;
+        }
+        body[data-theme="dark"] .payroll-page-breadcrumb .breadcrumb-item,
+        body[data-theme="dark"] .payroll-page-breadcrumb .breadcrumb-item span,
+        body[data-theme="dark"] .payroll-page-breadcrumb .breadcrumb-item a,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] .payroll-page-breadcrumb .breadcrumb-item,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] .payroll-page-breadcrumb .breadcrumb-item span,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] .payroll-page-breadcrumb .breadcrumb-item a {
+            color: #0f79f3 !important;
+        }
+        body[data-theme="dark"] .payroll-page-breadcrumb .breadcrumb-item + .breadcrumb-item::before,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] .payroll-page-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+            color: #8fa0b2 !important;
+        }
+    </style>
+
+    <link rel="icon" type="image/png" href="assets/images/logo-icon3.png">
+    <title>Celestial Horizon Solutions - Payroll Credit Debit</title>
+</head>
+<body class="bg-body-bg">
+        <script src="assets/js/fragments.js"></script>
+        <div id="preloader-fragment"></div>
+
+
+<div class="sidebar-area" id="sidebar-area">
+    <div class="logo position-relative d-flex align-items-center justify-content-between">
+        <a href="hr-dashboard.html" class="d-block text-decoration-none position-relative">
+            <img src="assets/images/logo-icon.png" alt="logo-icon">
+            <span class="logo-text text-secondary fw-semibold">HRIS</span>
+        </a>
+        <button class="sidebar-burger-menu-close bg-transparent py-3 border-0 opacity-0 z-n1 position-absolute top-50 end-0 translate-middle-y" id="sidebar-burger-menu-close">
+            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(45deg);"></span>
+            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(-45deg);"></span>
+        </button>
+        <button class="sidebar-burger-menu bg-transparent p-0 border-0" id="sidebar-burger-menu">
+            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+            <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+        </button>
+    </div>
+
+    <aside id="layout-menu" class="layout-menu menu-vertical menu active" data-simplebar>
+        <div class="menu-inner"></div>
+    </aside>
+</div>
+
+<div class="container-fluid">
+    <div class="main-content d-flex flex-column">
+        <header class="header-area bg-white mb-4 rounded-10 border border-white" id="header-area">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="left-header-content">
+                        <ul class="d-flex align-items-center ps-0 mb-0 list-unstyled justify-content-center justify-content-md-start">
+                            <li class="d-xl-none">
+                                <button class="header-burger-menu bg-transparent p-0 border-0 position-relative top-3" id="header-burger-menu">
+                                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                                    <span class="border-1 d-block for-dark-burger" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                                </button>
+                            </li>
+                            <li>
+                                <form class="src-form position-relative">
+                                    <div class="brand-lockup" aria-label="Celestial Horizon Solutions - Human Resource Information System"><span class="brand-mark">CHS</span><span class="brand-copy"><strong>CELESTIAL HORIZON SOLUTIONS</strong><small>Human Resource Information System</small></span></div>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6" id="navMenu"></div>
+            </div>
+        </header>
+
+        <div class="main-content-container overflow-hidden">
+            <div class="payroll-page-heading mb-4 mt-1" style="display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 24px;background:#fff;border:1px solid #fff;border-radius:10px;box-shadow:0 8px 24px rgba(30,58,95,.06);">
+                <div class="payroll-page-heading-content" style="display:flex;align-items:center;gap:16px;min-width:0;">
+                    <div class="payroll-page-heading-icon" style="display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;flex-shrink:0;border-radius:10px;background:#eaf3ff;color:#0f79f3;font-size:26px;"><i class="ri-exchange-funds-line"></i></div>
+                    <div>
+                        <h3 class="page-heading-title">Payroll Credit / Debit</h3>
+                        <p class="page-heading-subtitle mb-0">Manage additional &amp; deductible entries</p>
+                    </div>
+                </div>
+
+                <nav class="payroll-page-breadcrumb" style="flex-shrink:0;padding:10px 16px;border-radius:999px;background:#f4f7fb;" aria-label="breadcrumb">
+                    <ol class="breadcrumb align-items-center mb-0 lh-1">
+                        <li class="breadcrumb-item active" aria-current="page">
+                            <span class="text-body">Payroll</span>
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page">
+                            <span class="text-secondary">Credit/Debit</span>
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-5">
+                    <div class="card cd-card cd-form-card p-20 rounded-10 border border-white mb-4">
+                        <div class="card-title-bar mb-3">
+                            <div class="title-icon title-icon-blue"><i class="ri-add-circle-line"></i></div>
+                            <h4 class="fs-18 fw-medium mb-0" id="formTitle">Add Additional / Deductible Entry</h4>
+                        </div>
+                        <form id="entryForm" class="row">
+                            <div class="col-12">
+                                <div class="mb-3">
+                                    <label class="label fs-16 mb-2" for="employeeSelect"><i class="ri-user-line"></i>Employee</label>
+                                    <select id="employeeSelect" class="form-select form-control" required></select>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="mb-3">
+                                    <label class="label fs-16 mb-2" for="entryName"><i class="ri-price-tag-3-line"></i>Entry Name</label>
+                                    <select id="entryName" class="form-control" required>
+                                        <option value="">Select an entry</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="label fs-16 mb-2" for="entryType"><i class="ri-exchange-funds-line"></i>Type</label>
+                                    <select id="entryType" class="form-select form-control" required>
+                                        <option value="CREDIT">Additional (Credit)</option>
+                                        <option value="DEBIT">Deductible (Debit)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="label fs-16 mb-2" for="entryAmount"><i class="ri-money-dollar-circle-line"></i>Amount</label>
+                                    <input id="entryAmount" class="form-control" type="number" min="0" step="0.01" required>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="mb-3">
+                                    <label class="label fs-16 mb-2" for="appliesToPeriod"><i class="ri-calendar-event-line"></i>Applies To</label>
+                                    <select id="appliesToPeriod" class="form-select form-control" required>
+                                        <option value="BOTH">Both Halves</option>
+                                        <option value="FIRST_HALF">First Half of the Month</option>
+                                        <option value="SECOND_HALF">Second Half of the Month</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12 d-flex gap-2 flex-wrap">
+                                <button type="submit" id="saveEntryBtn" class="btn btn-main"><i class="ri-save-3-line"></i> Save Entry</button>
+                                <button type="button" id="cancelEditBtn" class="btn btn-cancel d-none"><i class="ri-close-line"></i> Cancel</button>
+                                <button type="button" id="refreshEntries" class="btn btn-reload"><i class="ri-refresh-line"></i> Refresh</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="card cd-card bg-white rounded-10 border border-white mb-4">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 p-20 border-bottom">
+                            <div class="card-title-bar">
+                                <div class="title-icon title-icon-sky"><i class="ri-file-list-3-line"></i></div>
+                                <div>
+                                    <h4 class="fs-18 fw-medium mb-0">Employee Entries</h4>
+                                    <small class="text-muted">Adjustments for the selected employee</small>
+                                </div>
+                            </div>
+                            <span id="entrySummary" class="entry-summary text-muted fs-14">Select an employee</span>
+                        </div>
+                        <div class="table-responsive cd-table-wrap">
+                            <table class="table align-middle mb-0 cd-table" id="employeeEntriesTable">
+                                <thead>
+                                <tr>
+                                    <th class="fw-medium">Entry Name</th>
+                                    <th class="fw-medium">Type</th>
+                                    <th class="fw-medium">Applies To</th>
+                                    <th class="fw-medium">Amount</th>
+                                    <th class="fw-medium text-center">Action</th>
+                                </tr>
+                                </thead>
+                                <tbody id="entriesTableBody">
+                                <tr><td colspan="5"><div class="empty-state"><i class="ri-inbox-line"></i>Select employee to load entries...</div></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-grow-1"></div>
+
+        <div id="footer-fragment"></div>
+    </div>
+</div>
+
+<script src="assets/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/sidebar-menu.js"></script>
+<script src="assets/js/quill.min.js"></script>
+<script src="assets/js/data-table.js"></script>
+<script src="assets/js/prism.js"></script>
+<script src="assets/js/clipboard.min.js"></script>
+<script src="assets/js/simplebar.min.js"></script>
+<script src="assets/js/apexcharts.min.js"></script>
+<script src="assets/js/echarts.min.js"></script>
+<script src="assets/js/swiper-bundle.min.js"></script>
+<script src="assets/js/fullcalendar.main.js"></script>
+<script src="assets/js/jsvectormap.min.js"></script>
+<script src="assets/js/world-merc.js"></script>
+<script src="assets/js/custom/apexcharts.js"></script>
+<script src="assets/js/custom/echarts.js"></script>
+<script src="assets/js/custom/maps.js"></script>
+<script src="assets/js/custom/custom.js"></script>
+
+<script>
+    const employeeSelect = document.getElementById("employeeSelect");
+    const entryForm = document.getElementById("entryForm");
+    const entriesTableBody = document.getElementById("entriesTableBody");
+    const refreshEntriesBtn = document.getElementById("refreshEntries");
+    const entrySummary = document.getElementById("entrySummary");
+
+    let employees = [];
+    let editingEntryId = null;
+    let currentEntries = [];
+
+    document.addEventListener("userReady", async () => {
+        await loadEmployees();
+    });
+
+    employeeSelect.addEventListener("change", () => {
+        loadEntries(employeeSelect.value);
+    });
+
+    refreshEntriesBtn.addEventListener("click", () => {
+        loadEntries(employeeSelect.value);
+    });
+
+    document.getElementById("cancelEditBtn").addEventListener("click", resetForm);
+
+    entryForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const userId = Number(employeeSelect.value);
+        const selectedEmployeeId = userId || employeeSelect.value;
+        const payload = {
+            entryName: document.getElementById("entryName").value.trim(),
+            entryType: document.getElementById("entryType").value,
+            amount: Number(document.getElementById("entryAmount").value),
+            appliesToPeriod: document.getElementById("appliesToPeriod").value
+        };
+
+        // Validation: userId, entryName, amount
+        const entryNameValue = payload.entryName;
+        if (!userId || !entryNameValue || entryNameValue === "" || entryNameValue === "Select an entry" ||
+            Number.isNaN(payload.amount) || payload.amount < 0) {
+            alert("Please select a valid employee, entry name, and enter a valid amount.");
+            return;
+        }
+
+        try {
+            const method = editingEntryId ? "PUT" : "POST";
+            const url = editingEntryId
+                ? `/api/payroll/employees/${userId}/entries/${editingEntryId}`
+                : `/api/payroll/employees/${userId}/entries`;
+
+            const response = await fetch(url, {
+                method,
+                credentials: "include",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+                const text = await response.text();
+                throw new Error(text || "Failed to save entry");
+            }
+
+            resetForm(selectedEmployeeId);
+            loadEntries(selectedEmployeeId);
+        } catch (error) {
+            console.error(error);
+            alert(editingEntryId ? "Failed to update entry." : "Failed to add entry.");
+        }
+    });
+
+    async function loadEmployees() {
+        try {
+            const response = await fetch("/api/payroll/employees", { credentials: "include" });
+            if (!response.ok) {
+                throw new Error("Failed to load employees");
+            }
+
+            employees = await response.json();
+            employees.sort((a, b) => (a.employeeName || "").localeCompare(b.employeeName || "", undefined, { sensitivity: "base" }));
+            if (!employees.length) {
+                employeeSelect.innerHTML = '<option value="">No employee found</option>';
+                entriesTableBody.innerHTML = '<tr><td colspan="5"><div class="empty-state"><i class="ri-inbox-line"></i>No payroll-eligible employees found.</div></td></tr>';
+                return;
+            }
+
+            employeeSelect.innerHTML = employees
+                .map((employee) => `<option value="${employee.userId}">${escapeHtml(employee.employeeName)} (${escapeHtml(employee.employeeNumber || "N/A")})</option>`)
+                .join("");
+
+            loadEntries(employeeSelect.value);
+        } catch (error) {
+            console.error(error);
+            employeeSelect.innerHTML = '<option value="">Failed to load</option>';
+            entriesTableBody.innerHTML = '<tr><td colspan="5"><div class="empty-state"><i class="ri-error-warning-line"></i>Failed to load data.</div></td></tr>';
+        }
+    }
+
+    async function loadEntries(userId) {
+        if (!userId) {
+            entriesTableBody.innerHTML = '<tr><td colspan="5"><div class="empty-state"><i class="ri-inbox-line"></i>Select an employee above to see their entries.</div></td></tr>';
+            return;
+        }
+
+        try {
+            const response = await fetch(`/api/payroll/employees/${userId}/entries`, { credentials: "include" });
+            if (!response.ok) {
+                const text = await response.text();
+                throw new Error(text || "Failed to load entries");
+            }
+
+            const entries = await response.json();
+            renderEntries(entries);
+        } catch (error) {
+            console.error(error);
+            entriesTableBody.innerHTML = '<tr><td colspan="5"><div class="empty-state"><i class="ri-error-warning-line"></i>Failed to load entries.</div></td></tr>';
+        }
+    }
+
+    function renderEntries(entries) {
+        const sortedEntries = [...entries].sort((a, b) =>
+            String(a.entryName || "").localeCompare(String(b.entryName || ""), undefined, { sensitivity: "base" })
+        );
+
+        currentEntries = sortedEntries;
+
+        if (!sortedEntries.length) {
+            entrySummary.innerHTML = '<span class="sum-pill sum-pill-empty"><i class="ri-inbox-line"></i> No entries yet</span>';
+            entriesTableBody.innerHTML = '<tr><td colspan="5"><div class="empty-state"><i class="ri-inbox-line"></i>No additional or deductible entries for this employee.</div></td></tr>';
+            return;
+        }
+
+        const totalCredit = sortedEntries
+            .filter((entry) => (entry.entryType || "").toUpperCase() === "CREDIT")
+            .reduce((sum, entry) => sum + Number(entry.amount || 0), 0);
+        const totalDebit = sortedEntries
+            .filter((entry) => (entry.entryType || "").toUpperCase() === "DEBIT")
+            .reduce((sum, entry) => sum + Number(entry.amount || 0), 0);
+        const net = totalCredit - totalDebit;
+
+        entrySummary.innerHTML = `
+            <span class="sum-pill sum-pill-credit"><i class="ri-add-circle-fill"></i>${formatCurrency(totalCredit)}</span>
+            <span class="sum-pill sum-pill-debit"><i class="ri-indeterminate-circle-fill"></i>${formatCurrency(totalDebit)}</span>
+            <span class="sum-pill sum-pill-net"><i class="ri-funds-line"></i>${formatCurrency(net)}</span>
+        `;
+
+        entriesTableBody.innerHTML = sortedEntries.map((entry) => {
+            const isCredit = (entry.entryType || "").toUpperCase() === "CREDIT";
+            return `
+                <tr>
+                    <td class="fw-semibold">${escapeHtml(entry.entryName || "")}</td>
+                    <td><span class="entry-badge ${isCredit ? "entry-credit" : "entry-debit"}">${escapeHtml(entry.entryType || "")}</span></td>
+                    <td><span class="period-pill"><i class="ri-calendar-line"></i> ${escapeHtml(formatPeriod(entry.appliesToPeriod))}</span></td>
+                    <td class="${isCredit ? "amount-credit" : "amount-debit"}">${isCredit ? "+" : "−"} ${formatCurrency(entry.amount)}</td>
+                    <td class="text-center">
+                        <button class="btn btn-sm btn-row btn-edit" onclick="editEntry(${entry.id})"><i class="ri-pencil-line"></i> Edit</button>
+                        <button class="btn btn-sm btn-row btn-delete" onclick="deleteEntry(${entry.id}, '${escapeHtml(entry.entryName || "this entry")}', '${escapeHtml(entry.entryType || "")}')"><i class="ri-delete-bin-line"></i> Delete</button>
+                    </td>
+                </tr>
+            `;
+        }).join("");
+    }
+
+    function editEntry(entryId) {
+        const entry = currentEntries.find((e) => Number(e.id) === Number(entryId));
+        if (!entry) {
+            alert("Entry not found.");
+            return;
+        }
+
+        editingEntryId = entryId;
+        document.getElementById("entryName").value = entry.entryName || "";
+        document.getElementById("entryType").value = (entry.entryType || "CREDIT").toUpperCase();
+        document.getElementById("entryAmount").value = entry.amount;
+        document.getElementById("appliesToPeriod").value = (entry.appliesToPeriod || "BOTH").toUpperCase();
+        document.getElementById("formTitle").textContent = "Edit Additional / Deductible Entry";
+        document.getElementById("saveEntryBtn").textContent = "Update Entry";
+        document.getElementById("cancelEditBtn").classList.remove("d-none");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetForm(selectedEmployeeId = null) {
+        editingEntryId = null;
+        entryForm.reset();
+        if (selectedEmployeeId) {
+            employeeSelect.value = String(selectedEmployeeId);
+        }
+        document.getElementById("entryType").value = "CREDIT";
+        document.getElementById("appliesToPeriod").value = "BOTH";
+        document.getElementById("formTitle").textContent = "Add Additional / Deductible Entry";
+        document.getElementById("saveEntryBtn").textContent = "Save Entry";
+        document.getElementById("cancelEditBtn").classList.add("d-none");
+    }
+
+    async function deleteEntry(entryId, entryName, entryType) {
+        const userId = Number(employeeSelect.value);
+        if (!userId) {
+            return;
+        }
+
+        const kind = (entryType || "").toUpperCase() === "CREDIT" ? "credit" : "debit";
+        const name = entryName || "this entry";
+        if (!(await window.smsConfirm(
+            `Delete the ${kind} entry "${name}"? This cannot be undone.`,
+            {
+                tone: "error",
+                title: "Delete Entry",
+                confirmText: "Delete",
+                cancelText: "Cancel"
+            }
+        ))) {
+            return;
+        }
+
+        try {
+            const response = await fetch(`/api/payroll/employees/${userId}/entries/${entryId}`, {
+                method: "DELETE",
+                credentials: "include"
+            });
+
+            if (!response.ok) {
+                const text = await response.text();
+                throw new Error(text || "Failed to delete entry");
+            }
+
+            loadEntries(userId);
+            await window.smsAlert.success(`Deleted "${name}".`);
+        } catch (error) {
+            console.error(error);
+            await window.smsAlert.error("Failed to delete entry.");
+        }
+    }
+
+    function formatCurrency(value) {
+        return new Intl.NumberFormat("en-PH", {
+            style: "currency",
+            currency: "PHP",
+            minimumFractionDigits: 2
+        }).format(Number(value || 0));
+    }
+
+    function formatPeriod(value) {
+        const normalized = (value || "BOTH").toUpperCase();
+        if (normalized === "FIRST_HALF") return "First Half";
+        if (normalized === "SECOND_HALF") return "Second Half";
+        return "Both Halves";
+    }
+
+    function escapeHtml(value) {
+        return String(value)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/\"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    window.deleteEntry = deleteEntry;
+    window.editEntry = editEntry;
+</script>
+<script>
+  async function loadEntryNames() {
+    try {
+      const response = await fetch('/api/credit-debit-references?page=0&size=50');
+      const data = await response.json();
+
+      const select = document.getElementById('entryName');
+      select.innerHTML = '<option value="">Select an entry</option>'; // reset
+
+      const references = Array.isArray(data) ? data : (data.content || []);
+      const sortedReferences = [...references].sort((a, b) =>
+        String(a.accountName || "").localeCompare(String(b.accountName || ""), undefined, { sensitivity: "base" })
+      );
+
+      if (sortedReferences.length > 0) {
+        sortedReferences.forEach(ref => {
+          const option = document.createElement('option');
+          option.value = ref.accountName;
+          option.textContent = ref.accountName || '(No Name)';
+          select.appendChild(option);
+        });
+      }
+    } catch (err) {
+      console.error('Error loading entry names:', err);
+    }
+  }
+
+  // Load dropdown on page start
+  loadEntryNames();
+</script>
+</body>
+</html>

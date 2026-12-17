@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="assets/css/remixicon.css">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="icon" type="image/png" href="assets/images/logo-icon3.png">
-    <title>St. Cyr Academy - Payroll Summary Report</title>
+    <title>Celestial Horizon Solutions - Payroll Summary Report</title>
     <style>
         .report-paper { background: #fff; padding: 32px; color: #1f2937; }
         .report-header { border-bottom: 1px solid #9ca3af; padding-bottom: 12px; margin-bottom: 20px; }
@@ -47,16 +47,18 @@
     </style>
 </head>
 <body class="bg-body-bg">
-    <div class="preloader" id="preloader"><div class="preloader"><div class="waviy position-relative"><span class="d-inline-block">S</span><span class="d-inline-block">M</span><span class="d-inline-block">S</span></div></div></div>
+        <script src="assets/js/fragments.js"></script>
+        <div id="preloader-fragment"></div>
+
     <div class="sidebar-area" id="sidebar-area">
         <div class="logo position-relative d-flex align-items-center justify-content-between">
-            <a href="school-dashboard.html" class="d-block text-decoration-none position-relative"><img src="assets/images/logo-icon.png" alt="logo-icon"><span class="logo-text text-secondary fw-semibold">SMS</span></a>
+            <a href="hr-dashboard.html" class="d-block text-decoration-none position-relative"><img src="assets/images/logo-icon.png" alt="logo-icon"><span class="logo-text text-secondary fw-semibold">HRIS</span></a>
             <button class="sidebar-burger-menu bg-transparent p-0 border-0" id="sidebar-burger-menu"><span></span><span></span><span></span></button>
         </div>
         <aside id="layout-menu" class="layout-menu menu-vertical menu active" data-simplebar><div class="menu-inner"></div></aside>
     </div>
     <div class="container-fluid"><div class="main-content d-flex flex-column">
-        <header class="header-area bg-white mb-4 rounded-10 border border-white" id="header-area"><div class="row align-items-center"><div class="col-md-6"><div class="brand-lockup" aria-label="ST. CYR ACADEMY School Management System"><span class="brand-mark">SCA</span><span class="brand-copy"><strong>ST. CYR ACADEMY</strong><small>School Management System</small></span></div></div><div class="col-md-6" id="navMenu"></div></div></header>
+        <header class="header-area bg-white mb-4 rounded-10 border border-white" id="header-area"><div class="row align-items-center"><div class="col-md-6"><div class="brand-lockup" aria-label="Celestial Horizon Solutions - Human Resource Information System"><span class="brand-mark">CHS</span><span class="brand-copy"><strong>CELESTIAL HORIZON SOLUTIONS</strong><small>Human Resource Information System</small></span></div></div><div class="col-md-6" id="navMenu"></div></div></header>
         <div class="main-content-container overflow-hidden">
             <div class="payroll-page-heading mb-4 mt-1">
                 <div class="payroll-page-heading-content">
@@ -83,7 +85,7 @@
             </div>
         </div>
         <div class="flex-grow-1"></div>
-        <footer class="footer-area bg-white text-center rounded-10 rounded-bottom-0"><p class="fs-16 text-body">© <span class="text-secondary">School Management System</span> is Owned by <a href="https://stcyracademy.cloud/" target="_blank" class="text-decoration-none text-primary">St. Cyr Academy</a></p></footer>
+        <div id="footer-fragment"></div>
     </div></div>
     <script src="assets/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/sidebar-menu.js"></script>
@@ -99,7 +101,7 @@
         document.addEventListener("userReady", () => {
             const role = String(window.currentUser?.role || "").toUpperCase();
             if (!["ADMIN", "FINANCE", "ACCOUNTANT"].includes(role)) {
-                window.location.href = "student-list.html";
+                window.location.href = "hr-dashboard.html";
                 return;
             }
             if (!paymentDate || !salaryType) {
@@ -165,7 +167,7 @@
             if (missingDeductions > 0) deductions["Withholding Tax"] = (deductions["Withholding Tax"] || 0) + missingDeductions;
             const rows = items => Object.entries(items).map(([name, amount]) => `<tr><td>${escapeHtml(name)}</td><td>${formatCurrency(amount)}</td></tr>`).join("") || "<tr><td>No items</td><td>-</td></tr>";
             const period = extractPayPeriod(records[0]?.notes) || salaryType;
-            reportContent.innerHTML = `<div class="report-header"><strong>PAYROLL SUMMARY</strong><br><strong>ST CYR ACADEMY</strong><br><span>Period: ${escapeHtml(period)}</span><br><span>Print Date: ${new Date().toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" })}</span></div><div class="report-grid"><div><h5>Earnings</h5><table><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody>${rows(earnings)}</tbody></table></div><div><h5>Deductions</h5><table><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody>${rows(deductions)}</tbody></table></div><div><h5>Total</h5><table><tbody><tr><td>Employees</td><td>${records.length}</td></tr><tr><td>Earnings</td><td>${formatCurrency(gross)}</td></tr><tr><td>Deductions</td><td>${formatCurrency(gross - net)}</td></tr><tr class="report-grand-total"><td>Grand Total</td><td>${formatCurrency(net)}</td></tr></tbody></table></div></div>`;
+            reportContent.innerHTML = `<div class="report-header"><strong>PAYROLL SUMMARY</strong><br><strong>CELESTIAL HORIZON SOLUTIONS</strong><br><span>Period: ${escapeHtml(period)}</span><br><span>Print Date: ${new Date().toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" })}</span></div><div class="report-grid"><div><h5>Earnings</h5><table><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody>${rows(earnings)}</tbody></table></div><div><h5>Deductions</h5><table><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody>${rows(deductions)}</tbody></table></div><div><h5>Total</h5><table><tbody><tr><td>Employees</td><td>${records.length}</td></tr><tr><td>Earnings</td><td>${formatCurrency(gross)}</td></tr><tr><td>Deductions</td><td>${formatCurrency(gross - net)}</td></tr><tr class="report-grand-total"><td>Grand Total</td><td>${formatCurrency(net)}</td></tr></tbody></table></div></div>`;
         }
 
         function extractPayPeriod(notes) {

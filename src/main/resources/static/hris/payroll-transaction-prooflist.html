@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/alert.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="assets/css/sidebar-menu.css">
+    <link rel="stylesheet" href="assets/css/simplebar.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <title>Celestial Horizon Solutions - Transaction Prooflist</title>
+        <link rel="stylesheet" href="assets/css/remixicon.css">
+    <style>
+        .prooflist-paper { background: #fff; color: #111827; padding: 32px; font-family: Arial, sans-serif; font-size: 14px; }
+        .prooflist-header { text-align: center; margin-bottom: 22px; }
+        .prooflist-header h3 { margin: 0; font-size: 18px; text-transform: uppercase; }
+        .prooflist-header p { margin: 3px 0; font-size: 14px; }
+        .prooflist-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 48px; margin-bottom: 24px; font-size: 14px; }
+        .prooflist-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .prooflist-table th, .prooflist-table td { padding: 7px 5px; text-align: left; }
+        .prooflist-table th:nth-child(1), .prooflist-table td:nth-child(1) { width: 42px; text-align: center; }
+        .prooflist-table th:nth-child(3), .prooflist-table td:nth-child(3) { text-align: right; }
+        .prooflist-total { margin: 22px auto 0; width: 360px; font-size: 14px; }
+        .prooflist-total p { display: flex; justify-content: space-between; margin: 6px 0; }
+        .prooflist-signatures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 42px; font-size: 13px; }
+        .prooflist-signatures span { display: block; border-bottom: 1px solid #9ca3af; height: 28px; margin-bottom: 6px; }
+        body[data-theme="dark"] #reportCard,
+        body[data-theme="dark"] #batchPicker,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] #reportCard,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] #batchPicker { background:#1b232d !important; border-color:rgba(255,255,255,.12) !important; }
+        body[data-theme="dark"] .prooflist-paper,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] .prooflist-paper { background:#1b232d !important; color:#e2e8f0 !important; }
+        body[data-theme="dark"] .prooflist-header,
+        body[data-theme="dark"] .prooflist-meta,
+        body[data-theme="dark"] .prooflist-table,
+        body[data-theme="dark"] .prooflist-total,
+        body[data-theme="dark"] .prooflist-signatures,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] .prooflist-header,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] .prooflist-meta,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] .prooflist-table,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] .prooflist-total,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] .prooflist-signatures { color:#e2e8f0; }
+        body[data-theme="dark"] .prooflist-table th,
+        body[data-theme="dark"] .prooflist-table td,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] .prooflist-table th,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] .prooflist-table td { border-color:rgba(255,255,255,.16); }
+        body[data-theme="dark"] .prooflist-signatures span,
+        body[sidebar-dark-light-data-theme="sidebar-dark"] .prooflist-signatures span { border-color:#64748b; }
+        @media print {
+            @page { size: auto; margin: 12mm; }
+            .sidebar-area, .header-area, .footer-area, .breadcrumb, .report-actions, #batchPicker { display: none !important; }
+            body, .container-fluid, .main-content, .main-content-container { background: #fff !important; padding: 0 !important; margin: 0 !important; width: 100% !important; max-width: none !important; }
+            .main-content-container > .d-flex { display: none !important; }
+            #reportCard { border: 0 !important; box-shadow: none !important; margin: 0 !important; }
+            .prooflist-paper { padding: 0; }
+        }
+    </style>
+</head>
+<body class="bg-body-bg">
+    <script src="assets/js/fragments.js"></script>
+    <div class="sidebar-area" id="sidebar-area">
+        <div class="logo position-relative d-flex align-items-center justify-content-between">
+            <a href="hr-dashboard.html" class="d-block text-decoration-none position-relative">
+                <img src="assets/images/logo-icon.png" alt="logo-icon">
+                <span class="logo-text text-secondary fw-semibold">HRIS</span>
+            </a>
+            <button class="sidebar-burger-menu-close bg-transparent py-3 border-0 opacity-0 z-n1 position-absolute top-50 end-0 translate-middle-y" id="sidebar-burger-menu-close" type="button" aria-label="Close sidebar">
+                <span class="border-1 d-block" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(45deg);"></span>
+                <span class="border-1 d-block" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; transform: rotate(-45deg);"></span>
+            </button>
+            <button class="sidebar-burger-menu bg-transparent p-0 border-0" id="sidebar-burger-menu" type="button" aria-label="Open sidebar">
+                <span class="border-1 d-block" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+                <span class="border-1 d-block" style="border-bottom: 1px solid #475569; height: 1px; width: 25px; margin: 6px 0;"></span>
+                <span class="border-1 d-block" style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
+            </button>
+        </div>
+        <aside id="layout-menu" class="layout-menu menu-vertical menu active" data-simplebar><div class="menu-inner"></div></aside>
+    </div>
+    <div class="container-fluid"><div class="main-content d-flex flex-column">
+        <header class="header-area bg-white mb-4 rounded-10 border border-white" id="header-area"><div class="row align-items-center"><div class="col-md-6"><div class="brand-lockup" aria-label="Celestial Horizon Solutions - Human Resource Information System"><span class="brand-mark">CHS</span><span class="brand-copy"><strong>CELESTIAL HORIZON SOLUTIONS</strong><small>Human Resource Information System</small></span></div></div><div class="col-md-6" id="navMenu"></div></div></header>
+        <div class="main-content-container overflow-hidden">
+            <div class="payroll-page-heading mb-4 mt-1">
+                <div class="payroll-page-heading-content">
+                    <div class="payroll-page-heading-icon"><i class="ri-file-list-3-line"></i></div>
+                    <div>
+                        <h3 class="mb-1 fw-semibold">Transaction Prooflist</h3>
+                        <p class="mb-0 fs-14">Review payroll transaction details</p>
+                    </div>
+                </div>
+                <nav class="payroll-page-breadcrumb" aria-label="breadcrumb">
+                    <ol class="breadcrumb align-items-center mb-0 lh-1">
+                        <li class="breadcrumb-item"><span>Reports</span></li>
+                        <li class="breadcrumb-item active" aria-current="page"><span>Transaction Prooflist</span></li>
+                    </ol>
+                </nav>
+            </div>
+            <div id="batchPicker" class="card bg-white rounded-10 border border-white mb-4 p-20"></div>
+            <div id="reportCard" class="card bg-white rounded-10 border border-white mb-4">
+                <div class="report-actions d-flex justify-content-end p-20 pb-0 gap-2"><button type="button" class="btn btn-success" onclick="exportProoflistToExcel()"><i class="ri-file-excel-2-line me-1"></i> Export Excel</button><button type="button" class="btn btn-primary" onclick="window.print()">Print Report</button></div>
+                <div id="reportContent" class="prooflist-paper">Select a payroll batch to generate the report.</div>
+            </div>
+        </div>
+        <div class="flex-grow-1"></div><div id="footer-fragment"></div>
+    </div></div>
+    <script src="assets/js/bootstrap.bundle.min.js"></script><script src="assets/js/sidebar-menu.js"></script><script src="assets/js/simplebar.min.js"></script><script src="assets/js/custom/custom.js"></script>
+    <script>
+        const picker = document.getElementById("batchPicker");
+        const content = document.getElementById("reportContent");
+        const params = new URLSearchParams(location.search);
+        let paymentDate = params.get("paymentDate");
+        let salaryType = params.get("salaryType");
+        let reportRecords = [];
+        let reportEmployees = new Map();
+        document.addEventListener("userReady", () => {
+            if (!["ADMIN", "FINANCE", "ACCOUNTANT"].includes(String(window.currentUser?.role || "").toUpperCase())) { location.href = "hr-dashboard.html"; return; }
+            if (paymentDate && salaryType) loadReport(); else loadBatches();
+        });
+        async function getJson(url) { const response = await fetch(url, { credentials: "include" }); if (!response.ok) throw new Error(`Request failed (${response.status})`); return response.json(); }
+        async function loadBatches() {
+            try {
+                const data = await getJson("/api/payroll/summaries?page=0&size=1000");
+                const batches = [...new Map((data.content || []).map(item => [`${item.paymentDate}|${item.salaryType}`, item])).values()];
+                picker.innerHTML = `<h4 class="fs-18 fw-medium mb-3">Select Payroll Batch</h4><div class="d-flex gap-2 flex-wrap"><select id="batchSelect" class="form-select" style="max-width:420px"><option value="">Choose a payroll batch</option>${batches.map(item => `<option value="${escapeHtml(item.paymentDate)}|${escapeHtml(item.salaryType)}">${escapeHtml(item.paymentDate)} - ${escapeHtml(item.salaryType)}</option>`).join("")}</select><button class="btn btn-primary" id="loadBatch">Load Report</button></div>`;
+                document.getElementById("loadBatch").onclick = () => { const value = document.getElementById("batchSelect").value; if (!value) return; [paymentDate, salaryType] = value.split("|"); picker.classList.add("d-none"); loadReport(); };
+            } catch (error) { picker.innerHTML = `<span class="text-danger">${escapeHtml(error.message)}</span>`; }
+        }
+        async function loadReport() {
+            try {
+                const records = await getJson(`/api/payroll/batch?paymentDate=${encodeURIComponent(paymentDate)}&salaryType=${encodeURIComponent(salaryType)}`);
+                const employees = await getJson("/api/payroll/employees");
+                const byUser = new Map(employees.map(employee => [String(employee.userId), employee]));
+                reportRecords = records;
+                reportEmployees = byUser;
+                renderReport(records, byUser);
+            } catch (error) { content.innerHTML = `<div class="text-danger">${escapeHtml(error.message)}</div>`; }
+        }
+        function renderReport(records, byUser) {
+            const sortedRecords = sortRecordsByLastName(records, byUser);
+            const total = sortedRecords.reduce((sum, record) => sum + Number(record.netPay || 0), 0);
+            const rows = sortedRecords.map((record, index) => { const employee = byUser.get(String(record.userId)); return `<tr><td>${index + 1}</td><td>${escapeHtml(employee?.accountNumber || "")}</td><td>${formatCurrency(record.netPay)}</td><td>${escapeHtml(formatEmployeeName(record.employeeName || employee?.employeeName || ""))}</td></tr>`; }).join("");
+            const uploadDate = new Date().toLocaleDateString("en-US", { month: "numeric", day: "numeric", year: "numeric" });
+            content.innerHTML = `<div class="prooflist-header"><h3>Celestial Horizon Solutions</h3><p>TRANSACTION PROOFLIST</p><p>Period from ${escapeHtml(paymentDate)} to ${escapeHtml(paymentDate)}</p></div><div class="prooflist-meta"><span><strong>Company Code:</strong> 0002</span><span><strong>File Uploading Date:</strong> ${uploadDate}</span><span><strong>Debit Account Number:</strong> 099000000392</span><span><strong>Actual Debit Date:</strong> ${escapeHtml(paymentDate)}</span><span><strong>Branch of Account:</strong> Sucat</span><span><strong>File Batch No.:</strong> -</span></div><table class="prooflist-table"><thead><tr><th>Item</th><th>Credit Account Number</th><th>Credit Amount</th><th>Name</th></tr></thead><tbody>${rows || '<tr><td colspan="4">No payroll records found.</td></tr>'}</tbody></table><div class="prooflist-total"><p><strong>Total Credit Count:</strong><strong>${records.length}</strong></p><p><strong>Grand Total Credit Amount:</strong><strong>${formatCurrency(total)}</strong></p></div><div class="prooflist-signatures"><div>Prepared by:<span></span></div><div>Checked by:<span></span></div><div>Approved by:<span></span></div><div>Noted by:<span></span></div><div>Approved by:<span></span></div></div>`;
+        }
+        function sortRecordsByLastName(records, byUser) {
+            return [...records].sort((first, second) => {
+                const firstEmployee = byUser.get(String(first.userId));
+                const secondEmployee = byUser.get(String(second.userId));
+                const firstName = getNameParts(first.employeeName || firstEmployee?.employeeName || "");
+                const secondName = getNameParts(second.employeeName || secondEmployee?.employeeName || "");
+                return firstName.last.localeCompare(secondName.last, undefined, { sensitivity: "base" })
+                    || firstName.first.localeCompare(secondName.first, undefined, { sensitivity: "base" });
+            });
+        }
+        function getNameParts(value) {
+            const name = String(value || "").trim();
+            if (!name) return { first: "", last: "" };
+            if (name.includes(",")) {
+                const [last, ...firstParts] = name.split(",");
+                return { first: firstParts.join(",").trim(), last: last.trim() };
+            }
+            const parts = name.split(/\s+/);
+            return { first: parts.slice(0, -1).join(" "), last: parts.at(-1) || "" };
+        }
+        function formatEmployeeName(value) {
+            const name = getNameParts(value);
+            return name.last && name.first ? `${name.last}, ${name.first}` : name.last || name.first;
+        }
+        function exportProoflistToExcel() {
+            if (typeof XLSX === "undefined") {
+                alert("Excel export library is not available.");
+                return;
+            }
+            if (!reportRecords.length) {
+                alert("Load a payroll batch before exporting.");
+                return;
+            }
+            const sortedRecords = sortRecordsByLastName(reportRecords, reportEmployees);
+            const rows = sortedRecords.map((record, index) => {
+                const employee = reportEmployees.get(String(record.userId));
+                return {
+                    Item: index + 1,
+                    "Credit Account Number": employee?.accountNumber || "",
+                    "Credit Amount": Number(record.netPay || 0),
+                    Name: formatEmployeeName(record.employeeName || employee?.employeeName || "")
+                };
+            });
+            const total = rows.reduce((sum, row) => sum + row["Credit Amount"], 0);
+            rows.push({});
+            rows.push({ Item: "Total Credit Count", "Credit Amount": sortedRecords.length });
+            rows.push({ Item: "Grand Total Credit Amount", "Credit Amount": total });
+            const worksheet = XLSX.utils.json_to_sheet(rows, { skipHeader: false });
+            worksheet["!cols"] = [{ wch: 12 }, { wch: 24 }, { wch: 18 }, { wch: 30 }];
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, "Transaction Prooflist");
+            XLSX.writeFile(workbook, `transaction-prooflist-${paymentDate || "payroll"}.xlsx`);
+        }
+        function formatCurrency(value) { return new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP" }).format(Number(value || 0)); }
+        function escapeHtml(value) { return String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;"); }
+    </script>
+</body>
+</html>
